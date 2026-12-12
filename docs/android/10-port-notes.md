@@ -81,12 +81,16 @@ no platform implementation is installed (desktop).
 
 ### 2.3 `XBVault.Android/AndroidPlatform.cs`
 
-Bootstrap that runs **before** Avalonia creates the application:
+Bootstrap that runs **before** Avalonia creates the application. It is called
+from `AndroidApp.OnCreate` (the application object is created before the first
+activity, so this is the earliest safe moment) and again from
+`MainActivity.OnCreate` — the call is idempotent.
 
 - configures `AppPaths` from `Context.FilesDir` / `Context.CacheDir`;
 - creates the notification channels;
-- installs the SAF file picker;
-- points `NotificationCenterService.PlatformSink` at the Android shade.
+- points `NotificationCenterService.PlatformSink` at the Android shade;
+- installs the SAF file picker (from the activity, which owns the result
+  callbacks).
 
 ### 2.4 `XBVault.Android/AndroidFilePicker.cs`
 
