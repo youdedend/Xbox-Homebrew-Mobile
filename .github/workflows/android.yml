@@ -85,7 +85,10 @@ jobs:
         run: |
           set -euo pipefail
           out="XBVault-${{ matrix.rid }}.apk"
-          apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
+          if [ -z "$apk" ]; then
+            apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          fi
           if [ -z "$apk" ]; then
             echo "::error::No APK was produced"
             exit 1
