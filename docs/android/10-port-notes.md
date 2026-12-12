@@ -22,11 +22,13 @@ that made the upstream Android build unreliable.
 |---|---|---|
 | Storage locations | `Environment.SpecialFolder` (empty on Android) | `AppPaths` + app-private storage |
 | File pickers | Avalonia `StorageProvider` | Storage Access Framework (SAF) |
+| Saving files | Native *save* dialog | Automatic `Downloads/XB Homebrew Vault/` |
 | Notifications | In-app toasts only | Android notification channels |
 | Long installs | Killed when the app is backgrounded | Foreground service with progress |
 | Share / open-with | Not supported | `ACTION_SEND` + `ACTION_VIEW` intent filters |
 | Deep links | Not supported | `xbvault://connect` |
 | Screen handling | — | Keep-screen-on during transfers |
+| Signing | Debug key | Fixed key in `signing/` (stable updates) |
 | CI | Desktop matrix + one Android job | Android arm64/x64 matrix, release workflow |
 
 ---
@@ -65,7 +67,7 @@ Platform hook for the file pickers:
 public sealed record PickedFile(string LocalPath, string Name, long Size);
 public sealed class FileOpenRequest { Title, AllowMultiple, MimeTypes, Extensions }
 public sealed class FileSaveRequest { Title, SuggestedFileName, MimeType }
-public sealed class FileSaveTarget { LocalPath, CommitAsync }
+public sealed class FileSaveTarget { LocalPath, DestinationPath, CommitAsync }
 
 public static class PlatformFilePicker
 {
@@ -97,16 +99,34 @@ activity, so this is the earliest safe moment) and again from
 Storage Access Framework implementation:
 
 - `ACTION_OPEN_DOCUMENT` with MIME/extension filters and multi-select;
-- `ACTION_CREATE_DOCUMENT` for saving;
 - every picked document is **copied into the app cache** so the shared code
   always works with plain local paths;
-- display name and size are read through `OpenableColumns`.
+- display name and size are read through `OpenableColumns`;
+- saving is **not** a dialog any more: `SaveAsync` stages the payload in the
+  app cache and returns a target that publishes it in the public Downloads
+  collection (see `AndroidDownloadsStore`).
+
+### 2.4a `XBVault.Android/AndroidDownloadsStore.cs`
+
+Stores every saved document in `Downloads/XB Homebrew Vault/`:
+
+- **Android 10+** — the file is inserted into `MediaStore.Downloads` with
+  `RELATIVE_PATH = Download/XB Homebrew Vault` and `IS_PENDING = 1`. The entry
+  is released (`IS_PENDING = 0`) after the payload was written, so a
+  half-written file never shows up in the file manager. No permission is
+  required — the app owns the files it adds.
+- **Android 6–9** — the file is written directly into
+  `/sdcard/Download/XB Homebrew Vault`; the legacy `WRITE_EXTERNAL_STORAGE`
+  permission is requested at runtime by `MainActivity`.
+- The MIME type is derived from the file name (`MimeTypes.ForFileName`), and an
+  existing file is never overwritten: the new entry is called `name (1).ext`.
 
 ### 2.5 `XBVault.Android/AndroidNotifications.cs`
 
 - two channels: `xbvault_installs` (low) and `xbvault_general` (default);
 - `POST_NOTIFICATIONS` runtime permission handling for Android 13+;
-- `BigTextStyle` notifications that open the app when tapped.
+- `BigTextStyle` notifications that open the app when tapped;
+- a toast that names the folder a saved file was stored in.
 
 ### 2.6 `XBVault.Android/InstallForegroundService.cs`
 
@@ -150,11 +170,12 @@ Tree-sitter based syntax checker used by CI to parse every C# file.
 | `XBVault/Services/NotificationCenterService.cs` | new `PlatformSink` hook forwarded from `AddActive` |
 | `XBVault/ViewModels/SettingsViewModel.cs` | uses `AppPaths.AppDataDir` |
 | `XBVault/ViewModels/CustomInstallViewModel.cs` | uses `AppPaths.TempFolder` |
-| `XBVault/ViewModels/FileExplorerViewModel.cs` | uses `AppPaths.TempFolder`; new `PendingSavePlatformTarget` property |
+| `XBVault/ViewModels/FileExplorerViewModel.cs` | uses `AppPaths.TempFolder`; new `PendingSavePlatformTarget` / `PendingSaveDestination` properties |
 | `XBVault/ViewModels/UsbPermissionViewModel.cs` | uses `AppPaths.TempFolder` |
 | `XBVault/Services/MobileUiActions.cs` | platform picker for package/dependency/save/folder; temp paths via `AppPaths`; public `ShowCustomInstallWithFileAsync` and `ApplyDeepLinkConnectionAsync`; exposes `Services` |
+| `XBVault/Services/MimeTypes.cs` | maps a file name to its MIME type (used when a document is published) |
 | `XBVault/Views/MobileFileExplorerView.axaml.cs` | SAF upload of files and ZIP archives |
-| `XBVault/Views/MobileLogsView.axaml.cs` | SAF export of the log archive (`SaveLogsWithPlatformAsync`) |
+| `XBVault/Views/MobileLogsView.axaml.cs` | export of the log archive (`SaveLogsWithPlatformAsync`) into the Downloads folder |
 | `XBVault/App.axaml.cs` | exposes `AndroidUi` and `AndroidUiReady` so the Android head can react to intents |
 
 ---
@@ -163,8 +184,8 @@ Tree-sitter based syntax checker used by CI to parse every C# file.
 
 | File | Change |
 |---|---|
-| `XBVault.Android/MainActivity.cs` | platform bootstrap, intent handling, activity-result plumbing for the SAF pickers, install-progress hook, keep-screen-on |
-| `XBVault.Android/AndroidManifest.xml` | notification + foreground-service + wake-lock permissions |
+| `XBVault.Android/MainActivity.cs` | platform bootstrap, intent handling, activity-result plumbing for the SAF pickers, runtime permission for the legacy storage, install-progress hook, keep-screen-on |
+| `XBVault.Android/AndroidManifest.xml` | notification + foreground-service + wake-lock permissions, legacy storage permission (API ≤ 28) |
 | `XBVault.Android/Resources/drawable/ic_stat_xbvault.png` | new notification icon |
 
 ---
@@ -173,7 +194,7 @@ Tree-sitter based syntax checker used by CI to parse every C# file.
 
 | Path | Purpose |
 |---|---|
-| `build/build-android.sh` / `.ps1` | build the APK (arm64 / x64 / both, optional signing) |
+| `build/build-android.sh` / `.ps1` | build the APK (arm64 / x64 / both) signed with the fixed key of the repository |
 | `build/run-android.sh` / `.ps1` | build + install + launch on a device |
 | `.github/workflows/android.yml` | APK matrix + syntax check |
 | `.github/workflows/ci.yml` | shared/desktop build, unit tests, formatting |
@@ -181,6 +202,7 @@ Tree-sitter based syntax checker used by CI to parse every C# file.
 | `tools/cs-syntax-check.py` | tree-sitter syntax checker |
 | `ATTRIBUTION.md` | GPL compliance and third-party credits |
 | `README.md` | Arabic + English documentation of the port |
+| `signing/` | the fixed release keystore, its metadata and the rationale behind a repository key |
 
 ---
 
@@ -188,7 +210,7 @@ Tree-sitter based syntax checker used by CI to parse every C# file.
 
 - **Folder upload / “download into a folder”** — Android hands out a tree URI
   without a local path, so only file and ZIP selection are offered. Downloads
-  use the native *save* dialog instead.
+  are stored in `Downloads/XB Homebrew Vault/` instead.
 - **USB permission wizard** and **loopback exemption** remain Windows-only:
   both need `icacls`/system commands that do not exist on Android.
 - **Inspector (XRay)** works over TCP and is therefore available on Android.

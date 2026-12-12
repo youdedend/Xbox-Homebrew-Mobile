@@ -220,7 +220,7 @@ public partial class MobileLogsView : UserControl, IDisposable
             if (target.CommitAsync is not null)
                 await target.CommitAsync();
 
-            await ShowUploadStatusAsync($"Saved to: {Path.GetFileName(target.LocalPath)}");
+            await ShowUploadStatusAsync($"Saved to: {PlatformFilePicker.DescribeDestination(target)}");
         }
         catch (Exception ex)
         {

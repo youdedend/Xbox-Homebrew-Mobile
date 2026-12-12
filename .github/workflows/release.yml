@@ -77,40 +77,60 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "::notice::Publishing version $version"
 
-      # A release keystore keeps a stable signing identity. Without it we fall
-      # back to a throwaway debug key: the APK is still signed (and therefore
-      # installable), but it cannot upgrade an already installed build.
+      # The signing key lives in the repository (signing/xbvault-release.p12):
+      # every build has to use the very same key, otherwise Android refuses to
+      # update an already installed copy of the app. There is no debug fallback
+      # — a build without the fixed key would be published under a new
+      # identity and could never be installed over the previous release.
       - name: Prepare the signing key
         id: signing
         shell: bash
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          keystore="$RUNNER_TEMP/xbvault.keystore"
-          if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_PASSWORD:-}" ] && [ -n "${KEY_ALIAS:-}" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
-            echo "store_password=$KEYSTORE_PASSWORD" >> "$GITHUB_OUTPUT"
-            echo "key_alias=$KEY_ALIAS" >> "$GITHUB_OUTPUT"
-            echo "key_password=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" >> "$GITHUB_OUTPUT"
-            echo "kind=release" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::No release keystore configured — falling back to a throwaway debug key."
-            keytool -genkeypair -v \
-              -keystore "$keystore" \
-              -storepass android -keypass android \
-              -alias androiddebugkey \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=XBVault Debug,O=XBVault,C=US" > /dev/null 2>&1
-            echo "store_password=android" >> "$GITHUB_OUTPUT"
-            echo "key_alias=androiddebugkey" >> "$GITHUB_OUTPUT"
-            echo "key_password=android" >> "$GITHUB_OUTPUT"
-            echo "kind=debug" >> "$GITHUB_OUTPUT"
+          properties="signing/keystore.properties"
+          if [ ! -f "$properties" ]; then
+            echo "::error::$properties is missing — the fixed signing key is required"
+            exit 1
           fi
-          echo "path=$keystore" >> "$GITHUB_OUTPUT"
+
+          prop() {
+            grep -E "^$1=" "$properties" | head -n 1 | cut -d= -f2- | tr -d '\r'
+          }
+
+          keystore="$(prop AndroidSigningKeyStore)"
+          key_alias="$(prop AndroidSigningKeyAlias)"
+          store_password="$(prop AndroidSigningStorePass)"
+          key_password="$(prop AndroidSigningKeyPass)"
+          expected_digest="$(prop AndroidSigningCertificateSha256)"
+
+          if [ -z "$keystore" ] || [ ! -f "$keystore" ]; then
+            echo "::error::The keystore '$keystore' was not found"
+            exit 1
+          fi
+          if [ -z "$key_alias" ] || [ -z "$store_password" ] || [ -z "$key_password" ]; then
+            echo "::error::$properties is incomplete"
+            exit 1
+          fi
+
+          # The keystore has to be readable by the JDK — otherwise apksigner
+          # would fail much later with an obscure message.
+          keytool -list \
+            -keystore "$keystore" \
+            -alias "$key_alias" \
+            -storepass "$store_password" > /dev/null
+
+          echo "::notice::Signing with the fixed key '$key_alias'"
+          # MSBuild resolves a relative path against the project directory, so
+          # the absolute path is handed over to the build.
+          case "$keystore" in
+            /*) absolute_keystore="$keystore" ;;
+            *)  absolute_keystore="$GITHUB_WORKSPACE/$keystore" ;;
+          esac
+          echo "path=$absolute_keystore" >> "$GITHUB_OUTPUT"
+          echo "store_password=$store_password" >> "$GITHUB_OUTPUT"
+          echo "key_alias=$key_alias" >> "$GITHUB_OUTPUT"
+          echo "key_password=$key_password" >> "$GITHUB_OUTPUT"
+          echo "expected_digest=$expected_digest" >> "$GITHUB_OUTPUT"
 
       - name: Publish the APK
         shell: bash
@@ -140,7 +160,8 @@ jobs:
             -p:AndroidSigningKeyStore="$KEYSTORE" \
             -p:AndroidSigningStorePass="$STORE_PASSWORD" \
             -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
-            -p:AndroidSigningKeyPass="$KEY_PASSWORD"
+            -p:AndroidSigningKeyPass="$KEY_PASSWORD" \
+            -p:AndroidApkSignerAdditionalArguments="--ks-type PKCS12"
 
       - name: Collect the APK
         shell: bash
@@ -165,6 +186,7 @@ jobs:
         shell: bash
         env:
           SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+          EXPECTED_DIGEST: ${{ steps.signing.outputs.expected_digest }}
         run: |
           set -euo pipefail
           apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
@@ -178,6 +200,27 @@ jobs:
 
           # The APK must be signed, otherwise it cannot be installed.
           "$build_tools/apksigner" verify --verbose --print-certs "$apk" | head -n 20
+
+          # The signer has to be the fixed key of the repository: only the same
+          # certificate can update an already installed copy of the app.
+          if [ -n "${EXPECTED_DIGEST:-}" ]; then
+            digest="$("$build_tools/apksigner" verify --print-certs "$apk" \
+              | grep -i "certificate SHA-256 digest" \
+              | head -n 1 \
+              | sed 's/.*: //' \
+              | tr -d '[:space:]' \
+              | tr 'A-F' 'a-f')"
+            expected="$(printf '%s' "$EXPECTED_DIGEST" | tr -d '[:space:]' | tr 'A-F' 'a-f')"
+            if [ -z "$digest" ]; then
+              echo "::error::The APK does not contain a SHA-256 certificate digest"
+              exit 1
+            fi
+            if [ "$digest" != "$expected" ]; then
+              echo "::error::The APK was signed with $digest instead of $expected"
+              exit 1
+            fi
+            echo "✅ The APK is signed with the fixed key ($digest)"
+          fi
 
           # The manifest must declare the foreground-service type and the
           # permissions the app relies on.

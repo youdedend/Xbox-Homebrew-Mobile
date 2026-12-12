@@ -48,7 +48,29 @@ fi
 
 RID="android-$ARCH"
 echo "▶ Building $RID ($CONFIG)…"
-dotnet build "$PROJECT" -c "$CONFIG" -r "$RID" -f "$TARGET_FRAMEWORK"
+
+# The fixed key of the repository is used, so the debug build can be installed
+# over the published release instead of requiring an uninstall first.
+KEY_PROPERTIES="$ROOT/signing/keystore.properties"
+KEYSTORE="$ROOT/signing/xbvault-release.p12"
+prop() {
+    grep -E "^$1=" "$KEY_PROPERTIES" | head -n 1 | cut -d= -f2- | tr -d '\r'
+}
+if [ -f "$KEY_PROPERTIES" ] && [ -f "$KEYSTORE" ]; then
+    SIGN_ARGS=(
+        "-p:AndroidKeyStore=true"
+        "-p:AndroidSigningKeyStore=$KEYSTORE"
+        "-p:AndroidSigningStorePass=$(prop AndroidSigningStorePass)"
+        "-p:AndroidSigningKeyAlias=$(prop AndroidSigningKeyAlias)"
+        "-p:AndroidSigningKeyPass=$(prop AndroidSigningKeyPass)"
+        "-p:AndroidApkSignerAdditionalArguments=--ks-type PKCS12"
+    )
+else
+    SIGN_ARGS=()
+    echo "WARNING: the signing key of the repository was not found — the build uses a debug key." >&2
+fi
+
+dotnet build "$PROJECT" -c "$CONFIG" -r "$RID" -f "$TARGET_FRAMEWORK" "${SIGN_ARGS[@]+"${SIGN_ARGS[@]}"}"
 
 OUT_DIR="$PROJECT/bin/$CONFIG/$TARGET_FRAMEWORK/$RID/publish"
 if [[ ! -d "$OUT_DIR" ]]; then

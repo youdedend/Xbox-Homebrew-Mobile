@@ -152,8 +152,22 @@ dotnet test tests/XBVault.Tests/XBVault.Tests.csproj -c Release
 
 The release APK is signed with the project's release keystore:
 
-- **Keystore**: `xbvault-release.keystore` (backed up outside the repo); alias `xbvault`; fingerprints/passwords are **not** in the repository.
-- **Conditional signing**: `build-release-android.ps1` signs with the release keystore when the GitHub secrets `ANDROID_KEYSTORE_BASE64` / `ANDROID_KEYSTORE_PASS` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASS` are present; locally (no env) it falls back to the debug key.
+- **Keystore**: `signing/xbvault-release.p12` — a PKCS#12 keystore that lives in the
+  repository; alias `xbvault`. The metadata (passwords and the expected
+  certificate fingerprint) is in `signing/keystore.properties`. See
+  [`signing/README.md`](../../signing/README.md) for the rationale and the
+  security implications of a public key.
+- **Always the same key**: the CI workflow (`.github/workflows/android.yml`), the
+  release workflow (`.github/workflows/release.yml`) and the local build scripts
+  all sign with it, so a new release updates the installed copy instead of
+  forcing an uninstall. `XBVAULT_KEYSTORE` / `XBVAULT_KEYSTORE_PASSWORD` /
+  `XBVAULT_KEY_ALIAS` / `XBVAULT_KEY_PASSWORD` override it locally.
+- **Verification**: the release workflow compares the SHA-256 fingerprint of the
+  signer with `AndroidSigningCertificateSha256` and fails the release when it
+  does not match.
+- **Keystore type**: the apksigner is called with `--ks-type PKCS12`
+  (`-p:AndroidApkSignerAdditionalArguments`), because the .NET Android SDK does
+  not pass the type itself.
 - **ApplicationId**: `io.github.marcelofrau.xbvault` (set in `XBVault.Android.csproj`).
 - **versionCode**: derived from the semantic version and passed as `-p:ApplicationVersion = MAJOR*1_000_000 + MINOR*1_000 + PATCH`. The `-p:ApplicationVersionCode` property does **not** exist in the .NET Android SDK and is silently ignored (versionCode stays 1).
 - **Output naming**: once `<ApplicationId>` is set, publish output renames to `io.github.marcelofrau.xbvault-Signed.apk` — build scripts glob `*-Signed.apk` instead of hardcoding names.

@@ -19,6 +19,10 @@ publish/
 build/dist/
 build/publish-android/
 
+# NOTE: signing/xbvault-release.p12 is committed on purpose — every build has
+# to use the same signing identity so a release can update the installed app.
+# See signing/README.md.
+
 # IDE
 .vs/
 .idea/
