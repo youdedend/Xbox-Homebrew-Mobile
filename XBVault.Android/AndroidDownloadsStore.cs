@@ -116,6 +116,8 @@ internal sealed class AndroidDownloadsStore
 
         var downloads = global::Android.OS.Environment.GetExternalStoragePublicDirectory(
             global::Android.OS.Environment.DirectoryDownloads);
+        if (downloads is null)
+            throw new IOException("The public Downloads folder is not available.");
 
         var folder = Path.Combine(downloads.AbsolutePath, FolderName);
         Directory.CreateDirectory(folder);

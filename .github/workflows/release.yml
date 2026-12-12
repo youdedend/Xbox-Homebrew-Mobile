@@ -120,7 +120,13 @@ jobs:
             -storepass "$store_password" > /dev/null
 
           echo "::notice::Signing with the fixed key '$key_alias'"
-          echo "path=$keystore" >> "$GITHUB_OUTPUT"
+          # MSBuild resolves a relative path against the project directory, so
+          # the absolute path is handed over to the build.
+          case "$keystore" in
+            /*) absolute_keystore="$keystore" ;;
+            *)  absolute_keystore="$GITHUB_WORKSPACE/$keystore" ;;
+          esac
+          echo "path=$absolute_keystore" >> "$GITHUB_OUTPUT"
           echo "store_password=$store_password" >> "$GITHUB_OUTPUT"
           echo "key_alias=$key_alias" >> "$GITHUB_OUTPUT"
           echo "key_password=$key_password" >> "$GITHUB_OUTPUT"

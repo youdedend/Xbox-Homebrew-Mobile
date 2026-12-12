@@ -93,7 +93,7 @@ jobs:
 
       - name: Publish
         env:
-          KEYSTORE: signing/xbvault-release.p12
+          KEYSTORE: ${{ github.workspace }}/signing/xbvault-release.p12
           STORE_PASSWORD: ${{ steps.signing.outputs.store_password }}
           KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
           KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
