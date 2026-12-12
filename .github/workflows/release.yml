@@ -13,9 +13,13 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    name: Publish APK
+  build:
+    name: APK (${{ matrix.rid }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [android-arm64, android-x64]
 
     steps:
       - uses: actions/checkout@v4
@@ -26,90 +30,232 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Setup JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
-          distribution: 'microsoft'
+          distribution: temurin
           java-version: '21'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK components
+        shell: bash
         run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+          mkdir -p "$sdk_root"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          export ANDROID_SDK_ROOT="$sdk_root"
+          export ANDROID_HOME="$sdk_root"
+
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(command -v sdkmanager || true)"
+          fi
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager was not found on the runner"
+            exit 1
+          fi
+
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Install the Android workload
+        run: |
+          set -euo pipefail
+          if ! dotnet workload list --include-installed | grep -qE '^android[[:space:]]'; then
+            dotnet workload install android
+          else
+            echo "android workload already installed"
+          fi
 
       - name: Resolve version
         id: version
+        shell: bash
         run: |
+          set -euo pipefail
           version="${{ inputs.version }}"
           if [ -z "$version" ]; then version="${GITHUB_REF_NAME#v}"; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "::notice::Publishing version $version"
 
-      - name: Restore the release keystore
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      # A release keystore keeps a stable signing identity. Without it we fall
+      # back to a throwaway debug key: the APK is still signed (and therefore
+      # installable), but it cannot upgrade an already installed build.
+      - name: Prepare the signing key
+        id: signing
+        shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
-
-      - name: Publish APK (arm64)
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && format('{0}/release.keystore', runner.temp) || '' }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          args=()
-          if [ -n "${KEYSTORE:-}" ] && [ -f "$KEYSTORE" ]; then
-            args+=(
-              "-p:AndroidKeyStore=true"
-              "-p:AndroidSigningKeyStore=$KEYSTORE"
-              "-p:AndroidSigningStorePassword=$KEYSTORE_PASSWORD"
-              "-p:AndroidSigningKeyAlias=$KEY_ALIAS"
-              "-p:AndroidSigningKeyPassword=$KEY_PASSWORD"
-            )
+          keystore="$RUNNER_TEMP/xbvault.keystore"
+          if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_PASSWORD:-}" ] && [ -n "${KEY_ALIAS:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+            echo "store_password=$KEYSTORE_PASSWORD" >> "$GITHUB_OUTPUT"
+            echo "key_alias=$KEY_ALIAS" >> "$GITHUB_OUTPUT"
+            echo "key_password=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" >> "$GITHUB_OUTPUT"
+            echo "kind=release" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::No release keystore configured — the APK is debug signed."
+            echo "::warning::No release keystore configured — falling back to a throwaway debug key."
+            keytool -genkeypair -v \
+              -keystore "$keystore" \
+              -storepass android -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=XBVault Debug,O=XBVault,C=US" > /dev/null 2>&1
+            echo "store_password=android" >> "$GITHUB_OUTPUT"
+            echo "key_alias=androiddebugkey" >> "$GITHUB_OUTPUT"
+            echo "key_password=android" >> "$GITHUB_OUTPUT"
+            echo "kind=debug" >> "$GITHUB_OUTPUT"
           fi
-          dotnet publish XBVault.Android/XBVault.Android.csproj \
-            -c Release -r android-arm64 -f net10.0-android36.0 \
-            -p:Version="$VERSION" "${args[@]+"${args[@]}"}"
+          echo "path=$keystore" >> "$GITHUB_OUTPUT"
 
-      - name: Publish APK (x64 emulator)
+      - name: Publish the APK
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          KEYSTORE: ${{ steps.signing.outputs.path }}
+          STORE_PASSWORD: ${{ steps.signing.outputs.store_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
+        run: |
+          set -euo pipefail
+          # Deterministic versionCode from semver: major*1000000 + minor*1000 + patch
+          major="$(echo "$VERSION" | cut -d. -f1)"
+          minor="$(echo "$VERSION" | cut -d. -f2)"
+          patch="$(echo "$VERSION" | cut -d. -f3 | tr -cd '0-9')"
+          minor="${minor:-0}"
+          patch="${patch:-0}"
+          version_code=$(( major * 1000000 + minor * 1000 + patch ))
+
+          dotnet publish XBVault.Android/XBVault.Android.csproj \
+            -c Release -r ${{ matrix.rid }} -f net10.0-android36.0 \
+            -p:AndroidPackageFormat=apk \
+            -p:Version="$VERSION" \
+            -p:ApplicationVersion="$version_code" \
+            -p:ApplicationDisplayVersion="$VERSION" \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$KEYSTORE" \
+            -p:AndroidSigningStorePassword="$STORE_PASSWORD" \
+            -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
+            -p:AndroidSigningKeyPassword="$KEY_PASSWORD"
+
+      - name: Collect the APK
+        shell: bash
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          dotnet publish XBVault.Android/XBVault.Android.csproj \
-            -c Release -r android-x64 -f net10.0-android36.0 \
-            -p:Version="$VERSION"
-
-      - name: Collect artifacts
-        run: |
           set -euo pipefail
           mkdir -p dist
-          find XBVault.Android/bin/Release -name "*.apk" -exec cp {} dist/ \;
+          apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          if [ -z "$apk" ]; then
+            echo "::error::No APK was produced"
+            exit 1
+          fi
+          echo "Found $apk"
+          cp "$apk" "dist/XBVault-v$VERSION-${{ matrix.rid }}.apk"
           ls -lh dist/
 
       - name: Checksums
-        run: |
-          cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
+        shell: bash
+        working-directory: dist
+        run: sha256sum *.apk > SHA256SUMS-${{ matrix.rid }}.txt && cat SHA256SUMS-${{ matrix.rid }}.txt
 
-      - name: Publish release
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.rid }}
+          path: dist/
+
+  publish:
+    name: Publish the release
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: dist
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ inputs.version }}"
+          if [ -z "$version" ]; then version="${GITHUB_REF_NAME#v}"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "::notice::Publishing version $version"
+
+      - name: Display the assets
+        run: ls -lh dist/
+
+      - name: Merge the checksums
+        shell: bash
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          cat SHA256SUMS-*.txt > SHA256SUMS.txt
+          rm -f SHA256SUMS-*.txt
+          cat SHA256SUMS.txt
+
+      - name: Create the release
+        id: create_release
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v${VERSION}"
+          body_file="$RUNNER_TEMP/release-body.md"
+          template="release-notes/${tag}.md"
+
+          if [ -f "$template" ]; then
+            cp "$template" "$body_file"
+            echo "Using the release notes template $template"
+          else
+            {
+              echo "## XB Homebrew Vault — Android ${VERSION}"
+              echo
+              echo "| File | Target |"
+              echo "|------|--------|"
+              echo "| \`XBVault-v${VERSION}-android-arm64.apk\` | Physical devices (recommended) |"
+              echo "| \`XBVault-v${VERSION}-android-x64.apk\` | Emulators |"
+              echo
+              echo "Install the APK, allow the *Install unknown apps* permission and open the"
+              echo "Xbox Device Portal on your console to find its IP address."
+              echo
+              echo "See the [Android guide](docs/android/README.md) for the full setup."
+            } > "$body_file"
+          fi
+
+          {
+            echo
+            echo "---"
+            echo
+            echo "## ✅ SHA256 Checksums"
+            echo
+            echo '```'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+          } >> "$body_file"
+
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "body=$body_file" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the assets
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*
-          generate_release_notes: true
-          body: |
-            ## XB Homebrew Vault — Android
-
-            | File | Target |
-            |------|--------|
-            | `*-android-arm64.apk` | Physical devices (recommended) |
-            | `*-android-x64.apk` | Emulators |
-
-            Install the APK, allow the *Install unknown apps* permission and open
-            the Xbox Device Portal on your console to find its IP address.
-
-            See the [Android guide](docs/android/README.md) for the full setup.
+          tag_name: ${{ steps.create_release.outputs.tag }}
+          body_path: ${{ steps.create_release.outputs.body }}
+          files: dist/*.apk
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false

@@ -73,6 +73,9 @@ fi
 echo "ANDROID_HOME = ${ANDROID_HOME:-<not set>}"
 
 # ── signing ──────────────────────────────────────────────────────────────────
+# Every APK must be signed to be installable. Without an explicit release
+# keystore we generate a throwaway debug key so the result can be sideloaded
+# right away (it just cannot upgrade an already installed build).
 SIGN_ARGS=()
 if [[ "$SIGN" == "true" ]]; then
     KEYSTORE="${XBVAULT_KEYSTORE:-}"
@@ -87,6 +90,25 @@ if [[ "$SIGN" == "true" ]]; then
         "-p:AndroidSigningKeyAlias=${XBVAULT_KEY_ALIAS:-}"
         "-p:AndroidSigningKeyPassword=${XBVAULT_KEY_PASSWORD:-}"
     )
+else
+    DEBUG_KEYSTORE="$ROOT/build/.debug.keystore"
+    if [[ ! -f "$DEBUG_KEYSTORE" ]]; then
+        mkdir -p "$(dirname "$DEBUG_KEYSTORE")"
+        keytool -genkeypair -v \
+            -keystore "$DEBUG_KEYSTORE" \
+            -storepass android -keypass android \
+            -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=XBVault Debug,O=XBVault,C=US" > /dev/null 2>&1
+        echo "Generated a debug keystore at $DEBUG_KEYSTORE"
+    fi
+    SIGN_ARGS=(
+        "-p:AndroidKeyStore=true"
+        "-p:AndroidSigningKeyStore=$DEBUG_KEYSTORE"
+        "-p:AndroidSigningStorePassword=android"
+        "-p:AndroidSigningKeyAlias=androiddebugkey"
+        "-p:AndroidSigningKeyPassword=android"
+    )
 fi
 
 build_one() {
@@ -94,10 +116,11 @@ build_one() {
     echo ""
     echo "▶ Building $rid ($CONFIG)…"
 
-    dotnet build "$PROJECT" \
+    dotnet publish "$PROJECT" \
         -c "$CONFIG" \
         -r "$rid" \
         -f "$TARGET_FRAMEWORK" \
+        -p:AndroidPackageFormat=apk \
         "${SIGN_ARGS[@]+"${SIGN_ARGS[@]}"}"
 
     local out_dir="$PROJECT/bin/$CONFIG/$TARGET_FRAMEWORK/$rid/publish"
@@ -107,7 +130,10 @@ build_one() {
 
     mkdir -p "$OUTPUT"
     local apk
-    apk="$(find "$out_dir" -maxdepth 1 -name "*.apk" | head -n 1 || true)"
+    apk="$(find "$out_dir" -maxdepth 1 -name "*-Signed.apk" | head -n 1 || true)"
+    if [[ -z "$apk" ]]; then
+        apk="$(find "$out_dir" -maxdepth 1 -name "*.apk" | head -n 1 || true)"
+    fi
     if [[ -z "$apk" ]]; then
         echo "ERROR: no APK produced in $out_dir" >&2
         return 1

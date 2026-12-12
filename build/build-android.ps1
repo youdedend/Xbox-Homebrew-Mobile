@@ -52,6 +52,9 @@ if (-not $dotnet) {
 if (-not $dotnet) { Write-Error "The .NET SDK was not found (dotnet is not on PATH)." }
 
 # ── signing ─────────────────────────────────────────────────────────────────
+# Every APK must be signed to be installable. Without an explicit release
+# keystore we generate a throwaway debug key so the result can be sideloaded
+# right away (it just cannot upgrade an already installed build).
 $signArgs = @()
 if ($Sign) {
     $keystore = $env:XBVAULT_KEYSTORE
@@ -65,21 +68,43 @@ if ($Sign) {
         "-p:AndroidSigningKeyAlias=$env:XBVAULT_KEY_ALIAS",
         "-p:AndroidSigningKeyPassword=$env:XBVAULT_KEY_PASSWORD"
     )
+} else {
+    $debugKeystore = Join-Path $root "build\.debug.keystore"
+    if (-not (Test-Path $debugKeystore)) {
+        New-Item -ItemType Directory -Force -Path (Split-Path $debugKeystore) | Out-Null
+        & keytool -genkeypair -v `
+            -keystore $debugKeystore `
+            -storepass android -keypass android `
+            -alias androiddebugkey `
+            -keyalg RSA -keysize 2048 -validity 10000 `
+            -dname "CN=XBVault Debug,O=XBVault,C=US" | Out-Null
+        Write-Host "Generated a debug keystore at $debugKeystore" -ForegroundColor DarkGray
+    }
+    $signArgs = @(
+        "-p:AndroidKeyStore=true",
+        "-p:AndroidSigningKeyStore=$debugKeystore",
+        "-p:AndroidSigningStorePassword=android",
+        "-p:AndroidSigningKeyAlias=androiddebugkey",
+        "-p:AndroidSigningKeyPassword=android"
+    )
 }
 
 function Build-Apk([string]$rid) {
     Write-Host ""
     Write-Host "▶ Building $rid ($Config)…" -ForegroundColor Green
 
-    & $dotnet build $project -c $Config -r $rid -f $targetFramework @signArgs
-    if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $rid" }
+    & $dotnet publish $project -c $Config -r $rid -f $targetFramework -p:AndroidPackageFormat=apk @signArgs
+    if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed for $rid" }
 
     $outDir = Join-Path $project "bin\$Config\$targetFramework\$rid\publish"
     if (-not (Test-Path $outDir)) {
         $outDir = Join-Path $project "bin\$Config\$targetFramework\$rid"
     }
 
-    $apk = Get-ChildItem -Path $outDir -Filter "*.apk" -ErrorAction SilentlyContinue | Select-Object -First 1
+    $apk = Get-ChildItem -Path $outDir -Filter "*-Signed.apk" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $apk) {
+        $apk = Get-ChildItem -Path $outDir -Filter "*.apk" -ErrorAction SilentlyContinue | Select-Object -First 1
+    }
     if (-not $apk) { throw "No APK produced in $outDir" }
 
     New-Item -ItemType Directory -Force -Path $Output | Out-Null
