@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Android Port] — 2026-12-12
+## [v2.1.0] — 2026-12-12 — Android edition
+
+Complete Android port of XBVault, built on top of the upstream v2.0.7 sources.
+See [`docs/android/10-port-notes.md`](docs/android/10-port-notes.md) for the
+full list of changes (GPL compliance).
+
+Published as `XBVault-v2.1.0-android-arm64.apk` (physical devices) and
+`XBVault-v2.1.0-android-x64.apk` (emulators).
 
 Complete Android port of XBVault, built on top of the upstream v2.0.7 sources.
 See [`docs/android/10-port-notes.md`](docs/android/10-port-notes.md) for the
