@@ -86,9 +86,9 @@ if [[ "$SIGN" == "true" ]]; then
     SIGN_ARGS=(
         "-p:AndroidKeyStore=true"
         "-p:AndroidSigningKeyStore=$KEYSTORE"
-        "-p:AndroidSigningStorePassword=${XBVAULT_KEYSTORE_PASSWORD:-}"
+        "-p:AndroidSigningStorePass=${XBVAULT_KEYSTORE_PASSWORD:-}"
         "-p:AndroidSigningKeyAlias=${XBVAULT_KEY_ALIAS:-}"
-        "-p:AndroidSigningKeyPassword=${XBVAULT_KEY_PASSWORD:-}"
+        "-p:AndroidSigningKeyPass=${XBVAULT_KEY_PASSWORD:-}"
     )
 else
     DEBUG_KEYSTORE="$ROOT/build/.debug.keystore"
@@ -105,9 +105,9 @@ else
     SIGN_ARGS=(
         "-p:AndroidKeyStore=true"
         "-p:AndroidSigningKeyStore=$DEBUG_KEYSTORE"
-        "-p:AndroidSigningStorePassword=android"
+        "-p:AndroidSigningStorePass=android"
         "-p:AndroidSigningKeyAlias=androiddebugkey"
-        "-p:AndroidSigningKeyPassword=android"
+        "-p:AndroidSigningKeyPass=android"
     )
 fi
 

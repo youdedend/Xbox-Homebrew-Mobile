@@ -138,9 +138,9 @@ jobs:
             -p:ApplicationDisplayVersion="$VERSION" \
             -p:AndroidKeyStore=true \
             -p:AndroidSigningKeyStore="$KEYSTORE" \
-            -p:AndroidSigningStorePassword="$STORE_PASSWORD" \
+            -p:AndroidSigningStorePass="$STORE_PASSWORD" \
             -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
-            -p:AndroidSigningKeyPassword="$KEY_PASSWORD"
+            -p:AndroidSigningKeyPass="$KEY_PASSWORD"
 
       - name: Collect the APK
         shell: bash
@@ -149,7 +149,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
+          if [ -z "$apk" ]; then
+            apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          fi
           if [ -z "$apk" ]; then
             echo "::error::No APK was produced"
             exit 1

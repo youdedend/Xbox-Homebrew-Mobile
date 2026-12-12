@@ -64,9 +64,9 @@ if ($Sign) {
     $signArgs = @(
         "-p:AndroidKeyStore=true",
         "-p:AndroidSigningKeyStore=$keystore",
-        "-p:AndroidSigningStorePassword=$env:XBVAULT_KEYSTORE_PASSWORD",
+        "-p:AndroidSigningStorePass=$env:XBVAULT_KEYSTORE_PASSWORD",
         "-p:AndroidSigningKeyAlias=$env:XBVAULT_KEY_ALIAS",
-        "-p:AndroidSigningKeyPassword=$env:XBVAULT_KEY_PASSWORD"
+        "-p:AndroidSigningKeyPass=$env:XBVAULT_KEY_PASSWORD"
     )
 } else {
     $debugKeystore = Join-Path $root "build\.debug.keystore"
@@ -83,9 +83,9 @@ if ($Sign) {
     $signArgs = @(
         "-p:AndroidKeyStore=true",
         "-p:AndroidSigningKeyStore=$debugKeystore",
-        "-p:AndroidSigningStorePassword=android",
+        "-p:AndroidSigningStorePass=android",
         "-p:AndroidSigningKeyAlias=androiddebugkey",
-        "-p:AndroidSigningKeyPassword=android"
+        "-p:AndroidSigningKeyPass=android"
     )
 }
 
