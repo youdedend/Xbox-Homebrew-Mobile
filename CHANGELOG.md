@@ -13,7 +13,16 @@ Follow-up release that fixes the signing identity of the published APK and
 saves every file automatically into the public Downloads collection.
 
 Published as `XBVault-v2.2.0-android-arm64.apk` (physical devices) and
-`XBVault-v2.2.0-android-x64.apk` (emulators).
+`XBVault-v2.2.0-android-x64.apk` (emulators):
+<https://github.com/youdedend/Xbox-Homebrew-Mobile/releases/tag/v2.2.0>
+
+```
+c3985c91f33d9358e04ff26845c8636861af31be6e351434bdead8c3c1f213b7  XBVault-v2.2.0-android-arm64.apk
+6c5354f893d9dfc0ca5753ef245190783a0045969c93918c05647c2801f90877  XBVault-v2.2.0-android-x64.apk
+```
+
+Both APKs are signed with the fixed certificate
+`4C:45:E3:67:60:6A:B9:86:B9:22:A3:23:21:40:58:F6:3D:69:EF:D7:07:2A:6F:70:5C:2F:BA:7D:43:53:0B:E0`.
 
 > **Update note:** `v2.1.0` was signed with a throwaway key, so Android
 > refuses to update it. Uninstall it once, then install this release — every
