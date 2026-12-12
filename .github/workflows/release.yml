@@ -161,6 +161,52 @@ jobs:
           cp "$apk" "dist/XBVault-v$VERSION-${{ matrix.rid }}.apk"
           ls -lh dist/
 
+      - name: Verify the APK
+        shell: bash
+        env:
+          SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+        run: |
+          set -euo pipefail
+          apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
+          if [ -z "$apk" ]; then
+            echo "::error::No signed APK was produced"
+            exit 1
+          fi
+
+          build_tools="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          echo "Using $build_tools"
+
+          # The APK must be signed, otherwise it cannot be installed.
+          "$build_tools/apksigner" verify --verbose --print-certs "$apk" | head -n 20
+
+          # The manifest must declare the foreground-service type and the
+          # permissions the app relies on.
+          "$build_tools/aapt2" dump badging "$apk" > badging.txt
+          echo "--- package ---"
+          grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:" badging.txt || true
+          echo "--- permissions ---"
+          grep -E "^uses-permission:" badging.txt || true
+          echo "--- launchable activity ---"
+          grep -E "^launchable-activity:" badging.txt || true
+
+          for expected in \
+            "android.permission.INTERNET" \
+            "android.permission.POST_NOTIFICATIONS" \
+            "android.permission.FOREGROUND_SERVICE" \
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC"; do
+            if ! grep -q "uses-permission: name='$expected'" badging.txt; then
+              echo "::error::The manifest is missing $expected"
+              exit 1
+            fi
+          done
+
+          if ! grep -q "uses-permission: name='android.permission.FOREGROUND_SERVICE_DATA_SYNC'" badging.txt; then
+            echo "::error::The data-sync foreground service permission is missing"
+            exit 1
+          fi
+
+          echo "✅ The APK is signed and the manifest is complete"
+
       - name: Checksums
         shell: bash
         working-directory: dist
