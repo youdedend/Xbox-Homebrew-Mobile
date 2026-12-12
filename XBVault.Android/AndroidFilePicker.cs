@@ -189,24 +189,14 @@ internal sealed class AndroidFilePicker
         }
     }
 
-    /// <summary>Copies a Java stream into a managed stream.</summary>
-    private static async Task CopyAsync(Java.IO.InputStream input, Stream output)
-    {
-        var buffer = new byte[81920];
-        int read;
-        while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
-            await output.WriteAsync(buffer, 0, read);
-        await output.FlushAsync();
-    }
-
-    /// <summary>Copies a managed stream into a Java stream.</summary>
-    private static async Task CopyAsync(Stream input, Java.IO.OutputStream output)
+    /// <summary>Copies a source stream into a managed stream.</summary>
+    private static async Task CopyAsync(Stream input, Stream output)
     {
         var buffer = new byte[81920];
         int read;
         while ((read = await input.ReadAsync(buffer, 0, buffer.Length)) > 0)
-            output.Write(buffer, 0, read);
-        output.Flush();
+            await output.WriteAsync(buffer, 0, read);
+        await output.FlushAsync();
     }
 
     private string? QueryDisplayName(global::Android.Net.Uri uri)

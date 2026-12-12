@@ -37,7 +37,7 @@ public sealed class InstallForegroundService : Service
     public const string ExtraProgress = "xbvault.progress";
 
     // API 29 introduced the typed foreground-service call.
-    private const int ApiQ = 29;
+    private static readonly BuildVersionCodes ApiQ = BuildVersionCodes.Q;
 
     public override IBinder? OnBind(Intent? intent) => null;
 

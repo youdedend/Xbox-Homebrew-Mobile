@@ -4,6 +4,7 @@ using System.Linq;
 using Android;
 using Android.App;
 using Android.Content;
+using Android.Content.PM;
 using Android.OS;
 using XBVault.Models;
 using XBVault.Services;
@@ -29,10 +30,6 @@ public static class AndroidNotifications
     /// <summary>Base id for the regular notifications.</summary>
     public const int GeneralNotificationId = 4300;
 
-    // API levels — spelled out to stay independent of the binding version.
-    private const int ApiO = 26;        // notification channels
-    private const int ApiTiramisu = 33; // runtime notification permission
-
     /// <summary>Identical notifications inside this window are collapsed.</summary>
     private const double DuplicateWindowSeconds = 5;
 
@@ -45,7 +42,7 @@ public static class AndroidNotifications
 #pragma warning disable CA1416 // Notification channels are guarded by an SDK check
     public static void EnsureChannels(Context context)
     {
-        if (Build.VERSION.SdkInt < ApiO)
+        if (Build.VERSION.SdkInt < BuildVersionCodes.O)
             return;
 
         try
@@ -90,7 +87,7 @@ public static class AndroidNotifications
     /// <summary>True when the app may post notifications (Android 13+ needs a grant).</summary>
     public static bool CanPostNotifications(Context context)
     {
-        if (Build.VERSION.SdkInt < ApiTiramisu)
+        if (Build.VERSION.SdkInt < BuildVersionCodes.Tiramisu)
             return true;
 
         try
@@ -108,7 +105,7 @@ public static class AndroidNotifications
 #pragma warning disable CA1416 // The permission only exists on Android 13+
     public static void RequestPermission(Activity activity)
     {
-        if (Build.VERSION.SdkInt < ApiTiramisu)
+        if (Build.VERSION.SdkInt < BuildVersionCodes.Tiramisu)
             return;
         if (CanPostNotifications(activity))
             return;
@@ -194,7 +191,7 @@ public static class AndroidNotifications
 #pragma warning disable CA1416 // The channel-less builder is the only option below API 26
     private static Notification.Builder CreateBuilder(Context context, string channelId)
     {
-        if (Build.VERSION.SdkInt >= ApiO)
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
             return new Notification.Builder(context, channelId);
 
 #pragma warning disable CS0618 // Notification.Builder(Context) is the only option below API 26
@@ -206,7 +203,7 @@ public static class AndroidNotifications
     private static Notification.BigTextStyle CreateBigTextStyle(string message)
     {
         var style = new Notification.BigTextStyle();
-        style.BigText = message;
+        style.BigText(message);
         return style;
     }
 
