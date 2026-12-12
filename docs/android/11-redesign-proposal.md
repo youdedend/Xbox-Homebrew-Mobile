@@ -5,7 +5,7 @@ title: Redesign Proposal
 
 # مقترح إعادة تصميم الواجهة — «Vault One»
 
-> **الحالة:** مقترح للمراجعة — لم يُطبَّق بعد.
+> **الحالة:** مُطبَّق على نسخة الأندرويد — راجع «حالة التنفيذ» في القسم 10.
 > **النطاق:** نسخة الأندرويد (بالأولوية)، مع إمكانية نقل الرموز (tokens) إلى سطح المكتب لاحقاً.
 > **الهدف:** تحويل الواجهة من «لوحة تحكم Xbox 360» إلى تطبيق أندرويد عصري يبقى محتفظاً بهوية Xbox الخضراء.
 
@@ -315,3 +315,43 @@ colour on Android; a subtle hairline + shadow gives the depth instead.
 **Phasing:** A tokens → B navigation → C browse → D detail/tools → E sheets →
 F polish. Phases A+B deliver most of the perceived improvement at the lowest
 risk.
+
+---
+
+## 10. حالة التنفيذ (Vault One)
+
+طُبِّق التصميم على هيكل الأندرويد الفعلي (PR #7). المعاينة أدناه **مرسومة من قيم الـ XAML المطبَّقة ومن أصول المشروع الفعلية**، أي أنها تمثّل ما سيظهر على الجهاز:
+
+| Browse | قائمة overflow |
+|---|---|
+| ![Vault One — Browse](redesign/vault-one-preview-browse.png) | ![Vault One — Overflow menu](redesign/vault-one-preview-flyout.png) |
+
+### ما تم تغييره
+
+| الملف | التغيير |
+|---|---|
+| `XBVault/Views/MobileTitleBar.axaml` | شريط علويXbox أخضر متدرّج (`#45803E → #94C43C`)، شعار Xbox، الكلمة، ومرساة الشعار. |
+| `XBVault/Views/MobileMainWindow.axaml` | الشريط العلوي + قائمة overflow (دائرية، border رفيع) + شريط التنقل السفلي بأربع وجهات وحالة نشطة خضراء. |
+| `XBVault/Views/MobileMainWindow.axaml.cs` | زر الاتصال انتقل إلى القائمة (`Connect to Xbox` / `Disconnect`)، وبقيت أوامر الاتصال كما هي. |
+| `XBVault/Views/MobileBrowseView.axaml` | عنوان الصفحة الكبير + العنوان الفرعي، صف البحث مع `Sideload`، فلتر الفئات ككبسولة خضراء، وبطاقات الكتالوج بأبعاد المرجع. |
+| `XBVault/Views/MobileInstalledView.axaml` | نفس الترويسة، وصف البحث، وحالة «غير متصل» (رأس القابس + زر `Connect` بارز). |
+| `XBVault/Views/MobileToolsView.axaml` | ترويسة `TOOLS` + حالة عدم الاتصال الجديدة. |
+| `XBVault/Views/MobileFileExplorerView.axaml` | ترويسة `EXPLORER` + حالة عدم الاتصال الجديدة. |
+| `XBVault/Assets/Themes/BladesTheme.axaml` | رموز التصميم الجديدة (`MobileFont`، `TitleGradient`، حدود الكبسولة الخضراء، لون سهم القائمة). |
+| `XBVault.Android/AndroidApp.cs` | تسجيل خط **Inter** المضمَّن على أندرويد عبر `CustomizeAppBuilder`. |
+
+### ما لم يتغيّر
+
+- كل الـ ViewModels والخدمات والأوامر (بما فيها `ConnectCommand` / `DisconnectCommand` / `OpenCustomInstallCommand`).
+- التنقل: نفس الـ `Carousel`، ونفس سجل التبويبات، ونفس طبقة الـ overlays، ونفس معالجة زر الرجوع ومناطق الأمان.
+- سطح المكتب: لا يزال يستخدم خط **Oxanium** والواجهة القديمة — التغيير محصور في واجهات الأندرويد.
+
+### English
+
+The Vault One design is implemented in the real Android shell (PR #7); the
+images above are a faithful render of the committed XAML values using the
+project's own artwork. The connection command moved from the app bar into the
+overflow menu, the mobile shell now uses the embedded Inter face (registered
+on Android through `CustomizeAppBuilder`), and every view model, command and
+navigation path is unchanged. The desktop shell keeps the Oxanium "Blades"
+look.
