@@ -103,7 +103,7 @@ internal sealed class AndroidIntentRouter
         return null;
     }
 
-    private async Task<AndroidIntentAction?> BuildInstallActionAsync(Android.Net.Uri uri)
+    private async Task<AndroidIntentAction?> BuildInstallActionAsync(global::Android.Net.Uri uri)
     {
         var picked = await _picker.MaterializeAsync(uri).ConfigureAwait(false);
         if (picked is null)
@@ -122,7 +122,7 @@ internal sealed class AndroidIntentRouter
         };
     }
 
-    private static AndroidIntentAction? BuildDeepLinkAction(Android.Net.Uri data)
+    private static AndroidIntentAction? BuildDeepLinkAction(global::Android.Net.Uri data)
     {
         var host = data.Host ?? string.Empty;
         var path = data.Path ?? string.Empty;
@@ -157,7 +157,7 @@ internal sealed class AndroidIntentRouter
         };
     }
 
-    private static Android.Net.Uri? ExtractSharedUri(Intent intent)
+    private static global::Android.Net.Uri? ExtractSharedUri(Intent intent)
     {
         var clip = intent.ClipData;
         if (clip is not null && clip.ItemCount > 0)
@@ -170,7 +170,7 @@ internal sealed class AndroidIntentRouter
 #pragma warning disable CS0618 // GetParcelableExtra(string) is the portable variant
         var extra = intent.GetParcelableExtra(Intent.ExtraStream);
 #pragma warning restore CS0618
-        if (extra is Android.Net.Uri extraUri)
+        if (extra is global::Android.Net.Uri extraUri)
             return extraUri;
 
         return intent.Data;

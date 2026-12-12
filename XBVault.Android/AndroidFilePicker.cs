@@ -81,9 +81,9 @@ internal sealed class AndroidFilePicker
         return Task.FromResult<string?>(null);
     }
 
-    private async Task<List<Android.Net.Uri>> PickDocumentsAsync(FileOpenRequest request)
+    private async Task<List<global::Android.Net.Uri>> PickDocumentsAsync(FileOpenRequest request)
     {
-        var completion = new TaskCompletionSource<List<Android.Net.Uri>>(
+        var completion = new TaskCompletionSource<List<global::Android.Net.Uri>>(
             TaskCreationOptions.RunContinuationsAsynchronously);
 
         _activity.PendingOpenResult = completion;
@@ -114,9 +114,9 @@ internal sealed class AndroidFilePicker
         return await completion.Task.ConfigureAwait(false);
     }
 
-    private async Task<Android.Net.Uri?> CreateDocumentAsync(FileSaveRequest request)
+    private async Task<global::Android.Net.Uri?> CreateDocumentAsync(FileSaveRequest request)
     {
-        var completion = new TaskCompletionSource<Android.Net.Uri?>(
+        var completion = new TaskCompletionSource<global::Android.Net.Uri?>(
             TaskCreationOptions.RunContinuationsAsynchronously);
 
         _activity.PendingSaveResult = completion;
@@ -144,7 +144,7 @@ internal sealed class AndroidFilePicker
     }
 
     /// <summary>Copies a content URI into the app cache and returns the local copy.</summary>
-    public async Task<PickedFile?> MaterializeAsync(Android.Net.Uri uri)
+    public async Task<PickedFile?> MaterializeAsync(global::Android.Net.Uri uri)
     {
         try
         {
@@ -209,7 +209,7 @@ internal sealed class AndroidFilePicker
         output.Flush();
     }
 
-    private string? QueryDisplayName(Android.Net.Uri uri)
+    private string? QueryDisplayName(global::Android.Net.Uri uri)
     {
         try
         {
@@ -227,7 +227,7 @@ internal sealed class AndroidFilePicker
         }
     }
 
-    private long QuerySize(Android.Net.Uri uri)
+    private long QuerySize(global::Android.Net.Uri uri)
     {
         try
         {

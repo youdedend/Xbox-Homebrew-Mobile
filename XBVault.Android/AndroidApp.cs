@@ -1,6 +1,5 @@
 using System;
 using Android.App;
-using Android.OS;
 using Android.Runtime;
 using Avalonia;
 using Avalonia.Android;
@@ -24,9 +23,9 @@ public class AndroidApp : AvaloniaAndroidApplication<App>
     /// to point <see cref="AppPaths"/> at the app-private storage.
     /// </para>
     /// </summary>
-    public override void OnCreate(Bundle? savedInstanceState)
+    public override void OnCreate()
     {
         AndroidPlatform.Initialize(this);
-        base.OnCreate(savedInstanceState);
+        base.OnCreate();
     }
 }

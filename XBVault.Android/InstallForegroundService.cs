@@ -18,7 +18,7 @@ namespace XBVault.Android;
 /// </summary>
 [Service(
     Exported = false,
-    ForegroundServiceType = Android.Content.PM.ForegroundService.TypeDataSync)]
+    ForegroundServiceType = global::Android.Content.PM.ForegroundService.TypeDataSync)]
 public sealed class InstallForegroundService : Service
 {
     /// <summary>Action that starts (or updates) the service.</summary>

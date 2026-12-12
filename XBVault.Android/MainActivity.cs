@@ -60,10 +60,10 @@ public class MainActivity : AvaloniaMainActivity
     internal const int FileSaveRequestCode = 0xB1;
 
     /// <summary>Pending result of the "open document" flow.</summary>
-    internal TaskCompletionSource<List<Android.Net.Uri>>? PendingOpenResult;
+    internal TaskCompletionSource<List<global::Android.Net.Uri>>? PendingOpenResult;
 
     /// <summary>Pending result of the "create document" flow.</summary>
-    internal TaskCompletionSource<Android.Net.Uri?>? PendingSaveResult;
+    internal TaskCompletionSource<global::Android.Net.Uri?>? PendingSaveResult;
 
     private AndroidFilePicker? _picker;
     private AndroidIntentRouter? _router;
@@ -437,9 +437,9 @@ public class MainActivity : AvaloniaMainActivity
         }
     }
 
-    private static List<Android.Net.Uri> ExtractUris(Intent? data)
+    private static List<global::Android.Net.Uri> ExtractUris(Intent? data)
     {
-        var uris = new List<Android.Net.Uri>();
+        var uris = new List<global::Android.Net.Uri>();
         if (data is null)
             return uris;
 
