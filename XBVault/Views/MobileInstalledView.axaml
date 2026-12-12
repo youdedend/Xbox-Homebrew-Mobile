@@ -38,10 +38,10 @@
       <Setter Property="Background" Value="Transparent"/>
     </Style>
     <Style Selector="TextBlock">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button.CardAction">
       <Setter Property="Background" Value="Transparent"/>
@@ -75,39 +75,43 @@
   <Grid RowDefinitions="Auto,Auto,*">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="16,12,16,8">
+    <StackPanel Grid.Row="0" Margin="18,20,18,14">
       <TextBlock Text="INSTALLED"
-                 FontFamily="{StaticResource TitleFont}"
-                 FontSize="18" FontWeight="Bold"
+                 FontFamily="{StaticResource MobileHeadingFont}"
+                 FontSize="21" FontWeight="Bold"
+                 LetterSpacing="0.5"
                  Foreground="{StaticResource TextBrush}"/>
       <TextBlock Text="Manage apps and emulators on your Xbox"
-                 FontSize="13" Foreground="{StaticResource TextMutedBrush}"
-                 Margin="0,2,0,0"/>
+                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
+                 Margin="0,4,0,0"/>
     </StackPanel>
 
     <!-- Search bar + Custom Install -->
     <Border Grid.Row="1"
             Background="{StaticResource SurfaceBrush}"
-            Padding="16,8"
+            Padding="16,12"
             BorderBrush="{StaticResource BorderBrush}"
             BorderThickness="0,0,0,1">
-      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
         <TextBox Grid.Column="0"
                  x:Name="SearchBox"
                  PlaceholderText="Search installed..."
                  Text="{Binding SearchText}"
-                 FontSize="15" Padding="12,10"/>
+                 FontSize="15" MinHeight="44"
+                 CornerRadius="8" Padding="14,0"/>
         <Button Grid.Column="1"
                 x:Name="SideloadBtn"
                 Click="OnSideloadClick"
-                Padding="14,10"
+                MinHeight="44" CornerRadius="8" Padding="16,0"
+                Background="{StaticResource SurfaceAltBrush}"
+                BorderThickness="0"
                 ToolTip.Tip="Install a custom package from file">
-          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
             <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-install-20.png"
-                   Width="20" Height="20" Stretch="Uniform"/>
-            <TextBlock Grid.Column="1" Text="Sideload" FontSize="14" FontWeight="SemiBold"
-                       VerticalAlignment="Center"/>
-          </Grid>
+                   Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Text="Sideload" FontSize="15" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+          </StackPanel>
         </Button>
       </Grid>
     </Border>
@@ -131,21 +135,24 @@
       <!-- Disconnected state -->
       <Border IsVisible="{Binding ShowDisconnected}"
               Background="{StaticResource BgBrush}">
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
           <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-disconnected-64.png"
-                 Width="64" Height="64" Stretch="Uniform"
-                 HorizontalAlignment="Center" Opacity="0.6"/>
-          <TextBlock Text="Not connected" FontSize="16" FontWeight="SemiBold"
-                     Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
+                 Width="76" Height="76" Stretch="Uniform"
+                 RenderOptions.BitmapInterpolationMode="MediumQuality"
+                 HorizontalAlignment="Center" Opacity="0.85"/>
+          <TextBlock Text="Not connected" FontSize="17" FontWeight="SemiBold"
+                     Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
           <TextBlock Text="Connect to access installed packages"
-                     FontSize="13" Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center"/>
+                     FontSize="14" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
           <Button Command="{Binding ConnectCommand}"
-                  Padding="20,12" FontSize="15"
+                  MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+                  Background="{StaticResource SurfaceAltBrush}"
+                  BorderThickness="0"
                   HorizontalAlignment="Center">
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="10">
               <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
-                     Width="22" Height="22" Stretch="Uniform"/>
-              <TextBlock Text="Connect" VerticalAlignment="Center"/>
+                     Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
+              <TextBlock Text="Connect" VerticalAlignment="Center" FontWeight="SemiBold"/>
             </StackPanel>
           </Button>
         </StackPanel>

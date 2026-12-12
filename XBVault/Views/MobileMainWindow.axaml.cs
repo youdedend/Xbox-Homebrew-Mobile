@@ -167,20 +167,28 @@ public partial class MobileMainWindow : UserControl
         vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(MainViewModel.IsXboxConnected))
-                UpdateConnectionIcon();
+                UpdateConnectionMenu();
         };
-        UpdateConnectionIcon();
+        UpdateConnectionMenu();
     }
 
-    private void UpdateConnectionIcon()
+    /// <summary>
+    /// Keeps the "Connect / Disconnect" entry of the overflow menu in sync with the
+    /// current Xbox connection state.
+    /// </summary>
+    private void UpdateConnectionMenu()
     {
         if (DataContext is not MainViewModel vm) return;
-        var uri = vm.IsXboxConnected
+
+        var connected = vm.IsXboxConnected;
+        ConnectMenuLabel.Text = connected ? "Disconnect" : "Connect to Xbox";
+
+        var uri = connected
             ? new Uri("avares://XBVault/Assets/Views/MainWindow/mainwindow-disconnect-32.png")
-            : new Uri("avares://XBVault/Assets/Views/MainWindow/mainwindow-connect-32.png");
+            : new Uri("avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png");
         try
         {
-            ConnectionIcon.Source = new Bitmap(AssetLoader.Open(uri));
+            ConnectMenuIcon.Source = new Bitmap(AssetLoader.Open(uri));
         }
         catch (Exception ex)
         {
@@ -244,9 +252,10 @@ public partial class MobileMainWindow : UserControl
         TabToolsBtn.Background = selected == 3 ? ActiveTabBgBrush : Avalonia.Media.Brushes.Transparent;
     }
 
-    private void OnConnectionClick(object? sender, RoutedEventArgs e)
+    private void OnMenuConnect(object? sender, RoutedEventArgs e)
     {
-        XBVault.Services.Logger.Info("Android: Connection icon clicked");
+        CloseHamburgerFlyout();
+        XBVault.Services.Logger.Info("Android: Menu → connection clicked");
         if (DataContext is MainViewModel vm)
         {
             if (vm.IsXboxConnected)

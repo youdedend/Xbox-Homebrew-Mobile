@@ -10,7 +10,7 @@
   <UserControl.Styles>
     <Style Selector="Border.CatalogCard">
       <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
-      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="CornerRadius" Value="12"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="ClipToBounds" Value="True"/>
       <Setter Property="Margin" Value="16,0,16,0"/>
@@ -21,7 +21,7 @@
       <Setter Property="Padding" Value="0"/>
     </Style>
     <Style Selector="ListBoxItem">
-      <Setter Property="Margin" Value="0,7,0,7"/>
+      <Setter Property="Margin" Value="0,8,0,8"/>
       <Setter Property="Padding" Value="0"/>
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
@@ -39,48 +39,59 @@
       <Setter Property="Background" Value="Transparent"/>
     </Style>
     <Style Selector="TextBlock">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
+    </Style>
+    <!-- The category filter is a green pill: light text on the accent fill -->
+    <Style Selector="ComboBoxItem">
+      <Setter Property="Foreground" Value="#F0F0F0"/>
+    </Style>
+    <Style Selector="ComboBoxItem:selected">
+      <Setter Property="Foreground" Value="#0D1117"/>
     </Style>
   </UserControl.Styles>
 
   <Grid RowDefinitions="Auto,Auto,Auto,*">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="16,12,16,8">
+    <StackPanel Grid.Row="0" Margin="18,20,18,14">
       <TextBlock Text="BROWSE"
-                 FontFamily="{StaticResource TitleFont}"
-                 FontSize="18" FontWeight="Bold"
+                 FontFamily="{StaticResource MobileHeadingFont}"
+                 FontSize="21" FontWeight="Bold"
+                 LetterSpacing="0.5"
                  Foreground="{StaticResource TextBrush}"/>
       <TextBlock Text="Discover homebrew apps and emulators"
-                 FontSize="13" Foreground="{StaticResource TextMutedBrush}"
-                 Margin="0,2,0,0"/>
+                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
+                 Margin="0,4,0,0"/>
     </StackPanel>
 
     <!-- Search bar + Sideload -->
     <Border Grid.Row="1"
             Background="{StaticResource SurfaceBrush}"
-            Padding="16,8"
+            Padding="16,12"
             BorderBrush="{StaticResource BorderBrush}"
             BorderThickness="0,0,0,1">
-      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
         <TextBox Grid.Column="0"
                  x:Name="SearchBox"
                  PlaceholderText="Search catalog..."
                  Text="{Binding SearchText}"
-                 FontSize="15" Padding="12,10"/>
+                 FontSize="15" MinHeight="44"
+                 CornerRadius="8" Padding="14,0"/>
         <Button Grid.Column="1"
                 Command="{Binding OpenCustomInstallCommand}"
-                Padding="14,10"
+                MinHeight="44" CornerRadius="8" Padding="16,0"
+                Background="{StaticResource SurfaceAltBrush}"
+                BorderThickness="0"
                 ToolTip.Tip="Install a custom package from file">
-          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
             <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-install-20.png"
-                   Width="20" Height="20" Stretch="Uniform"/>
-            <TextBlock Grid.Column="1" Text="Sideload" FontSize="14" FontWeight="SemiBold"
-                       VerticalAlignment="Center"/>
-          </Grid>
+                   Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Text="Sideload" FontSize="15" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+          </StackPanel>
         </Button>
       </Grid>
     </Border>
@@ -89,9 +100,14 @@
     <ComboBox Grid.Row="2"
               ItemsSource="{Binding Categories}"
               SelectedItem="{Binding SelectedCategory}"
-              Margin="16,8,16,8"
+              Margin="16,14,16,6"
               HorizontalAlignment="Stretch"
-              FontSize="14" Padding="12,8"/>
+              FontSize="15" MinHeight="38"
+              CornerRadius="8" Padding="14,0,0,0"
+              Background="{StaticResource ComboBoxBgBrush}"
+              Foreground="#F0F0F0"
+              BorderBrush="{StaticResource MobileComboBorderBrush}"
+              BorderThickness="1"/>
 
     <!-- Loading overlay -->
     <Border Grid.Row="3" IsVisible="{Binding IsLoading}"
@@ -152,35 +168,37 @@
                     </Panel>
                   </Border>
                   <!-- Badge overlay: top-right of image -->
-                  <Border CornerRadius="6" Padding="10,4"
+                  <Border CornerRadius="8" Padding="12,5"
                           HorizontalAlignment="Right" VerticalAlignment="Top"
                           Margin="0,10,12,0"
                           Background="{Binding BadgeBrush}"
                           IsVisible="{Binding ShowBadge}">
                     <TextBlock Text="{Binding BadgeText}"
-                               FontSize="10" FontWeight="Bold" Foreground="White"/>
+                               FontSize="11" FontWeight="Bold" Foreground="White"/>
                   </Border>
                 </Grid>
 
                 <!-- Row 1: Text content -->
-                <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" Padding="14,12,14,14">
-                  <StackPanel Spacing="5">
+                <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" Padding="16,13,16,15">
+                  <StackPanel Spacing="6">
                     <TextBlock Text="{Binding Name}"
-                               FontSize="16" FontWeight="SemiBold"
-                               Foreground="White"
+                               FontSize="17" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}"
                                TextWrapping="Wrap" MaxLines="2"/>
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                       <TextBlock Grid.Column="0" Text="{Binding Category}"
-                                 FontSize="12" FontWeight="SemiBold"
-                                 Foreground="{StaticResource AccentBrush}"/>
+                                 FontSize="13" FontWeight="SemiBold"
+                                 Foreground="{StaticResource AccentBrush}"
+                                 VerticalAlignment="Center"/>
                       <TextBlock Grid.Column="2"
                                  Text="{Binding Version}"
-                                 FontSize="12" Foreground="#888"/>
+                                 FontSize="13" Foreground="{StaticResource TextMutedBrush}"
+                                 VerticalAlignment="Center"/>
                     </Grid>
                     <TextBlock Text="{Binding Description}"
-                               FontSize="13" Foreground="#999"
+                               FontSize="13.5" Foreground="{StaticResource TextMutedBrush}"
                                TextWrapping="Wrap" MaxLines="2"
-                               Margin="0,2,0,0"/>
+                               Margin="0,1,0,0"/>
                   </StackPanel>
                 </Border>
               </Grid>

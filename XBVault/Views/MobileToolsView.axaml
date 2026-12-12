@@ -7,41 +7,56 @@
 
   <UserControl.Styles>
     <Style Selector="TextBlock">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
   </UserControl.Styles>
 
-  <Grid RowDefinitions="*">
+  <Grid RowDefinitions="Auto,*">
+
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Margin="18,20,18,14">
+      <TextBlock Text="TOOLS"
+                 FontFamily="{StaticResource MobileHeadingFont}"
+                 FontSize="21" FontWeight="Bold"
+                 LetterSpacing="0.5"
+                 Foreground="{StaticResource TextBrush}"/>
+      <TextBlock Text="Utilities and diagnostics for your Xbox"
+                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
+                 Margin="0,4,0,0"/>
+    </StackPanel>
 
     <!-- Disconnected state -->
-    <Border Grid.Row="0"
+    <Border Grid.Row="1"
             IsVisible="{Binding ShowDisconnected}"
             Background="{StaticResource BgBrush}">
-      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
         <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-disconnected-64.png"
-               Width="64" Height="64" Stretch="Uniform"
-               HorizontalAlignment="Center" Opacity="0.6"/>
-        <TextBlock Text="Not connected" FontSize="16" FontWeight="SemiBold"
-                   Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
+               Width="76" Height="76" Stretch="Uniform"
+               RenderOptions.BitmapInterpolationMode="MediumQuality"
+               HorizontalAlignment="Center" Opacity="0.85"/>
+        <TextBlock Text="Not connected" FontSize="17" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
         <TextBlock Text="Connect to access Xbox tools"
-                   FontSize="13" Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center"/>
+                   FontSize="14" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
         <Button Command="{Binding ConnectCommand}"
-                Padding="20,12" FontSize="15"
+                MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+                Background="{StaticResource SurfaceAltBrush}"
+                BorderThickness="0"
                 HorizontalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
             <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
-                   Width="22" Height="22" Stretch="Uniform"/>
-            <TextBlock Text="Connect" VerticalAlignment="Center"/>
+                   Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Text="Connect" VerticalAlignment="Center" FontWeight="SemiBold"/>
           </StackPanel>
         </Button>
       </StackPanel>
     </Border>
 
     <!-- Content -->
-    <ScrollViewer Grid.Row="0" IsVisible="{Binding ShowContent}">
+    <ScrollViewer Grid.Row="1" IsVisible="{Binding ShowContent}">
       <StackPanel Spacing="12" Margin="16,12" HorizontalAlignment="Stretch">
 
         <!-- Status banner -->

@@ -28,4 +28,17 @@ public class AndroidApp : AvaloniaAndroidApplication<App>
         AndroidPlatform.Initialize(this);
         base.OnCreate();
     }
+
+    /// <summary>
+    /// Registers the embedded Inter font collection on Android.
+    /// <para>
+    /// The phone shell (Vault One) renders its chrome with Inter so the app bar,
+    /// page titles and menu match the shipped reference design. Desktop already
+    /// registers the same collection through <c>.WithInterFont()</c>.
+    /// </para>
+    /// </summary>
+    protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
+    {
+        return builder.WithInterFont();
+    }
 }
