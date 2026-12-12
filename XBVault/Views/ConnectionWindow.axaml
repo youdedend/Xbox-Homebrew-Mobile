@@ -1,0 +1,151 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XBVault.ViewModels"
+        xmlns:sys="using:System"
+
+
+        x:Class="XBVault.Views.ConnectionWindow"
+        Classes="dialogWindow"
+        x:DataType="vm:ConnectionViewModel"
+        Title="XBVault - Xbox Connection"
+        Icon="avares://XBVault/Assets/Views/MainWindow/mainwindow-app.png"
+        WindowStartupLocation="CenterOwner"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowDecorations="None"
+        Background="{StaticResource SurfaceBrush}"
+        Cursor="{Binding Cursor}">
+
+  <Window.Styles>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+  </Window.Styles>
+
+  <Border BorderBrush="#447F3E" BorderThickness="2" Margin="1">
+    <Grid RowDefinitions="Auto,*">
+    <!-- Title Bar -->
+    <Grid Height="32"
+          PointerPressed="OnTitleBarPointerPressed"
+          Background="{StaticResource TitleGradient}">
+      <Grid.ColumnDefinitions>*,Auto</Grid.ColumnDefinitions>
+      <TextBlock Text="Xbox Connection"
+                 Foreground="#1A1A1A"
+                 FontSize="14"
+                 FontWeight="Bold"
+                 VerticalAlignment="Center"
+                 Margin="12,0"/>
+      <Button Grid.Column="1" Classes="WindowClose"
+              Click="OnCloseClick" ToolTip.Tip="Close"/>
+    </Grid>
+
+    <!-- Content -->
+    <Border Grid.Row="1"
+            BorderThickness="0">
+      <StackPanel Margin="12" Spacing="8">
+
+        <!-- Banner -->
+        <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-banner.png"
+               Stretch="None"
+               HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Establish Xbox connection"
+                   FontSize="14"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource AccentBrush}"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Details -->
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+          <TextBlock Text="Connect to Xbox Developer Mode via Device Portal"
+                     FontSize="12"
+                     Foreground="{StaticResource TextMutedBrush}"/>
+          <TextBlock Grid.Row="1"
+                     Text="Status:"
+                     FontSize="12"
+                     Foreground="{StaticResource TextDimBrush}"/>
+          <TextBlock Grid.Row="1" Grid.Column="1"
+                     Text="{Binding Progress, StringFormat={}{0:P0}}"
+                     FontSize="12"
+                     HorizontalAlignment="Right"/>
+        </Grid>
+
+        <!-- Terminal output -->
+        <Border Background="{StaticResource SurfaceAltBrush}"
+                CornerRadius="6"
+                Padding="8,6"
+                Height="135"
+                MaxHeight="135"
+                MinHeight="135">
+          <ScrollViewer x:Name="OutputScroll">
+            <ItemsControl ItemsSource="{Binding OutputLines}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="sys:String">
+                  <TextBlock Text="{Binding}"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="13"
+                  Foreground="{StaticResource AccentGlowBrush}"
+                                TextWrapping="Wrap"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Border>
+
+        <!-- Buttons + Progress -->
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <ProgressBar Grid.Column="0"
+                       IsIndeterminate="True"
+                       Height="4"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding IsRunning}"
+                       Foreground="{StaticResource AccentBrush}"
+                       Margin="0,0,8,0"/>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="CancelBtn"
+                    Command="{Binding CancelCommand}" Padding="10,6" MaxWidth="100"
+                    IsEnabled="{Binding IsActive, Converter={StaticResource BoolInverse}}">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                <Grid>
+                  <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-cancel-20.png"
+                         IsVisible="{Binding #CancelBtn.IsEnabled}"
+                         Width="20" Height="20" Stretch="Uniform"/>
+                  <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-cancel-20-disabled.png"
+                         IsVisible="{Binding #CancelBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
+                         Width="20" Height="20" Stretch="Uniform"/>
+                </Grid>
+                <TextBlock Grid.Column="1" Text="Cancel" VerticalAlignment="Center"/>
+              </Grid>
+            </Button>
+            <Button x:Name="ConnectBtn"
+                    Classes="Accent"
+                     Command="{Binding ConnectCommand}"
+                     IsEnabled="{Binding IsActive}"
+                    Padding="10,6" MaxWidth="120">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                <Grid>
+                  <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
+                         IsVisible="{Binding #ConnectBtn.IsEnabled}"
+                         Width="20" Height="20" Stretch="Uniform"/>
+                  <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20-disabled.png"
+                         IsVisible="{Binding #ConnectBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
+                         Width="20" Height="20" Stretch="Uniform"/>
+                </Grid>
+                <TextBlock Grid.Column="1" Text="Connect" VerticalAlignment="Center"/>
+              </Grid>
+            </Button>
+          </StackPanel>
+        </Grid>
+
+      </StackPanel>
+    </Border>
+    </Grid>
+  </Border>
+
+</Window>

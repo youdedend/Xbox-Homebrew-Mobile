@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:XBVault.Views"
+             x:Class="XBVault.Views.MobileScreenshotView"
+             x:DataType="views:MobileScreenshotViewModel"
+             Background="{StaticResource BgBrush}">
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*">
+
+    <!-- Capturing progress -->
+    <StackPanel Grid.Row="0"
+                IsVisible="{Binding IsCapturing}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+      <ProgressBar IsIndeterminate="True" Width="200"/>
+      <TextBlock Text="Capturing..." FontSize="14"
+                 Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
+    </StackPanel>
+
+    <!-- Status message -->
+    <Border Grid.Row="0"
+            IsVisible="{Binding HasStatus}"
+            Background="{StaticResource SurfaceBrush}"
+            BorderBrush="{StaticResource CardBorderBrush}"
+            BorderThickness="1" CornerRadius="8" Padding="16,12"
+            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+      <TextBlock Text="{Binding StatusMessage}"
+                 Foreground="{StaticResource TextMutedBrush}"
+                 FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    </Border>
+
+    <!-- Screenshot result: image + buttons -->
+    <ScrollViewer Grid.Row="1" IsVisible="{Binding HasScreenshot}">
+      <StackPanel Spacing="16" Margin="16" HorizontalAlignment="Center">
+        <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="8">
+          <Image Source="{Binding ScreenshotImage}"
+                 Stretch="Uniform" HorizontalAlignment="Center" MaxHeight="460"/>
+        </Border>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" HorizontalAlignment="Stretch">
+          <Button Grid.Column="0" Command="{Binding SaveScreenshotCommand}"
+                  Padding="16,14">
+            <Grid ColumnDefinitions="22,Auto" ColumnSpacing="8">
+              <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-save-20.png"
+                     Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Save Screenshot" FontSize="15" VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+          <Button Grid.Column="1" Command="{Binding CaptureScreenshotCommand}"
+                  Padding="16,14">
+            <Grid ColumnDefinitions="22,Auto" ColumnSpacing="8">
+              <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-screenshot-20.png"
+                     Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="Capture New" FontSize="15" VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Placeholder: icon + capture button when no screenshot -->
+    <StackPanel Grid.Row="1"
+                IsVisible="{Binding ShowCaptureButton}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+      <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-screenshot-100.png"
+             Width="64" Height="64" Stretch="Uniform" Opacity="0.4"/>
+      <TextBlock Text="No screenshot captured yet" FontSize="14"
+                 Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
+      <Button Command="{Binding CaptureScreenshotCommand}"
+              Padding="24,16" HorizontalAlignment="Center">
+        <Grid ColumnDefinitions="22,Auto" ColumnSpacing="8">
+          <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-screenshot-20.png"
+                 Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Text="Capture Screenshot" FontSize="15" VerticalAlignment="Center"/>
+        </Grid>
+      </Button>
+    </StackPanel>
+
+  </Grid>
+
+</UserControl>

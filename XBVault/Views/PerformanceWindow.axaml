@@ -1,0 +1,108 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XBVault.ViewModels"
+        x:Class="XBVault.Views.PerformanceWindow"
+        Classes="dialogWindow"
+        x:DataType="vm:PerformanceViewModel"
+        Title="XBVault - Xbox Performance"
+        Icon="avares://XBVault/Assets/Views/MainWindow/mainwindow-app.png"
+        WindowStartupLocation="CenterOwner"
+        Width="960" Height="640"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowDecorations="None"
+        Background="{StaticResource SurfaceBrush}">
+
+  <Window.Styles>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+  </Window.Styles>
+
+  <Border BorderBrush="#447F3E" BorderThickness="2" Margin="1">
+    <Grid RowDefinitions="Auto,*">
+
+      <Grid Height="32" PointerPressed="OnTitleBarPointerPressed"
+            Background="{StaticResource TitleGradient}">
+        <Grid.ColumnDefinitions>*,Auto</Grid.ColumnDefinitions>
+        <TextBlock Text="Xbox Performance"
+                   Foreground="#1A1A1A" FontSize="14" FontWeight="Bold"
+                   VerticalAlignment="Center" Margin="12,0"/>
+        <Button Grid.Column="1" Classes="WindowClose"
+                Click="OnCloseClick" ToolTip.Tip="Close"/>
+      </Grid>
+
+      <Border Grid.Row="1" Padding="16">
+        <Grid RowDefinitions="Auto,*,Auto">
+
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <Button Command="{Binding StopMonitoringCommand}"
+                    IsEnabled="{Binding IsMonitoring}"
+                    Padding="14,8">
+              <TextBlock Text="Stop"/>
+            </Button>
+            <Button Command="{Binding StartMonitoringCommand}"
+                    IsEnabled="{Binding IsMonitoring, Converter={StaticResource BoolInverse}}"
+                    Padding="14,8">
+              <TextBlock Text="Start Monitoring"/>
+            </Button>
+            <TextBlock Text="{Binding LastUpdate, StringFormat='Last update: {0}'}"
+                       FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+          </StackPanel>
+
+          <Grid Grid.Row="1"
+                RowDefinitions="*,*"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12" RowSpacing="12">
+
+            <Border Grid.Row="0" Grid.Column="0" Classes="Card" Padding="0"
+                    VerticalAlignment="Stretch">
+              <ContentControl Content="{Binding CpuChart}"/>
+            </Border>
+
+            <Border Grid.Row="0" Grid.Column="1" Classes="Card" Padding="0"
+                    VerticalAlignment="Stretch">
+              <ContentControl Content="{Binding GpuChart}"/>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="0" Classes="Card" Padding="0"
+                    VerticalAlignment="Stretch">
+              <Grid RowDefinitions="*,Auto">
+                <ContentControl Content="{Binding MemoryChart}"/>
+                <TextBlock Grid.Row="1"
+                           Text="{Binding CurrentMemoryDetail}"
+                           FontSize="11"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,4,0,6"/>
+              </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Classes="Card" Padding="0"
+                    VerticalAlignment="Stretch">
+              <Grid RowDefinitions="*,Auto">
+                <ContentControl Content="{Binding IoChart}"/>
+                <TextBlock Grid.Row="1"
+                           Text="R / W / Other"
+                           FontSize="11"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,4,0,6"/>
+              </Grid>
+            </Border>
+
+          </Grid>
+
+          <TextBlock Grid.Row="2"
+                     Text="Real-time performance data from Xbox Device Portal"
+                     FontSize="11" Foreground="{StaticResource TextDimBrush}"
+                     HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+        </Grid>
+      </Border>
+
+    </Grid>
+  </Border>
+
+</Window>

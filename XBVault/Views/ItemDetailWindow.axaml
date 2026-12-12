@@ -1,0 +1,669 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XBVault.ViewModels"
+        xmlns:models="using:XBVault.Models"
+        xmlns:sys="using:System"
+        xmlns:controls="using:XBVault.Controls"
+        x:Class="XBVault.Views.ItemDetailWindow"
+        Classes="dialogWindow"
+        x:DataType="vm:BrowseViewModel"
+        Title="XBVault - Item Details"
+        Icon="avares://XBVault/Assets/Views/MainWindow/mainwindow-app.png"
+        Width="540" Height="740"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowDecorations="None"
+        Background="{StaticResource SurfaceBrush}">
+
+  <Window.Styles>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+  </Window.Styles>
+
+  <Border BorderBrush="#447F3E" BorderThickness="2" Margin="1">
+    <Grid RowDefinitions="Auto,*">
+      <!-- Title Bar -->
+      <Grid Height="32"
+            PointerPressed="OnTitleBarPointerPressed"
+            Background="{StaticResource TitleGradient}">
+        <Grid.ColumnDefinitions>*,Auto</Grid.ColumnDefinitions>
+        <TextBlock Text="Item Details"
+                   Foreground="#1A1A1A"
+                   FontSize="14"
+                   FontWeight="Bold"
+                   VerticalAlignment="Center"
+                   Margin="12,0"/>
+        <Button Grid.Column="1" Classes="WindowClose"
+                Click="OnCloseClick" ToolTip.Tip="Close"/>
+      </Grid>
+
+      <!-- Content -->
+      <Border Grid.Row="1" BorderThickness="0">
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="16">
+
+          <!-- Name -->
+          <TextBlock Grid.Row="0"
+                     Text="{Binding SelectedItem.Name}"
+                     FontSize="20"
+                     FontWeight="Bold"
+                     TextWrapping="Wrap"/>
+
+          <!-- Thumbnail -->
+                  <Border Grid.Row="1"
+                          CornerRadius="8"
+                          Background="{StaticResource SurfaceAltBrush}"
+                          Height="280"
+                          HorizontalAlignment="Stretch"
+                          Margin="0,16,0,0">
+            <Grid>
+              <Image Source="{Binding SelectedItem.Thumbnail}"
+                     Stretch="UniformToFill"
+                     RenderOptions.BitmapInterpolationMode="HighQuality"
+                     IsVisible="{Binding SelectedItem.IsThumbnailLoading, Converter={StaticResource BoolInverse}}"/>
+              <Border Background="{StaticResource SurfaceAltBrush}"
+                      IsVisible="{Binding SelectedItem.IsThumbnailLoading}">
+                <controls:CdSpinner/>
+              </Border>
+            </Grid>
+          </Border>
+
+          <!-- Content area: description scroll OR install overlay -->
+          <Grid Grid.Row="2" Margin="0,16,0,0">
+            <!-- Normal description view -->
+            <ScrollViewer IsVisible="{Binding ShowDescriptionPanel}">
+              <StackPanel Spacing="16">
+
+                <Border IsVisible="{Binding ShowWindowsToolBanner}"
+                        Background="#2AE74C3C"
+                        BorderBrush="#55E74C3C"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,8">
+                  <TextBlock Text="⚠ This is a Windows tool — not installable on Xbox"
+                             FontSize="12"
+                             Foreground="#EEE"
+                             TextWrapping="Wrap"/>
+                </Border>
+
+                <!-- Not connected banner -->
+                <Border IsVisible="{Binding ShowConnectButton}"
+                        Background="#2A7F8C8D"
+                        BorderBrush="#557F8C8D"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,8">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-disconnected-16.png"
+                           Width="26" Height="26" Stretch="Uniform"
+                           VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                      <TextBlock Text="Not connected to Xbox"
+                                 FontSize="13" FontWeight="SemiBold" Foreground="#EEE"/>
+                      <TextBlock Text="Install status appears after you connect."
+                                 FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                                 TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+
+                <!-- Installed status chip -->
+                <Border IsVisible="{Binding ShowDetailReinstallButton}"
+                        Background="#2A2ECC71"
+                        BorderBrush="#552ECC71"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,8">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-connected-16.png"
+                           Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="{Binding DetailStatusText}"
+                               FontSize="12" FontWeight="SemiBold"
+                               Foreground="#2ECC71" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                  </Grid>
+                </Border>
+                <!-- Update available chip -->
+                <Border IsVisible="{Binding ShowDetailUpdateButton}"
+                        Background="#2A2ECC71"
+                        BorderBrush="#552ECC71"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,8">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-connected-16.png"
+                           Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="{Binding DetailStatusText}"
+                               FontSize="12" FontWeight="SemiBold"
+                               Foreground="#2ECC71" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                  </Grid>
+                </Border>
+
+                <TextBlock Text="{Binding SelectedItem.Category}"
+                           FontSize="12"
+                           Foreground="{StaticResource AccentBrush}"/>
+
+                <TextBlock Text="{Binding SelectedItem.Description}"
+                           FontSize="13"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           TextWrapping="Wrap"/>
+
+                <Separator Background="{StaticResource BorderBrush}"
+                           Height="1"/>
+
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="8">
+                  <TextBlock Text="Version"
+                             Foreground="{StaticResource TextDimBrush}"
+                             FontSize="12" Grid.Row="0"/>
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding SelectedItem.Version}"
+                             FontSize="12" Grid.Row="0"/>
+
+                  <TextBlock Text="Developer"
+                             Foreground="{StaticResource TextDimBrush}"
+                             FontSize="12" Grid.Row="1"/>
+                  <Button Grid.Column="1"
+                          Click="OnDeveloperClick"
+                          Cursor="Hand"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          FontSize="12"
+                          Foreground="{StaticResource AccentBrush}"
+                          Padding="0"
+                          HorizontalAlignment="Left"
+                          Grid.Row="1"
+                          ToolTip.Tip="Click for links">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <TextBlock Text="{Binding SelectedItem.Developer}"
+                                 VerticalAlignment="Center"/>
+                      <TextBlock Text="▾" FontSize="9"
+                                 Foreground="{StaticResource TextDimBrush}"
+                                 VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Button>
+
+                  <TextBlock Text="UWP Port by"
+                             Foreground="{StaticResource TextDimBrush}"
+                             FontSize="12" Grid.Row="2"
+                             IsVisible="{Binding SelectedItem.UwpPortBy, Converter={StaticResource StringNotEmpty}}"/>
+                  <Button Grid.Column="1"
+                          Click="OnUwpPortByClick"
+                          Cursor="Hand"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          FontSize="12"
+                          Foreground="{StaticResource AccentBrush}"
+                          Padding="0"
+                          HorizontalAlignment="Left"
+                          Grid.Row="2"
+                          IsVisible="{Binding SelectedItem.UwpPortBy, Converter={StaticResource StringNotEmpty}}"
+                          ToolTip.Tip="Click for links">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <TextBlock Text="{Binding SelectedItem.UwpPortBy}"
+                                 VerticalAlignment="Center"/>
+                      <TextBlock Text="▾" FontSize="9"
+                                 Foreground="{StaticResource TextDimBrush}"
+                                 VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Button>
+
+                  <TextBlock Text="Maintained by"
+                             Foreground="{StaticResource TextDimBrush}"
+                             FontSize="12" Grid.Row="3"
+                             IsVisible="{Binding SelectedItem.MaintainedBy, Converter={StaticResource StringNotEmpty}}"/>
+                  <Button Grid.Column="1"
+                          Click="OnMaintainedByClick"
+                          Cursor="Hand"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          FontSize="12"
+                          Foreground="{StaticResource AccentBrush}"
+                          Padding="0"
+                          HorizontalAlignment="Left"
+                          Grid.Row="3"
+                          IsVisible="{Binding SelectedItem.MaintainedBy, Converter={StaticResource StringNotEmpty}}"
+                          ToolTip.Tip="Click for links">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <TextBlock Text="{Binding SelectedItem.MaintainedBy}"
+                                 VerticalAlignment="Center"/>
+                      <TextBlock Text="▾" FontSize="9"
+                                 Foreground="{StaticResource TextDimBrush}"
+                                 VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Button>
+
+                  <TextBlock Text="Release date"
+                             Foreground="{StaticResource TextDimBrush}"
+                             FontSize="12" Grid.Row="4"/>
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding SelectedItem.ReleaseDate}"
+                             FontSize="12" Grid.Row="4"/>
+
+                  <TextBlock Text="Compatibility"
+                             Foreground="{StaticResource TextDimBrush}"
+                             FontSize="12" Grid.Row="5"/>
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding SelectedItem.Compatibility}"
+                             FontSize="12" Grid.Row="5"/>
+                </Grid>
+
+                <StackPanel Spacing="4"
+                            IsVisible="{Binding SelectedItem.Requirements.Count, Converter={StaticResource IntToBool}}">
+                  <TextBlock Text="Requirements"
+                             FontSize="12"
+                             FontWeight="SemiBold"/>
+                  <ItemsControl ItemsSource="{Binding SelectedItem.Requirements}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="sys:String">
+                        <TextBlock Text="{Binding}"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="12,2,0,2"/>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="4"
+                            IsVisible="{Binding SelectedItem.Features.Count, Converter={StaticResource IntToBool}}">
+                  <TextBlock Text="Features"
+                             FontSize="12"
+                             FontWeight="SemiBold"/>
+                  <ItemsControl ItemsSource="{Binding SelectedItem.Features}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="sys:String">
+                        <TextBlock Text="{Binding}"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="12,2,0,2"/>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <!-- Contributors -->
+                <StackPanel Spacing="4"
+                            IsVisible="{Binding SelectedItem.HasContributors}">
+                  <TextBlock Text="Contributors"
+                             FontSize="12"
+                             FontWeight="SemiBold"/>
+                  <ItemsControl ItemsSource="{Binding SelectedItem.Contributors}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="models:Contributor">
+                        <Button Click="OnContributorClick"
+                                Cursor="Hand"
+                                Background="{StaticResource SurfaceAltBrush}"
+                                BorderThickness="0"
+                                CornerRadius="4"
+                                Padding="8,4"
+                                Margin="0,2,6,2"
+                                ToolTip.Tip="Click for links">
+                          <TextBlock Text="{Binding Name}"
+                                     FontSize="11"
+                                     Foreground="{StaticResource AccentBrush}"/>
+                        </Button>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+              </StackPanel>
+            </ScrollViewer>
+
+            <!-- Install overlay -->
+            <Border IsVisible="{Binding ShowInstallOverlay}"
+                    Background="#E01A1D23">
+            <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="10">
+              <Image x:Name="InstallSpinner"
+                     Source="avares://XBVault/Assets/Views/InstalledView/installed-spinner-48.png"
+                     Width="48" Height="48"
+                     Stretch="Uniform"
+                     HorizontalAlignment="Center"
+                     RenderTransformOrigin="50% 50%"
+                     IsVisible="{Binding InstallComplete, Converter={StaticResource BoolInverse}}">
+                <Image.RenderTransform>
+                  <RotateTransform Angle="0"/>
+                </Image.RenderTransform>
+              </Image>
+              <!-- Result: success or failure -->
+              <StackPanel Spacing="10"
+                          IsVisible="{Binding InstallComplete}">
+                <!-- Success -->
+                <StackPanel Spacing="10"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding InstallSuccess}">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-success-100.png"
+                         Width="100" Height="100" Stretch="Uniform"
+                         HorizontalAlignment="Center"/>
+                  <TextBlock Text="Install complete!"
+                             FontSize="22" FontWeight="Bold"
+                             Foreground="{StaticResource SuccessBrush}"
+                             TextAlignment="Center"/>
+                </StackPanel>
+                <!-- Failure -->
+                <StackPanel Spacing="10"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding InstallSuccess, Converter={StaticResource BoolInverse}}">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-failure-100.png"
+                         Width="100" Height="100" Stretch="Uniform"
+                         HorizontalAlignment="Center"/>
+                  <TextBlock Text="Install failed"
+                             FontSize="22" FontWeight="Bold"
+                             Foreground="{StaticResource DangerBrush}"
+                             TextAlignment="Center"/>
+                  <TextBlock Text="{Binding InstallResultMessage}"
+                             FontSize="13"
+                             Foreground="{StaticResource TextMutedBrush}"
+                             HorizontalAlignment="Center"
+                             TextWrapping="Wrap"
+                             MaxWidth="300"
+                             TextAlignment="Center"/>
+                </StackPanel>
+              </StackPanel>
+              <ProgressBar Value="{Binding InstallProgress}"
+                           Maximum="1"
+                           Width="260"
+                           Height="6"
+                           Foreground="{StaticResource AccentBrush}"
+                           IsVisible="{Binding InstallComplete, Converter={StaticResource BoolInverse}}"/>
+              <TextBlock Text="{Binding CurrentFile}"
+                         FontSize="11"
+                         Foreground="{StaticResource TextDimBrush}"
+                         TextAlignment="Center"
+                         TextWrapping="Wrap"
+                         MaxWidth="400"
+                         IsVisible="{Binding InstallComplete, Converter={StaticResource BoolInverse}}"/>
+              <ProgressBar IsIndeterminate="True"
+                           IsVisible="{Binding InstallComplete, Converter={StaticResource BoolInverse}}"
+                           Width="260"
+                           Height="4"
+                           Foreground="{StaticResource AccentDimBrush}"/>
+              <TextBlock Text="{Binding PackageStatus}"
+                          FontSize="11"
+                          Foreground="{StaticResource TextDimBrush}"
+                          TextAlignment="Center"
+                          TextWrapping="Wrap"
+                          MaxWidth="400"
+                          IsVisible="{Binding InstallComplete, Converter={StaticResource BoolInverse}}"/>
+            </StackPanel>
+            </Border>
+
+            <!-- Uninstall overlay -->
+            <Border IsVisible="{Binding ShowUninstallOverlay}"
+                    Background="#E01A1D23">
+              <StackPanel VerticalAlignment="Center"
+                          HorizontalAlignment="Center"
+                          Spacing="12">
+                <Image x:Name="UninstallSpinner"
+                       Source="avares://XBVault/Assets/Views/InstalledView/installed-spinner-48.png"
+                       Width="48" Height="48"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center"
+                       RenderTransformOrigin="50% 50%"
+                       IsVisible="{Binding UninstallDetailFailed, Converter={StaticResource BoolInverse}}">
+                  <Image.RenderTransform>
+                    <RotateTransform Angle="0"/>
+                  </Image.RenderTransform>
+                </Image>
+                <StackPanel Spacing="10"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding UninstallDetailFailed}">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-failure-100.png"
+                         Width="100" Height="100" Stretch="Uniform"
+                         HorizontalAlignment="Center"/>
+                  <TextBlock Text="Uninstall failed"
+                             FontSize="22" FontWeight="Bold"
+                             Foreground="{StaticResource DangerBrush}"
+                             TextAlignment="Center"/>
+                  <TextBlock Text="{Binding UninstallResultMessage}"
+                             FontSize="13"
+                             Foreground="{StaticResource TextMutedBrush}"
+                             HorizontalAlignment="Center"
+                             TextWrapping="Wrap"
+                             MaxWidth="300"
+                             TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Spacing="6"
+                            IsVisible="{Binding UninstallDetailFailed, Converter={StaticResource BoolInverse}}">
+                  <TextBlock Text="Uninstalling..."
+                             FontSize="20" FontWeight="Bold"
+                             Foreground="{StaticResource SuccessBrush}"
+                             TextAlignment="Center"/>
+                  <ProgressBar IsIndeterminate="True"
+                               Width="260" Height="4"
+                               Foreground="{StaticResource AccentBrush}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- Links (always visible) -->
+          <StackPanel Grid.Row="3" Margin="0,12,0,0"
+                      IsVisible="{Binding ShowDescriptionPanel}">
+            <Separator Background="{StaticResource BorderBrush}" Height="1" Margin="0,0,0,8"/>
+            <WrapPanel Orientation="Horizontal">
+              <!-- Setup Guide -->
+              <Button Padding="6,4" Margin="0,0,6,4"
+                      Command="{Binding OpenLinkCommand}"
+                      CommandParameter="{Binding SelectedItem.SetupGuideUrl}"
+                      IsVisible="{Binding SelectedItem.SetupGuideUrl, Converter={StaticResource StringNotEmpty}}"
+                      Cursor="Hand">
+                <StackPanel Orientation="Horizontal" Spacing="3">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-guide-20.png"
+                         Width="14" Height="14" Stretch="Uniform"/>
+                  <TextBlock Text="Guide" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <!-- Tutorial -->
+              <Button Padding="6,4" Margin="0,0,6,4"
+                      Command="{Binding OpenLinkCommand}"
+                      CommandParameter="{Binding SelectedItem.TutorialUrl}"
+                      IsVisible="{Binding SelectedItem.TutorialUrl, Converter={StaticResource StringNotEmpty}}"
+                      Cursor="Hand">
+                <StackPanel Orientation="Horizontal" Spacing="3">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-youtube-20.png"
+                         Width="14" Height="14" Stretch="Uniform"/>
+                  <TextBlock Text="Tutorial" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <!-- Release Notes -->
+              <Button Padding="6,4" Margin="0,0,6,4"
+                      Command="{Binding OpenLinkCommand}"
+                      CommandParameter="{Binding SelectedItem.ReleaseNotesUrl}"
+                      IsVisible="{Binding SelectedItem.ReleaseNotesUrl, Converter={StaticResource StringNotEmpty}}"
+                      Cursor="Hand">
+                <StackPanel Orientation="Horizontal" Spacing="3">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-notes-20.png"
+                         Width="14" Height="14" Stretch="Uniform"/>
+                  <TextBlock Text="Notes" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <!-- Source Code -->
+              <Button Padding="6,4" Margin="0,0,6,4"
+                      Command="{Binding OpenLinkCommand}"
+                      CommandParameter="{Binding SelectedItem.SourceCodeUrl}"
+                      IsVisible="{Binding SelectedItem.SourceCodeUrl, Converter={StaticResource StringNotEmpty}}"
+                      Cursor="Hand">
+                <StackPanel Orientation="Horizontal" Spacing="3">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-github-20.png"
+                         Width="14" Height="14" Stretch="Uniform"/>
+                  <TextBlock Text="Source" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <!-- Website -->
+              <Button Padding="6,4" Margin="0,0,6,4"
+                      Command="{Binding OpenLinkCommand}"
+                      CommandParameter="{Binding SelectedItem.Url}"
+                      IsVisible="{Binding SelectedItem.Url, Converter={StaticResource StringNotEmpty}}"
+                      Cursor="Hand">
+                <StackPanel Orientation="Horizontal" Spacing="3">
+                  <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-globe-16.png"
+                         Width="14" Height="14" Stretch="Uniform"/>
+                  <TextBlock Text="Website" FontSize="10" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </WrapPanel>
+          </StackPanel>
+
+          <!-- Footer -->
+          <StackPanel Grid.Row="4" Margin="0,12,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <!-- Left: Close (hidden during install) -->
+              <Button Grid.Column="0"
+                      Padding="16,10"
+                      HorizontalAlignment="Left"
+                      Command="{Binding CloseDetailCommand}"
+                      IsVisible="{Binding IsInstalling, Converter={StaticResource BoolInverse}}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Icons/close-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Close"
+                             FontSize="13"
+                             FontWeight="SemiBold"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+              <!-- Left: Abort (visible during install) -->
+              <Button Grid.Column="0"
+                      Padding="16,10"
+                      HorizontalAlignment="Left"
+                      Command="{Binding AbortInstallCommand}"
+                      IsVisible="{Binding IsInstalling}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Icons/close-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Abort"
+                             FontSize="13"
+                             FontWeight="SemiBold"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+
+              <!-- Right: actions derived from connection + install state -->
+              <StackPanel Grid.Column="2"
+                          Orientation="Horizontal"
+                          Spacing="8">
+                <!-- Connect (not connected) -->
+                <Button x:Name="ConnectBtn"
+                        Classes="Accent"
+                        Padding="20,10"
+                        Command="{Binding ConnectFromDetailCommand}"
+                        IsVisible="{Binding ShowConnectButton}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-connect-32.png"
+                           Width="20" Height="20" Stretch="Uniform"/>
+                    <TextBlock Grid.Column="1" Text="Connect"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+                </Button>
+                <!-- Install (connected, not installed) -->
+                <Button x:Name="InstallBtn"
+                        Classes="Accent"
+                        Padding="20,10"
+                        Click="OnInstallClick"
+                        IsEnabled="{Binding CanInstallXboxItem}"
+                        IsVisible="{Binding ShowDetailInstallButton}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <Grid>
+                      <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-install-20.png"
+                             IsVisible="{Binding #InstallBtn.IsEnabled}"
+                             Width="20" Height="20" Stretch="Uniform"/>
+                      <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-install-20-disabled.png"
+                             IsVisible="{Binding #InstallBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
+                             Width="20" Height="20" Stretch="Uniform"/>
+                    </Grid>
+                    <TextBlock Grid.Column="1" Text="Install"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+                </Button>
+                <!-- Update (installed, outdated) -->
+                <Button x:Name="UpdateDetailBtn"
+                        Classes="Accent"
+                        Padding="20,10"
+                        Click="OnInstallClick"
+                        IsEnabled="{Binding CanInstallXboxItem}"
+                        IsVisible="{Binding ShowDetailUpdateButton}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <Grid>
+                      <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-update-20.png"
+                             IsVisible="{Binding #UpdateDetailBtn.IsEnabled}"
+                             Width="20" Height="20" Stretch="Uniform"/>
+                      <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-update-20-disabled.png"
+                             IsVisible="{Binding #UpdateDetailBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
+                             Width="20" Height="20" Stretch="Uniform"/>
+                    </Grid>
+                    <TextBlock Grid.Column="1" Text="Update"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+                </Button>
+                <!-- Finish (install/update complete) -->
+                <Button x:Name="FinishBtn"
+                        Classes="Accent"
+                        Padding="20,10"
+                        Click="OnUpdateFinishClick"
+                        IsVisible="{Binding ShowFinishButton}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-success-16.png"
+                           Width="20" Height="20" Stretch="Uniform"/>
+                    <TextBlock Grid.Column="1" Text="Finish"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+                </Button>
+                <!-- Reinstall (installed, up to date) -->
+                <Button x:Name="ReinstallBtn"
+                        Classes="Accent"
+                        Padding="20,10"
+                        Command="{Binding ReinstallFromDetailCommand}"
+                        IsVisible="{Binding ShowDetailReinstallButton}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-update-20.png"
+                           Width="20" Height="20" Stretch="Uniform"/>
+                    <TextBlock Grid.Column="1" Text="Reinstall"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+                </Button>
+                <!-- Uninstall (installed) -->
+                <Button x:Name="UninstallDetailBtn"
+                        Classes="Danger"
+                        Padding="20,10"
+                        Command="{Binding UninstallFromDetailCommand}"
+                        IsVisible="{Binding ShowDetailUninstallButton}">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-uninstall-20.png"
+                           Width="20" Height="20" Stretch="Uniform"/>
+                    <TextBlock Grid.Column="1" Text="Uninstall"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+                </Button>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+
+</Window>

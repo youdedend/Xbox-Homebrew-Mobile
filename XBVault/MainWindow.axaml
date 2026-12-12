@@ -1,0 +1,773 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XBVault.ViewModels"
+        xmlns:v="using:XBVault.Views"
+        xmlns:models="using:XBVault.Models"
+         x:Class="XBVault.MainWindow"
+         x:DataType="vm:MainViewModel"
+         x:Name="Root"
+        Title="XBVault - Home"
+        Width="1140" Height="1000"
+        MinWidth="960" MinHeight="720"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://XBVault/Assets/Views/MainWindow/mainwindow-app.png"
+        Background="{StaticResource BgBrush}"
+        WindowDecorations="None">
+
+  <Window.Styles>
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+    </Style>
+
+    <Style Selector="Button.SidebarBtn">
+      <Style.Resources>
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#332F333A"/>
+        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#552F333A"/>
+      </Style.Resources>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Padding" Value="0,7"/>
+      <Setter Property="Foreground" Value="#CCC"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+    </Style>
+
+    <Style Selector="Button#ConnectPulseBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Padding" Value="0,7"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Setter Property="Foreground" Value="#CCC"/>
+      <Style.Animations>
+        <Animation Duration="0:0:1.5" IterationCount="INFINITE" FillMode="Both">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+          <KeyFrame Cue="50%">
+            <Setter Property="Opacity" Value="0.4"/>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <Style Selector="ListBoxItem.nav-item:pointerover">
+      <Setter Property="RenderTransform" Value="scale(1.03)"/>
+    </Style>
+
+    <Style Selector="ListBoxItem.nav-item:pressed">
+      <Setter Property="RenderTransform" Value="scale(0.98)"/>
+    </Style>
+
+    <Style Selector="ListBoxItem.nav-item:selected">
+      <Setter Property="RenderTransform" Value="scale(1)"/>
+      <Style Selector="^ > Grid > Border">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Opacity" Value="1"/>
+      </Style>
+    </Style>
+
+    <Style Selector="ListBoxItem.nav-item">
+      <Setter Property="Transitions">
+        <Setter.Value>
+          <Transitions>
+            <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15"/>
+          </Transitions>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style Selector="Image.statusDot">
+      <Style.Animations>
+        <Animation Duration="0:0:2" IterationCount="INFINITE" FillMode="Both">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+          <KeyFrame Cue="50%">
+            <Setter Property="Opacity" Value="0.5"/>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <Style Selector="StackPanel.brand-logo">
+      <Style.Animations>
+        <Animation Duration="0:0:2.5" IterationCount="Infinite" FillMode="Both">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0.85"/>
+          </KeyFrame>
+          <KeyFrame Cue="50%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="0.85"/>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <Style Selector="Button#DiscordBtn:pointerover">
+      <Setter Property="Background" Value="#5B63E0"/>
+    </Style>
+
+    <Style Selector="Button#DiscordBtn:pressed">
+      <Setter Property="Background" Value="#3D44B8"/>
+    </Style>
+
+    <Style Selector="Border.toast-card">
+      <Setter Property="Background" Value="#EB1A1D23"/>
+      <Setter Property="Transitions">
+        <Setter.Value>
+          <Transitions>
+            <BrushTransition Property="Background" Duration="0:0:0.15"/>
+          </Transitions>
+        </Setter.Value>
+      </Setter>
+      <Style.Animations>
+        <Animation Duration="0:0:0.25" FillMode="Forward">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0"/>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <Style Selector="Border.toast-card:pointerover">
+      <Setter Property="Background" Value="{StaticResource AccentHoverDarkBrush}"/>
+    </Style>
+
+    <Style Selector="Border.toast-card.toast-closing">
+      <Style.Animations>
+        <Animation Duration="0:0:0.25" FillMode="Forward">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="1"/>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="0"/>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <Style Selector="Button.topbar-icon">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="6,4"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Focusable" Value="False"/>
+    </Style>
+
+    <Style Selector="Button.topbar-icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
+    </Style>
+  </Window.Styles>
+
+  <Border BorderBrush="#447F3E" BorderThickness="2" Margin="1">
+    <Grid RowDefinitions="32,*" ColumnDefinitions="220,*">
+
+      <!-- Modal dim overlay (covers entire window when dialog is open) -->
+      <Border x:Name="ModalDimOverlay"
+              Grid.RowSpan="2" Grid.ColumnSpan="2"
+              Background="#B3000000"
+              Opacity="0"
+              IsHitTestVisible="False"
+              ZIndex="100">
+        <Border.Transitions>
+          <Transitions>
+            <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+          </Transitions>
+        </Border.Transitions>
+      </Border>
+
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Height="6" VerticalAlignment="Top" Background="Transparent" ZIndex="10"
+              Cursor="TopSide" PointerPressed="OnResizeNorthPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Height="6" VerticalAlignment="Bottom" Background="Transparent" ZIndex="10"
+              Cursor="BottomSide" PointerPressed="OnResizeSouthPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="6" HorizontalAlignment="Left" Background="Transparent" ZIndex="10"
+              Cursor="LeftSide" PointerPressed="OnResizeWestPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="6" HorizontalAlignment="Right" Background="Transparent" ZIndex="10"
+              Cursor="RightSide" PointerPressed="OnResizeEastPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" ZIndex="11"
+              Cursor="TopLeftCorner" PointerPressed="OnResizeNorthWestPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" ZIndex="11"
+              Cursor="TopRightCorner" PointerPressed="OnResizeNorthEastPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" ZIndex="11"
+              Cursor="BottomLeftCorner" PointerPressed="OnResizeSouthWestPointerPressed"/>
+      <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" ZIndex="11"
+              Cursor="BottomRightCorner" PointerPressed="OnResizeSouthEastPointerPressed"/>
+
+    <!-- Title Bar -->
+      <Grid Grid.ColumnSpan="2" Height="32"
+            PointerPressed="OnTitleBarPointerPressed"
+            Background="{StaticResource TitleGradient}">
+      <Grid.ColumnDefinitions>*,Auto,Auto,Auto</Grid.ColumnDefinitions>
+      <TextBlock Text="XB Homebrew Vault"
+                 Foreground="#1A1A1A"
+                 FontSize="14"
+                 FontWeight="Bold"
+                 VerticalAlignment="Center"
+                 Margin="12,0"/>
+      <Button Grid.Column="1" Width="32" Height="32"
+              Padding="0" BorderThickness="0"
+              Click="OnMinimizeClick"
+              Cursor="Hand" Focusable="False"
+              ToolTip.Tip="Minimize">
+        <Grid>
+          <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-minimize-20.png"
+                 Width="20" Height="20" Stretch="Uniform"/>
+        </Grid>
+        <Button.Styles>
+          <Style Selector="Button">
+            <Setter Property="Background" Value="Transparent"/>
+          </Style>
+          <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#33555555"/>
+          </Style>
+          <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#33555555"/>
+          </Style>
+        </Button.Styles>
+      </Button>
+      <Button Grid.Column="2" Width="32" Height="32"
+              x:Name="MaximizeRestoreButton"
+              Padding="0" BorderThickness="0"
+              Click="OnMaximizeRestoreClick"
+              Cursor="Hand" Focusable="False"
+              ToolTip.Tip="Maximize">
+        <Grid>
+          <Image x:Name="MaximizeIcon"
+                 Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-maximize-20.png"
+                 Width="20" Height="20" Stretch="Uniform"/>
+          <Image x:Name="RestoreIcon"
+                 Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-restore-20.png"
+                 Width="20" Height="20" Stretch="Uniform"
+                 IsVisible="False"/>
+        </Grid>
+        <Button.Styles>
+          <Style Selector="Button">
+            <Setter Property="Background" Value="Transparent"/>
+          </Style>
+          <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#33555555"/>
+          </Style>
+          <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#33555555"/>
+          </Style>
+        </Button.Styles>
+      </Button>
+      <Button Grid.Column="3" Classes="WindowClose"
+              Click="OnCloseClick" ToolTip.Tip="Close"/>
+    </Grid>
+
+    <!-- Sidebar -->
+    <Border Grid.Row="1" Grid.Column="0">
+      <Border.Background>
+        <ImageBrush Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-sidebarbg.png"
+                    Stretch="UniformToFill"/>
+      </Border.Background>
+      <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+        <!-- Brand -->
+        <Border Padding="16,16,16,12"
+                Grid.Row="0" Cursor="Hand"
+                ToolTip.Tip="Visit marcelofrau.github.io/xb-homebrew-vault"
+                PointerPressed="OnBrandClick">
+          <StackPanel HorizontalAlignment="Center" Classes="brand-logo">
+            <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-xbox-80.png"
+                   Width="80" Height="80"
+                   Stretch="Uniform"
+                   Margin="0,0,0,8"
+                   HorizontalAlignment="Center"/>
+            <TextBlock Text="XB HOMEBREW"
+                       Classes="BrandTitle"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource AccentBrush}"
+                       LetterSpacing="2"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="VAULT"
+                       Classes="BrandTitle"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}"
+                       LetterSpacing="3"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Nav Items (Blades) -->
+        <ListBox Grid.Row="1"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Focusable="False"
+                 SelectedIndex="{Binding SelectedTab, Mode=OneWay}"
+                 SelectionChanged="OnNavSelectionChanged"
+                 SelectionMode="Single">
+          <ListBoxItem Tag="Browse" Classes="nav-item" Padding="16,7" Focusable="False"
+                       ToolTip.Tip="Browse homebrew catalog">
+             <Grid ColumnDefinitions="3,Auto,*" ColumnSpacing="10">
+              <Border Background="Transparent" Opacity="0"
+                      Width="3" CornerRadius="2" VerticalAlignment="Stretch"/>
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-browse-32.png"
+                     Width="32" Height="32"
+                     Grid.Column="1"
+                     Stretch="Uniform"/>
+              <TextBlock Text="BROWSE"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         LetterSpacing="1"/>
+            </Grid>
+          </ListBoxItem>
+          <ListBoxItem Tag="Installed" Classes="nav-item" Padding="16,7" Focusable="False"
+                       ToolTip.Tip="Manage installed packages">
+             <Grid ColumnDefinitions="3,Auto,*" ColumnSpacing="10">
+              <Border Background="Transparent" Opacity="0"
+                      Width="3" CornerRadius="2" VerticalAlignment="Stretch"/>
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-installed-32.png"
+                     Width="32" Height="32"
+                     Grid.Column="1"
+                     Stretch="Uniform"/>
+              <TextBlock Text="INSTALLED"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         LetterSpacing="1"/>
+            </Grid>
+          </ListBoxItem>
+          <ListBoxItem Tag="FileExplorer" Classes="nav-item" Padding="16,7" Focusable="False"
+                       ToolTip.Tip="Browse Xbox filesystem">
+             <Grid ColumnDefinitions="3,Auto,*" ColumnSpacing="10">
+              <Border Background="Transparent" Opacity="0"
+                      Width="3" CornerRadius="2" VerticalAlignment="Stretch"/>
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-fileexplorer-32.png"
+                     Width="32" Height="32"
+                     Grid.Column="1"
+                     Stretch="Uniform"/>
+              <TextBlock Text="FILE EXPLORER"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         LetterSpacing="1"/>
+            </Grid>
+          </ListBoxItem>
+          <ListBoxItem Tag="Tools" Classes="nav-item" Padding="16,7" Focusable="False"
+                       ToolTip.Tip="Utilities and diagnostics">
+             <Grid ColumnDefinitions="3,Auto,*" ColumnSpacing="10">
+              <Border Background="Transparent" Opacity="0"
+                      Width="3" CornerRadius="2" VerticalAlignment="Stretch"/>
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-tools-32.png"
+                     Width="32" Height="32"
+                     Grid.Column="1"
+                     Stretch="Uniform"/>
+              <TextBlock Text="TOOLS"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         LetterSpacing="1"/>
+            </Grid>
+          </ListBoxItem>
+           <ListBoxItem Tag="Inspector" Classes="nav-item" Padding="16,7" Focusable="False"
+                        ToolTip.Tip="Xbox connection inspector">
+               <Grid ColumnDefinitions="3,Auto,*" ColumnSpacing="10">
+               <Border Background="Transparent" Opacity="0"
+                       Width="3" CornerRadius="2" VerticalAlignment="Stretch"/>
+               <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-inspector-32.png"
+                      Width="32" Height="32"
+                      Grid.Column="1"
+                      Stretch="Uniform"/>
+               <TextBlock Text="INSPECTOR"
+                          Grid.Column="2"
+                          VerticalAlignment="Center"
+                          FontSize="12"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextMutedBrush}"
+                          LetterSpacing="1"/>
+             </Grid>
+           </ListBoxItem>
+          <ListBoxItem Tag="Settings" Classes="nav-item" Padding="16,7" Focusable="False">
+             <Grid ColumnDefinitions="3,Auto,*" ColumnSpacing="10">
+              <Border Background="Transparent" Opacity="0"
+                      Width="3" CornerRadius="2" VerticalAlignment="Stretch"/>
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-settings-32.png"
+                     Width="32" Height="32"
+                     Grid.Column="1"
+                     Stretch="Uniform"/>
+              <TextBlock Text="SETTINGS"
+                         Grid.Column="2"
+                         VerticalAlignment="Center"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource TextMutedBrush}"
+                         LetterSpacing="1"/>
+             </Grid>
+           </ListBoxItem>
+          </ListBox>
+
+        <!-- ER Logo + Discord -->
+        <StackPanel Grid.Row="2" Spacing="4" Margin="0,0,0,4">
+
+          <!-- ER Logo -->
+          <Button Cursor="Hand"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  Focusable="False"
+                  HorizontalAlignment="Center"
+                  ToolTip.Tip="Visit Emulation Revival website"
+                  Click="OnErLinkClick">
+            <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-erlogo.png"
+                   Width="140"
+                   Height="40"
+                   Stretch="Uniform"
+                   HorizontalAlignment="Center"/>
+          </Button>
+
+          <!-- Discord -->
+          <Button x:Name="DiscordBtn"
+                  Click="OnDiscordClick"
+                  HorizontalAlignment="Center"
+                  Width="120"
+                  Height="28"
+                  Background="#4E56D0"
+                  BorderThickness="0"
+                  CornerRadius="6"
+                  Cursor="Hand"
+                  ToolTip.Tip="Join our Discord community">
+            <StackPanel Orientation="Horizontal" Spacing="4"
+                        HorizontalAlignment="Center">
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-discord-20.png"
+                     Width="18" Height="18"
+                     Stretch="Uniform"
+                     VerticalAlignment="Center"/>
+              <TextBlock Text="JOIN US"
+                         FontSize="11"
+                         FontWeight="Bold"
+                         Foreground="White"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+        </StackPanel>
+
+        <!-- Connection status + Connect + About -->
+        <StackPanel Grid.Row="3" Spacing="4" Margin="16,0,16,12">
+
+          <!-- Connect button (normal) -->
+          <Button Classes="SidebarBtn"
+                  HorizontalAlignment="Stretch"
+                  FontWeight="SemiBold"
+                  Command="{Binding ConnectCommand}"
+                  IsVisible="{Binding CanConnect}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-connect-32.png"
+                     Width="32" Height="32"
+                     Stretch="Uniform"
+                     VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1"
+                           Text="CONNECT"
+                           VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+
+          <!-- Connect button (pulsing) -->
+          <Button Classes="SidebarBtn"
+                  x:Name="ConnectPulseBtn"
+                  HorizontalAlignment="Stretch"
+                  FontWeight="SemiBold"
+                  IsVisible="{Binding ShowConnecting}">
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-connect-32.png"
+                     Width="32" Height="32"
+                     Stretch="Uniform"
+                     VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1"
+                          Text="CONNECTING"
+                          VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+
+          <!-- Disconnect button -->
+          <Button Classes="SidebarBtn"
+                  HorizontalAlignment="Stretch"
+                  FontWeight="SemiBold"
+                  Click="OnDisconnectClick"
+                  IsVisible="{Binding IsXboxConnected}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-disconnect-32.png"
+                     Width="32" Height="32"
+                     Stretch="Uniform"
+                     VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1"
+                          Text="DISCONNECT"
+                          VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+
+          <!-- About button -->
+          <Button Classes="SidebarBtn"
+                  HorizontalAlignment="Stretch"
+                  FontWeight="SemiBold"
+                  Command="{Binding OpenAboutCommand}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-about-32.png"
+                     Width="32" Height="32"
+                     Stretch="Uniform"
+                     VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1"
+                           Text="ABOUT"
+                           VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+
+
+        </StackPanel>
+
+      </Grid>
+    </Border>
+
+    <!-- Content Area + Status Bar -->
+    <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+            Grid.Column="1"
+            Padding="0">
+      <Grid RowDefinitions="*,28">
+        <Carousel x:Name="ViewCarousel"
+                  SelectedIndex="{Binding SelectedTab}"
+                  Focusable="False"
+                  RenderOptions.BitmapInterpolationMode="LowQuality">
+          <Carousel.PageTransition>
+            <CrossFade Duration="0:0:0.15"/>
+          </Carousel.PageTransition>
+        </Carousel>
+
+        <!-- Top-right status icons (below title bar) -->
+        <StackPanel x:Name="TopBarIcons"
+                    Grid.Row="0"
+                    Orientation="Horizontal"
+                    Spacing="6"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="12,12,12,0"
+                    ZIndex="45">
+          <Button x:Name="NotificationsButton"
+                  Classes="topbar-icon"
+                  Click="OnBellClick"
+                  ToolTip.Tip="Notifications">
+            <Grid>
+              <Image x:Name="BellIcon"
+                     Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-bell-20.png"
+                     Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center"
+                     Opacity="0.75"/>
+              <Border x:Name="BellBadge"
+                      Background="#E53935"
+                      CornerRadius="8"
+                      MinWidth="15"
+                      Height="15"
+                      Padding="4,0"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Top"
+                      Margin="0,-5,-5,0"
+                      IsVisible="False">
+                <TextBlock x:Name="BellBadgeText"
+                           Foreground="White"
+                           FontSize="9"
+                           FontWeight="Bold"
+                           TextAlignment="Center"
+                           VerticalAlignment="Center"/>
+              </Border>
+            </Grid>
+          </Button>
+          <Button x:Name="TaskIndicator"
+                  Classes="topbar-icon"
+                  Click="OnTaskIndicatorClick"
+                  ToolTip.Tip="Tasks">
+            <Grid>
+              <Image x:Name="TaskIndicatorIcon"
+                     Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-tasks-20.png"
+                     Width="20" Height="20" Stretch="Uniform"/>
+              <Border x:Name="TaskIndicatorBadge"
+                      Background="{StaticResource SuccessBrush}"
+                      CornerRadius="8"
+                      MinWidth="15"
+                      Height="15"
+                      Padding="4,0"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Top"
+                      Margin="0,-5,-5,0"
+                      IsVisible="False">
+                <TextBlock x:Name="TaskIndicatorBadgeText"
+                           Foreground="#1A1A1A"
+                           FontSize="9"
+                           FontWeight="Bold"
+                           TextAlignment="Center"
+                           VerticalAlignment="Center"/>
+              </Border>
+            </Grid>
+          </Button>
+        </StackPanel>
+
+        <!-- Toast overlay (notifications) -->
+        <Border Grid.Row="0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="12,0,12,12"
+                ZIndex="50">
+          <ItemsControl x:Name="ToastItemsControl">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="8"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:ToastHost">
+                <Border Classes="toast-card"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        BoxShadow="0 4 16 0 #66000000"
+                        Padding="0"
+                        MinWidth="260"
+                        MaxWidth="360"
+                        Cursor="Hand"
+                        PointerPressed="OnToastPointerPressed">
+                  <Grid ColumnDefinitions="4,*">
+                    <Border Background="{StaticResource AccentBrush}" CornerRadius="8,0,0,8"/>
+                    <StackPanel Grid.Column="1" Spacing="6" Margin="12,10,12,10">
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <Image Source="{Binding Item.IconUri}"
+                               Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Item.Title}"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextBrush}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"/>
+                      </Grid>
+                      <TextBlock Text="{Binding Item.Message}"
+                                 FontSize="11"
+                                 Foreground="{StaticResource TextMutedBrush}"
+                                 TextWrapping="Wrap"
+                                 Margin="30,0,0,0"/>
+                       <ItemsControl ItemsSource="{Binding Item.ToastVisibleActions}"
+                                     IsVisible="{Binding Item.IsGrouped}"
+                                     Margin="30,0,0,0">
+                         <ItemsControl.ItemsPanel>
+                           <ItemsPanelTemplate>
+                             <StackPanel Spacing="4"/>
+                           </ItemsPanelTemplate>
+                         </ItemsControl.ItemsPanel>
+                         <ItemsControl.ItemTemplate>
+                           <DataTemplate x:DataType="models:NotificationAction">
+                             <Button Content="{Binding Label}"
+                                     FontSize="11"
+                                     FontWeight="SemiBold"
+                                     Padding="8,3"
+                                     HorizontalContentAlignment="Left"
+                                     Background="{StaticResource AccentBrush}"
+                                     Foreground="#1A1A1A"
+                                     BorderThickness="0"
+                                     CornerRadius="4"
+                                     Cursor="Hand"
+                                     Click="OnToastActionClick"/>
+                           </DataTemplate>
+                         </ItemsControl.ItemTemplate>
+                       </ItemsControl>
+                       <Button Content="{Binding Item.ToastMoreCount, StringFormat=+{0} more}"
+                               IsVisible="{Binding Item.HasMore}"
+                               Margin="30,0,0,0"
+                               Padding="8,3"
+                               HorizontalContentAlignment="Left"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Background="Transparent"
+                               Foreground="{StaticResource AccentBrush}"
+                               BorderBrush="{StaticResource AccentBrush}"
+                               BorderThickness="1"
+                               CornerRadius="4"
+                               Cursor="Hand"
+                               Click="OnToastMoreClick"/>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+
+        <!-- Tasks flyout (anchored to gear) -->
+        <Popup x:Name="TasksPopup"
+               Grid.Row="0"
+               PlacementTarget="{Binding #TaskIndicator}"
+               Placement="BottomEdgeAlignedRight"
+               IsLightDismissEnabled="False">
+          <v:TasksPanel/>
+        </Popup>
+
+        <!-- Notifications flyout (anchored to bell) -->
+        <Popup x:Name="NotificationsPopup"
+               Grid.Row="0"
+               PlacementTarget="{Binding #NotificationsButton}"
+               Placement="BottomEdgeAlignedRight"
+               IsLightDismissEnabled="False">
+          <v:NotificationsPanel x:Name="NotificationsPanelHost"/>
+        </Popup>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="1" Background="#151515" Padding="12,0">
+          <Grid ColumnDefinitions="Auto,Auto,*">
+            <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-notconfigured-16.png"
+                   Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"
+                   IsVisible="{Binding IsNotConfigured}"/>
+            <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-disconnected-16.png"
+                   Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"
+                   IsVisible="{Binding IsDisconnected}"/>
+            <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-connected-16.png"
+                   Classes="statusDot"
+                   Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"
+                   IsVisible="{Binding IsXboxConnected}"/>
+            <TextBlock Grid.Column="1"
+                        Text="{Binding ConnectionStatusText}"
+                        Foreground="#AAA"
+                        FontSize="11"
+                        VerticalAlignment="Center"
+                        Margin="6,0,0,0"/>
+            <TextBlock Grid.Column="2"
+                        x:Name="VersionText"
+                        Foreground="#555"
+                        FontSize="11"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right"/>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+
+    </Grid>
+  </Border>
+
+</Window>

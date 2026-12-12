@@ -1,0 +1,32 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:XBVault.Converters"
+             x:Class="XBVault.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <conv:BoolInverseConverter x:Key="BoolInverse"/>
+    <conv:StringNotEmptyConverter x:Key="StringNotEmpty"/>
+    <conv:IntToBoolConverter x:Key="IntToBool"/>
+    <conv:IntToBoolConverter x:Key="IntPositive"/>
+    <conv:IntToBoolInverseConverter x:Key="IntToBoolInverse"/>
+    <conv:BoolToOpacityConverter x:Key="BoolToOpacity"/>
+    <conv:BoolToValueConverter x:Key="StepIndicatorBg"
+                                TrueValue="#9ACA3C" FalseValue="Transparent"/>
+    <conv:BoolToValueConverter x:Key="StepIndicatorBorder"
+                                TrueValue="#9ACA3C" FalseValue="#447F3E"/>
+    <conv:BoolToValueConverter x:Key="StepIndicatorFg"
+                                TrueValue="#1A1A1A" FalseValue="#447F3E"/>
+    <conv:BoolToValueConverter x:Key="StepLabelFg"
+                                TrueValue="#E0E0E0" FalseValue="#447F3E"/>
+    <conv:BoolToValueConverter x:Key="StepActiveOpacity"
+                                TrueValue="1.0" FalseValue="0.35"/>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme/>
+    <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml"/>
+    <StyleInclude Source="avares://XBVault/Assets/Themes/BladesTheme.axaml"/>
+  </Application.Styles>
+
+</Application>

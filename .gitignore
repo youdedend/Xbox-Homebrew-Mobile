@@ -1,0 +1,59 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.userosscache
+*.DotSettings.user
+
+# Build artifacts
+dist/
+publish/
+
+# Android build artefacts
+*.apk
+*.aab
+*.keystore
+*.jks
+build/dist/
+build/publish-android/
+
+# IDE
+.vs/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temp
+[Tt]emp/
+[Ll]ogs/
+
+# AI agent workspace dirs
+.opencode/
+.claude/
+.codebase-memory/
+.cursor/
+.aider/
+
+# Graphify knowledge graph (generated)
+graphify-out/
+
+# Orphaned legacy assets
+XBVault/Assets/_Backup/
+
+# Jekyll docs build output
+docs/_site/
+docs/.jekyll-cache/
+docs/.jekyll-metadata
+docs/.sass-cache/
+
+# Python (tools/)
+__pycache__/
+*.pyc
+
+session.txt

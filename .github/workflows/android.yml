@@ -1,0 +1,72 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: APK (${{ matrix.rid }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [android-arm64, android-x64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'microsoft'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Restore
+        run: dotnet restore XBVault.Android/XBVault.Android.csproj -r ${{ matrix.rid }}
+
+      - name: Build
+        run: dotnet build XBVault.Android/XBVault.Android.csproj -c Release -r ${{ matrix.rid }} -f net10.0-android36.0 --no-restore
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: XBVault-${{ matrix.rid }}
+          path: XBVault.Android/bin/Release/net10.0-android36.0/${{ matrix.rid }}/**/*.apk
+          if-no-files-found: error
+
+  syntax:
+    name: C# syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install tree-sitter
+        run: python -m pip install --quiet tree_sitter tree_sitter_c_sharp
+
+      - name: Check every C# file parses
+        run: python tools/cs-syntax-check.py .
