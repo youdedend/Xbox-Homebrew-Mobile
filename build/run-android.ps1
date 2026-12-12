@@ -32,7 +32,31 @@ if (-not $env:JAVA_HOME) { Write-Error "No JDK found — install JDK 21 or set J
 
 $rid = "android-$Arch"
 Write-Host "▶ Building $rid ($Config)…" -ForegroundColor Green
-dotnet build $project -c $Config -r $rid -f $targetFramework
+
+# The fixed key of the repository is used, so the debug build can be installed
+# over the published release instead of requiring an uninstall first.
+$keyProperties = Join-Path $root "signing\keystore.properties"
+$keystore = Join-Path $root "signing\xbvault-release.p12"
+$signArgs = @()
+if ((Test-Path $keyProperties) -and (Test-Path $keystore)) {
+    function Get-KeyProperty([string]$name) {
+        $line = Get-Content $keyProperties | Where-Object { $_ -like "$name=*" } | Select-Object -First 1
+        if (-not $line) { return "" }
+        return ($line -split "=", 2)[1].Trim()
+    }
+    $signArgs = @(
+        "-p:AndroidKeyStore=true",
+        "-p:AndroidSigningKeyStore=$keystore",
+        "-p:AndroidSigningStorePass=$(Get-KeyProperty 'AndroidSigningStorePass')",
+        "-p:AndroidSigningKeyAlias=$(Get-KeyProperty 'AndroidSigningKeyAlias')",
+        "-p:AndroidSigningKeyPass=$(Get-KeyProperty 'AndroidSigningKeyPass')",
+        "-p:AndroidApkSignerAdditionalArguments=--ks-type PKCS12"
+    )
+} else {
+    Write-Warning "The signing key of the repository was not found - the build uses a debug key."
+}
+
+dotnet build $project -c $Config -r $rid -f $targetFramework @signArgs
 if ($LASTEXITCODE -ne 0) { throw "dotnet build failed" }
 
 $outDir = Join-Path $project "bin\$Config\$targetFramework\$rid\publish"

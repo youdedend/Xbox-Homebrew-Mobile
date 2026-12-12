@@ -7,6 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v2.2.0] — 2026-12-12 — Android edition
+
+Follow-up release that fixes the signing identity of the published APK and
+saves every file automatically into the public Downloads collection.
+
+Published as `XBVault-v2.2.0-android-arm64.apk` (physical devices) and
+`XBVault-v2.2.0-android-x64.apk` (emulators).
+
+> **Update note:** `v2.1.0` was signed with a throwaway key, so Android
+> refuses to update it. Uninstall it once, then install this release — every
+> later release updates the installed copy in place.
+
+### Added
+
+- **Automatic saving in `Downloads/XB Homebrew Vault/`** — every file the app
+  saves (downloads from the file manager, folder archives, screenshots and log
+  exports) is stored in the public Downloads collection, inside a folder named
+  after the application. No save dialog is shown any more.
+  - Android 10 and newer publish the file through the `MediaStore`
+    (`RELATIVE_PATH = Download/XB Homebrew Vault`, `IS_PENDING` while the
+    payload is written, so a half-written file never appears).
+  - Android 6 to 9 write the file directly and request the legacy
+    `WRITE_EXTERNAL_STORAGE` permission at runtime.
+  - The MIME type of the document is derived from its name, and a file that
+    already exists is never overwritten (`package (1).appx`).
+  - A toast names the folder the file was stored in.
+- **Fixed signing key** — the repository now contains the release keystore
+  (`signing/xbvault-release.p12`, alias `xbvault`) and its metadata
+  (`signing/keystore.properties`). Every build — CI, release and local — signs
+  with the same certificate, so a new release updates the installed app instead
+  of forcing an uninstall.
+  - The release workflow verifies that the published APK carries the expected
+    certificate fingerprint and fails otherwise.
+  - The key is public by design: it guarantees the update path, not the
+    authorship of an APK. See [`signing/README.md`](signing/README.md).
+
+### Changed
+
+- The Storage Access Framework "create document" dialog was removed — the save
+  destination is now fixed and predictable.
+- The status messages name the destination (`Downloads/XB Homebrew Vault/…`).
+- The build scripts sign with the repository key by default; a custom key can
+  still be supplied through `XBVAULT_KEYSTORE` and friends.
+
+---
+
 ## [v2.1.0] — 2026-12-12 — Android edition
 
 Complete Android port of XBVault, built on top of the upstream v2.0.7 sources.

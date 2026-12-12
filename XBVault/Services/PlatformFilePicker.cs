@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace XBVault.Services;
@@ -65,6 +66,14 @@ public sealed class FileSaveTarget
     /// <summary>Temporary path the payload should be written to.</summary>
     public string LocalPath { get; init; } = string.Empty;
 
+    /// <summary>
+    /// Human readable location of the saved document, for example
+    /// <c>Downloads/XB Homebrew Vault/package.zip</c>. It is shown in the UI
+    /// so the user knows where the file ended up. Empty when the platform does
+    /// not know the final location.
+    /// </summary>
+    public string DestinationPath { get; init; } = string.Empty;
+
     /// <summary>Finalises the save (Android: copies into the picked document).</summary>
     public Func<Task>? CommitAsync { get; init; }
 }
@@ -83,7 +92,14 @@ public static class PlatformFilePicker
     /// <summary>Opens the platform "pick file" flow. Null when unsupported.</summary>
     public static Func<FileOpenRequest, Task<IReadOnlyList<PickedFile>>>? OpenFilesAsync { get; set; }
 
-    /// <summary>Opens the platform "save file" flow. Null when unsupported.</summary>
+    /// <summary>
+    /// Opens the platform "save file" flow. Null when unsupported.
+    /// <para>
+    /// The Android implementation does not show a dialog: it always saves into
+    /// the public <c>Downloads</c> collection, inside a folder named after the
+    /// application.
+    /// </para>
+    /// </summary>
     public static Func<FileSaveRequest, Task<FileSaveTarget?>>? SaveFileAsync { get; set; }
 
     /// <summary>Opens the platform "pick folder" flow. Null when unsupported.</summary>
@@ -91,4 +107,21 @@ public static class PlatformFilePicker
 
     /// <summary>True when a platform implementation is installed.</summary>
     public static bool IsAvailable => OpenFilesAsync is not null || SaveFileAsync is not null;
+
+    /// <summary>
+    /// Describes where a saved document ended up. Falls back to the file name
+    /// when the platform did not report a location.
+    /// </summary>
+    public static string DescribeDestination(FileSaveTarget target)
+    {
+        if (target is null)
+            return string.Empty;
+
+        if (!string.IsNullOrWhiteSpace(target.DestinationPath))
+            return target.DestinationPath;
+
+        return string.IsNullOrWhiteSpace(target.LocalPath)
+            ? string.Empty
+            : Path.GetFileName(target.LocalPath);
+    }
 }

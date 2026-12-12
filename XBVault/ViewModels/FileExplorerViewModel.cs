@@ -81,6 +81,13 @@ public partial class FileExplorerViewModel : ObservableObject, IDisposable
     /// <see cref="FileSaveTarget.CommitAsync"/>.
     /// </summary>
     public FileSaveTarget? PendingSavePlatformTarget { get; set; }
+
+    /// <summary>
+    /// Where the last download was stored (for example
+    /// <c>Downloads/XB Homebrew Vault/package.zip</c>). It is appended to the
+    /// status message once the payload was committed.
+    /// </summary>
+    public string? PendingSaveDestination { get; set; }
     public Action<SftpEntry>? ScrollToEntry { get; set; }
     public Action? FocusFileList { get; set; }
     public Action<string, string, string>? ShowErrorDialog { get; set; }
@@ -1144,6 +1151,26 @@ public partial class FileExplorerViewModel : ObservableObject, IDisposable
         StatusMessage = result.StatusMessage ?? "Download failed";
     }
 
+    /// <summary>
+    /// Appends the final location of a saved download to the status message, so
+    /// the user knows that the file ended up in the Downloads collection
+    /// instead of a temporary folder.
+    /// </summary>
+    private void AppendSaveDestination()
+    {
+        var destination = PendingSaveDestination;
+        if (string.IsNullOrWhiteSpace(destination))
+            return;
+
+        // Only a successful transfer may report where the file was stored.
+        if (StatusSeverity != ToolbarStatusSeverity.Success)
+            return;
+
+        StatusMessage = string.IsNullOrWhiteSpace(StatusMessage)
+            ? destination
+            : $"{StatusMessage} → {destination}";
+    }
+
     public async Task UploadZipExtractAsync(string zipPath)
     {
         Logger.Info($"UploadZipExtractAsync: extracting '{zipPath}' to '{CurrentPath}'");
@@ -1261,6 +1288,7 @@ public partial class FileExplorerViewModel : ObservableObject, IDisposable
             }
             if (PostDownloadSaveAsync is not null && PendingSaveTempPath is not null)
                 await PostDownloadSaveAsync(savePath);
+            AppendSaveDestination();
         }
         catch (Exception ex)
         {
@@ -1338,6 +1366,7 @@ public partial class FileExplorerViewModel : ObservableObject, IDisposable
             ApplyDownloadResult(TransferResult.OkDownload(folder.Name + ".zip", 1));
             StatusSeverity = ToolbarStatusSeverity.Success;
             StatusMessage = $"Folder saved as {folder.Name}.zip";
+            AppendSaveDestination();
         }
         catch (Exception ex)
         {

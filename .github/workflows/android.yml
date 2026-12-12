@@ -73,11 +73,40 @@ jobs:
       - name: Restore
         run: dotnet restore XBVault.Android/XBVault.Android.csproj -r ${{ matrix.rid }}
 
+      # The build uses the fixed key of the repository so that the APK of a
+      # pull request can be installed over the published release.
+      - name: Prepare the signing key
+        id: signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          properties="signing/keystore.properties"
+          prop() {
+            grep -E "^$1=" "$properties" | head -n 1 | cut -d= -f2- | tr -d '\r'
+          }
+          keystore="$(prop AndroidSigningKeyStore)"
+          keytool -list -keystore "$keystore" -alias "$(prop AndroidSigningKeyAlias)" \
+            -storepass "$(prop AndroidSigningStorePass)" > /dev/null
+          echo "store_password=$(prop AndroidSigningStorePass)" >> "$GITHUB_OUTPUT"
+          echo "key_alias=$(prop AndroidSigningKeyAlias)" >> "$GITHUB_OUTPUT"
+          echo "key_password=$(prop AndroidSigningKeyPass)" >> "$GITHUB_OUTPUT"
+
       - name: Publish
+        env:
+          KEYSTORE: signing/xbvault-release.p12
+          STORE_PASSWORD: ${{ steps.signing.outputs.store_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
         run: |
           dotnet publish XBVault.Android/XBVault.Android.csproj \
             -c Release -r ${{ matrix.rid }} -f net10.0-android36.0 \
-            --no-restore -p:AndroidPackageFormat=apk
+            --no-restore -p:AndroidPackageFormat=apk \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$KEYSTORE" \
+            -p:AndroidSigningStorePass="$STORE_PASSWORD" \
+            -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
+            -p:AndroidSigningKeyPass="$KEY_PASSWORD" \
+            -p:AndroidApkSignerAdditionalArguments="--ks-type PKCS12"
 
       - name: Collect the APK
         id: apk
@@ -96,6 +125,30 @@ jobs:
           echo "Found $apk"
           cp "$apk" "$out"
           echo "name=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the signer
+        shell: bash
+        env:
+          SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+        run: |
+          set -euo pipefail
+          build_tools="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
+          digest="$("$build_tools/apksigner" verify --print-certs "$apk" \
+            | grep -i "certificate SHA-256 digest" \
+            | head -n 1 \
+            | sed 's/.*: //' \
+            | tr -d '[:space:]' \
+            | tr 'A-F' 'a-f')"
+          expected="$(grep -E '^AndroidSigningCertificateSha256=' signing/keystore.properties \
+            | cut -d= -f2- \
+            | tr -d '[:space:]' \
+            | tr 'A-F' 'a-f')"
+          if [ -z "$digest" ] || [ "$digest" != "$expected" ]; then
+            echo "::error::The APK was signed with '$digest' instead of '$expected'"
+            exit 1
+          fi
+          echo "✅ The APK is signed with the fixed key ($digest)"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

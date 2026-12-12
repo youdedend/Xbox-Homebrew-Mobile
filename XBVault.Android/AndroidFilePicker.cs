@@ -21,12 +21,14 @@ internal sealed class AndroidFilePicker
 {
     private readonly MainActivity _activity;
     private readonly ContentResolver _resolver;
+    private readonly AndroidDownloadsStore _downloads;
 
     public AndroidFilePicker(MainActivity activity)
     {
         _activity = activity;
         _resolver = activity.ContentResolver
             ?? throw new InvalidOperationException("The activity has no content resolver.");
+        _downloads = new AndroidDownloadsStore(activity, activity.EnsureLegacyStoragePermissionAsync);
     }
 
     /// <summary>Opens the "open document" flow and materialises the selection.</summary>
@@ -45,29 +47,39 @@ internal sealed class AndroidFilePicker
         return results;
     }
 
-    /// <summary>Opens the "create document" flow and returns a staging target.</summary>
-    public async Task<FileSaveTarget?> SaveAsync(FileSaveRequest request)
+    /// <summary>
+    /// Stages the payload and returns a target that publishes it in the public
+    /// Downloads collection once the content is complete.
+    /// <para>
+    /// No dialog is shown: every download, screenshot and log export ends up in
+    /// <c>Downloads/XB Homebrew Vault/</c>.
+    /// </para>
+    /// </summary>
+    public Task<FileSaveTarget?> SaveAsync(FileSaveRequest request)
     {
-        var uri = await CreateDocumentAsync(request).ConfigureAwait(false);
-        if (uri is null)
-            return null;
-
         var suggested = string.IsNullOrWhiteSpace(request.SuggestedFileName)
             ? "download.bin"
             : request.SuggestedFileName;
-        var staging = AppPaths.TempFile(suggested);
 
-        return new FileSaveTarget
+        var fileName = AppPaths.SanitizeFileName(suggested);
+        var staging = AppPaths.TempFile(fileName);
+        var mimeType = MimeTypes.ForFileName(fileName, request.MimeType);
+
+        var target = new FileSaveTarget
         {
             LocalPath = staging,
+            DestinationPath = $"{AndroidDownloadsStore.DisplayFolder}/{fileName}",
             CommitAsync = async () =>
             {
-                await using var input = File.OpenRead(staging);
-                using var output = _resolver.OpenOutputStream(uri)
-                    ?? throw new IOException("The selected document could not be opened for writing.");
-                await CopyAsync(input, output);
+                var stored = await _downloads.SaveAsync(staging, fileName, mimeType).ConfigureAwait(false);
+                Logger.Info($"Android: saved '{fileName}' → Downloads/{stored}");
+                AndroidNotifications.NotifySaved(_activity, $"{AndroidDownloadsStore.DisplayFolder}/{stored}");
+
+                try { File.Delete(staging); } catch { /* best-effort cleanup */ }
             }
         };
+
+        return Task.FromResult<FileSaveTarget?>(target);
     }
 
     /// <summary>
@@ -109,35 +121,6 @@ internal sealed class AndroidFilePicker
             Logger.Error(ex, "Android: could not start the document picker");
             _activity.PendingOpenResult = null;
             completion.TrySetResult([]);
-        }
-
-        return await completion.Task.ConfigureAwait(false);
-    }
-
-    private async Task<global::Android.Net.Uri?> CreateDocumentAsync(FileSaveRequest request)
-    {
-        var completion = new TaskCompletionSource<global::Android.Net.Uri?>(
-            TaskCreationOptions.RunContinuationsAsynchronously);
-
-        _activity.PendingSaveResult = completion;
-
-        try
-        {
-            var intent = new Intent(Intent.ActionCreateDocument);
-            intent.AddCategory(Intent.CategoryOpenable);
-            intent.SetType(string.IsNullOrWhiteSpace(request.MimeType)
-                ? "application/octet-stream"
-                : request.MimeType);
-            intent.PutExtra(Intent.ExtraTitle, AppPaths.SanitizeFileName(request.SuggestedFileName));
-            intent.AddFlags(ActivityFlags.GrantWriteUriPermission);
-
-            _activity.StartActivityForResult(intent, MainActivity.FileSaveRequestCode);
-        }
-        catch (Exception ex)
-        {
-            Logger.Error(ex, "Android: could not start the save dialog");
-            _activity.PendingSaveResult = null;
-            completion.TrySetResult(null);
         }
 
         return await completion.Task.ConfigureAwait(false);

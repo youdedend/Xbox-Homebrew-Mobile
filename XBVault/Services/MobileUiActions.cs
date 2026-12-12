@@ -276,7 +276,7 @@ public sealed class MobileUiActions
                         await stream.CopyToAsync(fs);
                     if (target.CommitAsync is not null)
                         await target.CommitAsync();
-                    return Path.GetFileName(target.LocalPath);
+                    return PlatformFilePicker.DescribeDestination(target);
                 }
                 catch (Exception ex)
                 {
@@ -783,8 +783,9 @@ public sealed class MobileUiActions
 
         _s.FileExplorer.ShowSaveFileDialogAsync = async entry =>
         {
-            // Android: the platform dialog returns a staging path plus a commit
-            // callback that copies the payload into the picked document.
+            // Android: the platform hook returns a staging path plus a commit
+            // callback that copies the payload into the public Downloads
+            // collection — no dialog is shown.
             if (PlatformFilePicker.SaveFileAsync is { } platformSave)
             {
                 try
@@ -792,13 +793,15 @@ public sealed class MobileUiActions
                     var target = await platformSave(new FileSaveRequest
                     {
                         Title = "Save file",
-                        SuggestedFileName = entry.Name
+                        SuggestedFileName = entry.Name,
+                        MimeType = MimeTypes.ForFileName(entry.Name)
                     });
                     if (target is null)
                         return null;
 
                     _s.FileExplorer.PendingSavePlatformTarget = target;
                     _s.FileExplorer.PendingSaveTempPath = target.LocalPath;
+                    _s.FileExplorer.PendingSaveDestination = PlatformFilePicker.DescribeDestination(target);
                     return target.LocalPath;
                 }
                 catch (Exception ex)

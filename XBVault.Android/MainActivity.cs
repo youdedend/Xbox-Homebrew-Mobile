@@ -6,6 +6,7 @@ using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
+using Android.Runtime;
 using Android.Util;
 using Android.Views;
 using Avalonia.Android;
@@ -53,17 +54,23 @@ public class MainActivity : AvaloniaMainActivity
 {
     private const string TAG = "XBVault";
 
+    /// <summary>
+    /// The legacy storage permission. It is only needed on Android 6 to 9,
+    /// where the files are written directly into the Downloads folder.
+    /// </summary>
+    private const string LegacyStoragePermission = "android.permission.WRITE_EXTERNAL_STORAGE";
+
     /// <summary>Request code of the "open document" flow.</summary>
     internal const int FilePickerRequestCode = 0xB0;
 
-    /// <summary>Request code of the "create document" flow.</summary>
-    internal const int FileSaveRequestCode = 0xB1;
+    /// <summary>Request code of the legacy storage permission.</summary>
+    internal const int StoragePermissionRequestCode = 0xB2;
 
     /// <summary>Pending result of the "open document" flow.</summary>
     internal TaskCompletionSource<List<global::Android.Net.Uri>>? PendingOpenResult;
 
-    /// <summary>Pending result of the "create document" flow.</summary>
-    internal TaskCompletionSource<global::Android.Net.Uri?>? PendingSaveResult;
+    /// <summary>Pending result of the legacy storage permission request.</summary>
+    private TaskCompletionSource<bool>? _pendingStoragePermission;
 
     private AndroidFilePicker? _picker;
     private AndroidIntentRouter? _router;
@@ -193,16 +200,70 @@ public class MainActivity : AvaloniaMainActivity
             pending.TrySetResult(ExtractUris(data));
             return;
         }
+    }
 
-        if (requestCode == FileSaveRequestCode)
+    /// <summary>
+    /// Makes sure the app may write into the public Downloads folder.
+    /// <para>
+    /// Android 10 and newer publish the files through the MediaStore and need
+    /// no permission at all. Android 6 to 9 write the file directly and
+    /// therefore require <c>WRITE_EXTERNAL_STORAGE</c>, which is requested at
+    /// runtime.
+    /// </para>
+    /// </summary>
+    internal async Task<bool> EnsureLegacyStoragePermissionAsync()
+    {
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
+            return true;
+
+        try
         {
-            var pending = PendingSaveResult;
-            PendingSaveResult = null;
-            if (pending is null)
-                return;
+            if (CheckSelfPermission(LegacyStoragePermission) == Permission.Granted)
+                return true;
 
-            pending.TrySetResult(resultCode == Result.Ok ? data?.Data : null);
+            var completion = new TaskCompletionSource<bool>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+            _pendingStoragePermission = completion;
+
+            // The request has to be started on the UI thread — the save may
+            // run on a worker thread.
+            RunOnUiThread(() =>
+            {
+                try
+                {
+                    RequestPermissions([LegacyStoragePermission], StoragePermissionRequestCode);
+                }
+                catch (Exception ex)
+                {
+                    Logger.Warn($"Android: could not request the storage permission: {ex.Message}");
+                    _pendingStoragePermission = null;
+                    completion.TrySetResult(false);
+                }
+            });
+
+            return await completion.Task.ConfigureAwait(false);
         }
+        catch (Exception ex)
+        {
+            Logger.Warn($"Android: could not request the storage permission: {ex.Message}");
+            return false;
+        }
+    }
+
+    /// <summary>Handles the answer of the runtime permission request.</summary>
+    public override void OnRequestPermissionsResult(
+        int requestCode,
+        string[] permissions,
+        [GeneratedEnum] Permission[] grantResults)
+    {
+        base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode != StoragePermissionRequestCode)
+            return;
+
+        var pending = _pendingStoragePermission;
+        _pendingStoragePermission = null;
+        pending?.TrySetResult(grantResults.Length > 0 && grantResults[0] == Permission.Granted);
     }
 
     protected override void OnResume()

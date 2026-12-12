@@ -23,6 +23,7 @@
 - [🧰 المتطلبات](#-المتطلبات)
 - [🔨 البناء](#-البناء)
 - [📲 التثبيت على الجهاز](#-التثبيت-على-الجهاز)
+- [📥 الحفظ التلقائي في مجلد التنزيلات](#-الحفظ-التلقائي-في-مجلد-التنزيلات)
 - [🎮 الاتصال بالـ Xbox](#-الاتصال-بـ-xbox)
 - [🧭 دليل الاستخدام](#-دليل-الاستخدام)
 - [🔗 الروابط العميقة ومشاركة الملفات](#-الروابط-العميقة-ومشاركة-الملفات)
@@ -69,7 +70,8 @@
 |---|---|
 | **مسارات خاصة بالمنصة** (`AppPaths`) | كان الكود يعتمد على `Environment.SpecialFolder` الذي يُرجع نصًا فارغًا على أندرويد، فتتحوّل كل المسارات إلى مسارات نسبية وتُعطَّل الحفظ. الآن تُستخدم مجلدات التطبيق الخاصة (`files/` و`cache/`) للإعدادات والسجلات والذاكرة المؤقتة. |
 | **منتقي ملفات SAF** | منتقي «فتح مستند» الأصلي من أندرويد — اختيار `.appx` من الهاتف فعليًا (المتصفح/المستكشف/التخزين السحابي)، مع نسخ الملف إلى ذاكرة التطبيق. |
-| **حفظ عبر SAF** | حفظ السجلات واللقطات والمُنزّلات إلى أي مكان في الجهاز عبر منتقي النظام. |
+| **حفظ تلقائي في Downloads** | كل ما يُحفظ — المُنزّلات من مستكشف الملفات، لقطات الشاشة، ونسخ السجلات — يُخزَّن تلقائيًا في `Downloads/XB Homebrew Vault/` بلا أي نافذة حوار. |
+| **مفتاح توقيع ثابت** | مفتاح توقيع واحد مرفق بالمستودع (`signing/`) — كل نسخة تُحدَّث فوق النسخة السابقة بدون حذف وإعادة تثبيت. |
 | **إشعارات النظام** | قناتان: *Installations* و*Notifications* — تصل نتائج التثبيت والأخطاء إلى شريط الإشعارات. |
 | **خدمة أمامية (Foreground Service)** | يمنع أندرويد من قتل العملية أثناء تنزيل حزمة كبيرة أو رفع ملفات، ويعرض تقدّمًا حيًّا. |
 | **مشاركة الملفات (Share Target)** | استقبال `.appx`/`.msix`/`.zip` من أي تطبيق ومتابعة التثبيت مباشرة. |
@@ -96,7 +98,7 @@
 | Android SDK | API **36** + Build-Tools **36.0.0** | `ANDROID_HOME` أو `ANDROID_SDK_ROOT` |
 | Android NDK | *مطلوب فقط للبناء* | على لينكس قد يلزم `build-essential` |
 
-> **ملاحظة:** لا تحتاج إلى أي حساب أو مفتاح توقيع لبناء نسخة تتصفّحها بنفسك — النسخة تُوقَّع تلقائيًا بمفتاح تصحيح (debug) وتعمل بعد تفعيل «تثبيت التطبيقات غير المعروفة». للتحديث لاحقًا فوق نفس التطبيق مثبّت، تحتاج إلى نفس مفتاح التوقيع.
+> **ملاحظة:** لا تحتاج إلى أي حساب أو مفتاح توقيع خارجي لبناء نسخة تتصفّحها بنفسك — المشروع يتضمّن مفتاح توقيع ثابتًا في `signing/`، فيمكن تحديث أي نسخة مثبّتة فوقها مباشرة. التفاصيل في [`signing/README.md`](signing/README.md).
 
 لتشغيل التطبيق على الجهاز: Android 6.0 أو أحدث، وجهاز Xbox في وضع المطوّر على نفس الشبكة.
 
@@ -141,7 +143,17 @@ cd Xbox-Homebrew-Mobile
 </details>
 
 <details>
-<summary><b>توقيع الحزمة (اختياري)</b></summary>
+<summary><b>توقيع الحزمة</b></summary>
+
+تُوقَّع كل الحزم تلقائيًا بالمفتاح الثابت الموجود في المستودع:
+
+```
+signing/xbvault-release.p12   ← Keystore بصيغة PKCS#12 (الاسم المستعار: xbvault)
+signing/keystore.properties   ← كلمة السر والاسم المستعار وبصمة الشهادة
+```
+
+يعني هذا أن الحزمة المبنيّة محليًا تُحدِّث النسخة المنشورة بدل أن تطلب حذفها وإعادة تثبيتها.
+لاستخدام مفتاح آخر:
 
 ```bash
 export XBVault_KEYSTORE=/path/to/release.keystore
@@ -149,11 +161,11 @@ export XBVault_KEYSTORE_PASSWORD=••••••
 export XBVault_KEY_ALIAS=xbvault
 export XBVault_KEY_PASSWORD=••••••
 
-./build/build-android.sh --arch arm64 --config Release --sign
+./build/build-android.sh --arch arm64 --config Release
 ```
 
-تُنشر مفاتيح التوقيع في GitHub Actions كـ secrets:
-`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+> المفتاح داخل المستودع **ليس سرًّا**: هو يضمن هوية التطبيق (التحديث فوق نسخة مثبّتة)،
+> لكنه لا يثبت مصدر الحزمة. التفاصيل في [`signing/README.md`](signing/README.md).
 </details>
 
 <details>
@@ -181,6 +193,32 @@ python3 tools/cs-syntax-check.py .
 2. عند أول فتح، فعّل **«تثبيت التطبيقات غير المعروفة»** لتطبيق مدير الملفات.
 3. افتح الـ APK وثبّته.
 4. عند تشغيل التطبيق لأول مرة سيطلب إذن **الإشعارات** (Android 13+) — امنحه إن أردت متابعة التثبيت من شريط الإشعارات.
+
+> **تحديث نسخة `v2.1.0`:** كانت النسخة الأولى موقَّعة بمفتاح مؤقّت، لذلك لا يستطيع أندرويد
+> تثبيت `v2.2.0` فوقها. احذف النسخة القديمة مرة واحدة (`Settings → Apps → XB Homebrew Vault → Uninstall`)،
+> ثم ثبّت الجديدة. بعد ذلك تُحدَّث كل النسخ فوق بعضها مباشرة لأن المفتاح صار ثابتًا.
+
+</div>
+
+---
+
+## 📥 الحفظ التلقائي في مجلد التنزيلات
+
+<div dir="rtl">
+
+كل عملية حفظ في التطبيق تنتهي تلقائيًا داخل مجلد باسم البرنامج داخل **Downloads** —
+بلا نافذة اختيار ولا تأكيد:
+
+| ما تحفظه | أين يذهب |
+|---|---|
+| تنزيل ملف من مستكشف ملفات الـ Xbox | `Downloads/XB Homebrew Vault/<اسم الملف>` |
+| تنزيل مجلد كامل (يُضغط في ملف `.zip`) | `Downloads/XB Homebrew Vault/<المجلد>.zip` |
+| لقطة الشاشة | `Downloads/XB Homebrew Vault/screenshot_<التاريخ>.png` |
+| تصدير السجلات | `Downloads/XB Homebrew Vault/xbvault-logs-<التاريخ>.zip` |
+
+بعد الحفظ يظهر إشعار قصير داخل التطبيق باسم الملف، وتظهر الملفات في مدير الملفات
+تحت **Download → XB Homebrew Vault**. إذا وُجد ملف بنفس الاسم يُضاف رقم تلقائي
+(`package (1).appx`) حتى لا يُفقد شيء.
 
 </div>
 
@@ -355,7 +393,12 @@ Beyond the upstream Android shell, this port adds a native Android layer:
 - `AppPaths` — app-private storage for settings, logs, cache and temp files
   (the `Environment.SpecialFolder` lookups return an empty string on Android and
   silently break persistence).
-- Storage Access Framework pickers for opening and saving files.
+- Storage Access Framework pickers for opening files.
+- Automatic saving: every download, screenshot and log export is stored in
+  `Downloads/XB Homebrew Vault/` through the `MediaStore` — no dialog, and the
+  name of a file that already exists is never overwritten.
+- A fixed signing key in `signing/`, so every release updates the previously
+  installed copy instead of asking for an uninstall.
 - System notification channels + a foreground service so long installs keep
   running and show progress.
 - Share target (open a `.appx` from any app) and `xbvault://connect` deep links.

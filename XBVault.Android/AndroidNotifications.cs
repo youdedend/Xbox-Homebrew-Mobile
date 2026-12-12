@@ -6,6 +6,7 @@ using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
+using Android.Widget;
 using XBVault.Models;
 using XBVault.Services;
 
@@ -163,6 +164,48 @@ public static class AndroidNotifications
         catch (Exception ex)
         {
             Logger.Debug($"Android: could not post the notification: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Shows a short toast with the location of a saved file, so the user
+    /// immediately sees where the document ended up.
+    /// </summary>
+    public static void NotifySaved(Context context, string destination)
+    {
+        if (context is null || string.IsNullOrWhiteSpace(destination))
+            return;
+
+        var message = $"Saved to {destination}";
+
+        try
+        {
+            if (context is Activity activity)
+            {
+                // A toast has to be shown on the UI thread — the save may run
+                // on a worker thread.
+                activity.RunOnUiThread(() => ShowToast(context, message));
+                return;
+            }
+
+            ShowToast(context, message);
+        }
+        catch (Exception ex)
+        {
+            Logger.Debug($"Android: could not show the save toast: {ex.Message}");
+        }
+    }
+
+    /// <summary>Displays the toast itself.</summary>
+    private static void ShowToast(Context context, string message)
+    {
+        try
+        {
+            Toast.MakeText(context, message, ToastLength.Long)?.Show();
+        }
+        catch (Exception ex)
+        {
+            Logger.Debug($"Android: the save toast failed: {ex.Message}");
         }
     }
 

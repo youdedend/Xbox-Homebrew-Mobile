@@ -27,6 +27,21 @@ ZIP_NAME="XBVault-v$VERSION-$RID.zip"
 ZIP_PATH="$DIST_DIR/$ZIP_NAME"
 PUBLISH_DIR="$DIST_DIR/publish-android"
 
+# The fixed key of the repository keeps the signing identity stable, so the
+# published APK can update the copy that is already installed.
+KEY_PROPERTIES="$ROOT/signing/keystore.properties"
+KEYSTORE="$ROOT/signing/xbvault-release.p12"
+if [ ! -f "$KEY_PROPERTIES" ] || [ ! -f "$KEYSTORE" ]; then
+    echo "ERROR: the signing key of the repository is missing." >&2
+    exit 1
+fi
+prop() {
+    grep -E "^$1=" "$KEY_PROPERTIES" | head -n 1 | cut -d= -f2- | tr -d '\r'
+}
+STORE_PASSWORD="$(prop AndroidSigningStorePass)"
+KEY_ALIAS="$(prop AndroidSigningKeyAlias)"
+KEY_PASSWORD="$(prop AndroidSigningKeyPass)"
+
 echo "Building XBVault v$VERSION for $RID..."
 mkdir -p "$PUBLISH_DIR"
 
@@ -37,6 +52,12 @@ dotnet publish "$PROJ_DIR" \
     -r "$RID" \
     --self-contained true \
     -p:Version="$VERSION" \
+    -p:AndroidKeyStore=true \
+    -p:AndroidSigningKeyStore="$KEYSTORE" \
+    -p:AndroidSigningStorePass="$STORE_PASSWORD" \
+    -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
+    -p:AndroidSigningKeyPass="$KEY_PASSWORD" \
+    -p:AndroidApkSignerAdditionalArguments="--ks-type PKCS12" \
     -o "$PUBLISH_DIR"
 
 # Copy standalone APK to dist/

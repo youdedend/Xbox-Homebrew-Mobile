@@ -44,23 +44,34 @@ Write-Host "Building XBVault v$Version for $rid..." -ForegroundColor Green
 $dotnet = (Get-Command "dotnet" -ErrorAction SilentlyContinue).Source
 if ([string]::IsNullOrEmpty($dotnet)) { $dotnet = "C:\Program Files\dotnet\dotnet.exe" }
 
-# Release signing when ANDROID_KEYSTORE_* env vars are set (CI); debug key otherwise
-$signArgs = @()
-if ($env:ANDROID_KEYSTORE_BASE64 -and $env:ANDROID_KEYSTORE_PASS -and $env:ANDROID_KEY_ALIAS -and $env:ANDROID_KEY_PASS) {
-    $keystorePath = Join-Path $dist "xbvault-release.keystore"
-    [IO.File]::WriteAllBytes($keystorePath, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
-    $signArgs = @(
-        "-p:AndroidKeyStore=true",
-        "-p:AndroidSigningKeyStore=$keystorePath",
-        "-p:AndroidSigningKeyAlias=$($env:ANDROID_KEY_ALIAS)",
-        "-p:AndroidSigningKeyPass=$($env:ANDROID_KEY_PASS)",
-        "-p:AndroidSigningStorePass=$($env:ANDROID_KEYSTORE_PASS)",
-        "-p:AndroidPackageFormat=apk"
-    )
-    Write-Host "Release signing enabled (alias $($env:ANDROID_KEY_ALIAS))" -ForegroundColor DarkGray
-} else {
-    Write-Host "No signing env vars found - APK will use debug key" -ForegroundColor DarkGray
+# Release signing: the fixed key of the repository keeps the signing identity
+# stable, so the published APK can update the copy that is already installed.
+$keyProperties = Join-Path $root "signing\keystore.properties"
+if (-not (Test-Path $keyProperties)) {
+    Write-Error "$keyProperties was not found."
 }
+
+function Get-KeyProperty([string]$name) {
+    $line = Get-Content $keyProperties | Where-Object { $_ -like "$name=*" } | Select-Object -First 1
+    if (-not $line) { return "" }
+    return ($line -split "=", 2)[1].Trim()
+}
+
+$keystorePath = Join-Path $root "signing\xbvault-release.p12"
+if (-not (Test-Path $keystorePath)) {
+    Write-Error "The keystore '$keystorePath' was not found."
+}
+
+$signArgs = @(
+    "-p:AndroidKeyStore=true",
+    "-p:AndroidSigningKeyStore=$keystorePath",
+    "-p:AndroidSigningKeyAlias=$(Get-KeyProperty 'AndroidSigningKeyAlias')",
+    "-p:AndroidSigningKeyPass=$(Get-KeyProperty 'AndroidSigningKeyPass')",
+    "-p:AndroidSigningStorePass=$(Get-KeyProperty 'AndroidSigningStorePass')",
+    "-p:AndroidApkSignerAdditionalArguments=--ks-type PKCS12",
+    "-p:AndroidPackageFormat=apk"
+)
+Write-Host "Signing with the fixed key of the repository" -ForegroundColor DarkGray
 
 # Publish
 & $dotnet clean $project -c Release -r $rid
@@ -104,4 +115,3 @@ Write-Host "Release created: $zipPath" -ForegroundColor Green
 
 # Cleanup
 Remove-Item $publishDir -Recurse -Force -ErrorAction SilentlyContinue
-if ($keystorePath -and (Test-Path $keystorePath)) { Remove-Item $keystorePath -Force }

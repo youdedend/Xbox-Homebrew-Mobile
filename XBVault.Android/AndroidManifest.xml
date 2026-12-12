@@ -9,6 +9,17 @@
   <!-- Install results and errors are mirrored into the notification shade. -->
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+  <!--
+    Every download, screenshot and log export is saved in the public
+    Downloads collection (Downloads/XB Homebrew Vault). Android 10 and newer
+    publish the files through the MediaStore and need no permission; the
+    legacy permission is only required on Android 6 to 9, where the file is
+    written directly.
+  -->
+  <uses-permission
+      android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+      android:maxSdkVersion="28" />
+
   <!-- Long installations / uploads keep running while the app is in the background. -->
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />

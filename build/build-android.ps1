@@ -2,6 +2,12 @@
 .SYNOPSIS
     Builds the XB Homebrew Vault Android APK on Windows.
 
+.DESCRIPTION
+    The APK is always signed with the fixed key of the repository
+    (signing\xbvault-release.p12), so it can be installed over the published
+    release. Set XBVault_KEYSTORE (plus the matching password variables) to
+    use a different key.
+
 .EXAMPLE
     .\build\build-android.ps1 -Arch arm64 -Config Release
     .\build\build-android.ps1 -Arch both -Sign
@@ -52,42 +58,46 @@ if (-not $dotnet) {
 if (-not $dotnet) { Write-Error "The .NET SDK was not found (dotnet is not on PATH)." }
 
 # ── signing ─────────────────────────────────────────────────────────────────
-# Every APK must be signed to be installable. Without an explicit release
-# keystore we generate a throwaway debug key so the result can be sideloaded
-# right away (it just cannot upgrade an already installed build).
-$signArgs = @()
-if ($Sign) {
-    $keystore = $env:XBVAULT_KEYSTORE
-    if (-not $keystore -or -not (Test-Path $keystore)) {
-        Write-Error "Signing requested but XBVault_KEYSTORE does not point to a keystore."
-    }
-    $signArgs = @(
-        "-p:AndroidKeyStore=true",
-        "-p:AndroidSigningKeyStore=$keystore",
-        "-p:AndroidSigningStorePass=$env:XBVAULT_KEYSTORE_PASSWORD",
-        "-p:AndroidSigningKeyAlias=$env:XBVAULT_KEY_ALIAS",
-        "-p:AndroidSigningKeyPass=$env:XBVAULT_KEY_PASSWORD"
-    )
-} else {
-    $debugKeystore = Join-Path $root "build\.debug.keystore"
-    if (-not (Test-Path $debugKeystore)) {
-        New-Item -ItemType Directory -Force -Path (Split-Path $debugKeystore) | Out-Null
-        & keytool -genkeypair -v `
-            -keystore $debugKeystore `
-            -storepass android -keypass android `
-            -alias androiddebugkey `
-            -keyalg RSA -keysize 2048 -validity 10000 `
-            -dname "CN=XBVault Debug,O=XBVault,C=US" | Out-Null
-        Write-Host "Generated a debug keystore at $debugKeystore" -ForegroundColor DarkGray
-    }
-    $signArgs = @(
-        "-p:AndroidKeyStore=true",
-        "-p:AndroidSigningKeyStore=$debugKeystore",
-        "-p:AndroidSigningStorePass=android",
-        "-p:AndroidSigningKeyAlias=androiddebugkey",
-        "-p:AndroidSigningKeyPass=android"
-    )
+# Every APK must be signed to be installable. The fixed key of the repository
+# (signing\xbvault-release.p12) is used by default, so a local build can be
+# installed over the published release. A different keystore can be supplied
+# through the environment.
+$keyProperties = Join-Path $root "signing\keystore.properties"
+if (-not (Test-Path $keyProperties)) {
+    Write-Error "$keyProperties was not found."
 }
+
+function Get-KeyProperty([string]$name) {
+    $line = Get-Content $keyProperties | Where-Object { $_ -like "$name=*" } | Select-Object -First 1
+    if (-not $line) { return "" }
+    return ($line -split "=", 2)[1].Trim()
+}
+
+$keystore = $env:XBVAULT_KEYSTORE
+if (-not $keystore) { $keystore = Join-Path $root "signing\xbvault-release.p12" }
+if (-not (Test-Path $keystore)) {
+    Write-Error "The keystore '$keystore' was not found."
+}
+
+$storePassword = $env:XBVAULT_KEYSTORE_PASSWORD
+if (-not $storePassword) { $storePassword = Get-KeyProperty "AndroidSigningStorePass" }
+$keyAlias = $env:XBVAULT_KEY_ALIAS
+if (-not $keyAlias) { $keyAlias = Get-KeyProperty "AndroidSigningKeyAlias" }
+$keyPassword = $env:XBVAULT_KEY_PASSWORD
+if (-not $keyPassword) { $keyPassword = Get-KeyProperty "AndroidSigningKeyPass" }
+
+if (-not $storePassword -or -not $keyAlias -or -not $keyPassword) {
+    Write-Error "The signing information is incomplete."
+}
+
+$signArgs = @(
+    "-p:AndroidKeyStore=true",
+    "-p:AndroidSigningKeyStore=$keystore",
+    "-p:AndroidSigningStorePass=$storePassword",
+    "-p:AndroidSigningKeyAlias=$keyAlias",
+    "-p:AndroidSigningKeyPass=$keyPassword",
+    "-p:AndroidApkSignerAdditionalArguments=--ks-type PKCS12"
+)
 
 function Build-Apk([string]$rid) {
     Write-Host ""

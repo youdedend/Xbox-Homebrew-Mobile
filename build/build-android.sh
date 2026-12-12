@@ -6,6 +6,11 @@
 #   ./build/build-android.sh [--arch arm64|x64|both] [--config Debug|Release]
 #                           [--sign] [--output DIR]
 #
+# The APK is always signed with the fixed key of the repository
+# (signing/xbvault-release.p12), so it can be installed over the published
+# release. Set XBVault_KEYSTORE (plus the matching password variables) to use a
+# different key.
+#
 # Requirements:
 #   * .NET SDK 10.0 (with the android workload)
 #   * JDK 21          (JAVA_HOME, or auto-detected)
@@ -19,7 +24,6 @@ TARGET_FRAMEWORK="net10.0-android36.0"
 
 ARCH="arm64"
 CONFIG="Release"
-SIGN="false"
 OUTPUT="$ROOT/build/dist"
 
 while [[ $# -gt 0 ]]; do
@@ -27,8 +31,8 @@ while [[ $# -gt 0 ]]; do
         --arch)    ARCH="$2"; shift 2 ;;
         --config)  CONFIG="$2"; shift 2 ;;
         --output)  OUTPUT="$2"; shift 2 ;;
-        --sign)    SIGN="true"; shift ;;
-        -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+        --sign)    shift ;;   # signing is the default, the flag is kept for compatibility
+        -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
         *) echo "Unknown argument: $1" >&2; exit 1 ;;
     esac
 done
@@ -73,43 +77,44 @@ fi
 echo "ANDROID_HOME = ${ANDROID_HOME:-<not set>}"
 
 # ── signing ──────────────────────────────────────────────────────────────────
-# Every APK must be signed to be installable. Without an explicit release
-# keystore we generate a throwaway debug key so the result can be sideloaded
-# right away (it just cannot upgrade an already installed build).
+# Every APK must be signed to be installable. The fixed key of the repository
+# (signing/xbvault-release.p12) is used by default, so a local build can be
+# installed over the published release. A different keystore can be supplied
+# through the environment.
 SIGN_ARGS=()
-if [[ "$SIGN" == "true" ]]; then
-    KEYSTORE="${XBVAULT_KEYSTORE:-}"
-    if [[ -z "$KEYSTORE" || ! -f "$KEYSTORE" ]]; then
-        echo "ERROR: signing requested but XBVault_KEYSTORE does not point to a keystore." >&2
-        exit 1
-    fi
-    SIGN_ARGS=(
-        "-p:AndroidKeyStore=true"
-        "-p:AndroidSigningKeyStore=$KEYSTORE"
-        "-p:AndroidSigningStorePass=${XBVAULT_KEYSTORE_PASSWORD:-}"
-        "-p:AndroidSigningKeyAlias=${XBVAULT_KEY_ALIAS:-}"
-        "-p:AndroidSigningKeyPass=${XBVAULT_KEY_PASSWORD:-}"
-    )
-else
-    DEBUG_KEYSTORE="$ROOT/build/.debug.keystore"
-    if [[ ! -f "$DEBUG_KEYSTORE" ]]; then
-        mkdir -p "$(dirname "$DEBUG_KEYSTORE")"
-        keytool -genkeypair -v \
-            -keystore "$DEBUG_KEYSTORE" \
-            -storepass android -keypass android \
-            -alias androiddebugkey \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=XBVault Debug,O=XBVault,C=US" > /dev/null 2>&1
-        echo "Generated a debug keystore at $DEBUG_KEYSTORE"
-    fi
-    SIGN_ARGS=(
-        "-p:AndroidKeyStore=true"
-        "-p:AndroidSigningKeyStore=$DEBUG_KEYSTORE"
-        "-p:AndroidSigningStorePass=android"
-        "-p:AndroidSigningKeyAlias=androiddebugkey"
-        "-p:AndroidSigningKeyPass=android"
-    )
+KEYSTORE="${XBVAULT_KEYSTORE:-$ROOT/signing/xbvault-release.p12}"
+if [[ ! -f "$KEYSTORE" ]]; then
+    echo "ERROR: the keystore '$KEYSTORE' was not found." >&2
+    exit 1
 fi
+
+# The password, the alias and the key are read from signing/keystore.properties.
+KEY_PROPERTIES="$ROOT/signing/keystore.properties"
+if [[ ! -f "$KEY_PROPERTIES" ]]; then
+    echo "ERROR: $KEY_PROPERTIES was not found." >&2
+    exit 1
+fi
+prop() {
+    grep -E "^$1=" "$KEY_PROPERTIES" | head -n 1 | cut -d= -f2- | tr -d '\r'
+}
+
+STORE_PASSWORD="${XBVAULT_KEYSTORE_PASSWORD:-$(prop AndroidSigningStorePass)}"
+KEY_ALIAS="${XBVAULT_KEY_ALIAS:-$(prop AndroidSigningKeyAlias)}"
+KEY_PASSWORD="${XBVAULT_KEY_PASSWORD:-$(prop AndroidSigningKeyPass)}"
+
+if [[ -z "$STORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+    echo "ERROR: the signing information is incomplete." >&2
+    exit 1
+fi
+
+SIGN_ARGS=(
+    "-p:AndroidKeyStore=true"
+    "-p:AndroidSigningKeyStore=$KEYSTORE"
+    "-p:AndroidSigningStorePass=$STORE_PASSWORD"
+    "-p:AndroidSigningKeyAlias=$KEY_ALIAS"
+    "-p:AndroidSigningKeyPass=$KEY_PASSWORD"
+    "-p:AndroidApkSignerAdditionalArguments=--ks-type PKCS12"
+)
 
 build_one() {
     local rid="android-$1"
