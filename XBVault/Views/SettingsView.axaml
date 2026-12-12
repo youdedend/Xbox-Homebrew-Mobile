@@ -1,0 +1,560 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vm="using:XBVault.ViewModels"
+              x:Class="XBVault.Views.SettingsView"
+               x:DataType="vm:SettingsViewModel" Cursor="{Binding Cursor}">
+
+  <UserControl.Styles>
+    <Style Selector="Border.conn-idle">
+      <Setter Property="Background" Value="#22FFFFFF"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="10,4"/>
+    </Style>
+    <Style Selector="Border.conn-good">
+      <Setter Property="Background" Value="#1F2ECC71"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="10,4"/>
+    </Style>
+    <Style Selector="Border.conn-warn">
+      <Setter Property="Background" Value="#26F39C12"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="10,4"/>
+    </Style>
+    <Style Selector="Ellipse.conn-dot-idle">
+      <Setter Property="Fill" Value="{StaticResource TextDimBrush}"/>
+    </Style>
+    <Style Selector="Ellipse.conn-dot-good">
+      <Setter Property="Fill" Value="#2ECC71"/>
+    </Style>
+    <Style Selector="Ellipse.conn-dot-warn">
+      <Setter Property="Fill" Value="{StaticResource WarningBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.conn-txt-idle">
+      <Setter Property="Foreground" Value="{StaticResource TextDimBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.conn-txt-good">
+      <Setter Property="Foreground" Value="#2ECC71"/>
+    </Style>
+    <Style Selector="TextBlock.conn-txt-warn">
+      <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="32">
+    <Grid Grid.Row="0" RowDefinitions="Auto,Auto" Margin="0,14,0,16">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Text="SETTINGS"
+                     Classes="PageTitle"/>
+          <TextBlock Text="Connection and application preferences"
+                     Classes="Muted"
+                     FontSize="14"
+                     Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Toolbar: general screen actions -->
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    VerticalAlignment="Center">
+          <Border IsVisible="{Binding HasUnsavedChanges}"
+                  Background="#26F39C12"
+                  BorderBrush="{StaticResource WarningBrush}"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="10,5"
+                  VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Ellipse Width="8" Height="8"
+                       Fill="{StaticResource WarningBrush}"
+                       VerticalAlignment="Center"/>
+              <TextBlock Text="Unsaved changes"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource WarningBrush}"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <Button Command="{Binding DiscardChangesCommand}"
+                  Padding="16,8">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+              <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-restart-20.png"
+                     Width="20" Height="20"
+                     Stretch="Uniform"/>
+              <TextBlock Grid.Column="1" Text="Discard Changes"
+                         VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+          <Button Command="{Binding ResetToDefaultsCommand}"
+                  Padding="16,8">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+              <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-reset-20.png"
+                     Width="20" Height="20"
+                     Stretch="Uniform"/>
+              <TextBlock Grid.Column="1" Text="Reset to Default"
+                         VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+          <Button Classes="Accent"
+                  Command="{Binding SaveSettingsCommand}"
+                  Padding="16,8">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+              <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-save-20.png"
+                     Width="20" Height="20"
+                     Stretch="Uniform"/>
+              <TextBlock Grid.Column="1" Text="Save"
+                         VerticalAlignment="Center"/>
+            </Grid>
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <!-- Saved notification -->
+      <Border Grid.Row="1"
+              IsVisible="{Binding ShowSavedNotification}"
+              Background="#1A3A1E"
+              BorderBrush="{StaticResource AccentBrush}"
+              BorderThickness="1"
+              CornerRadius="6"
+              Padding="14,10"
+              Margin="0,12,0,0">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <Path Data="M10,18 L16,24 L26,12"
+                Stroke="{StaticResource AccentBrush}"
+                StrokeThickness="2"
+                StrokeLineCap="Round"
+                StrokeJoin="Round"
+                Width="20" Height="20"
+                Stretch="Uniform"/>
+          <TextBlock Grid.Column="1"
+                     Text="{Binding SavedNotificationText}"
+                     Foreground="{StaticResource AccentGlowBrush}"
+                     FontSize="13"
+                     FontWeight="SemiBold"
+                     VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1">
+      <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="1*,1*" ColumnSpacing="16">
+      <StackPanel Grid.Column="0" Spacing="5">
+
+        <!-- Connection Section -->
+        <Border Classes="Card" Padding="24">
+          <StackPanel Spacing="12">
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Background="#149ACA3C" CornerRadius="7" Width="28" Height="28">
+                  <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
+                         Width="16" Height="16" Stretch="Uniform"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="XBOX CONNECTION"
+                           Classes="SectionHeader" VerticalAlignment="Center"/>
+              </StackPanel>
+              <Border Grid.Column="1"
+                      Classes.conn-good="{Binding IsConnectionOk}"
+                      Classes.conn-warn="{Binding IsConnectionWarn}"
+                      Classes.conn-idle="{Binding IsConnectionIdle}"
+                      VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Ellipse Width="7" Height="7"
+                           Classes.conn-dot-good="{Binding IsConnectionOk}"
+                           Classes.conn-dot-warn="{Binding IsConnectionWarn}"
+                           Classes.conn-dot-idle="{Binding IsConnectionIdle}"
+                           VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding ConnectionStatusChipText}"
+                             FontSize="12" FontWeight="SemiBold"
+                             Classes.conn-txt-good="{Binding IsConnectionOk}"
+                             Classes.conn-txt-warn="{Binding IsConnectionWarn}"
+                             Classes.conn-txt-idle="{Binding IsConnectionIdle}"
+                             VerticalAlignment="Center"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <!-- Address / Port -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Address"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBox PlaceholderText="192.168.1.100"
+                         Text="{Binding Address}"/>
+                <TextBlock Text="{Binding AddressError}"
+                           Foreground="{StaticResource DangerBrush}"
+                           FontSize="11"
+                           IsVisible="{Binding AddressError, Converter={StaticResource StringNotEmpty}}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Port"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBox x:Name="PortTextBox"
+                         PlaceholderText="11443"
+                         Text="{Binding Port}"/>
+                <TextBlock Text="{Binding PortError}"
+                           Foreground="{StaticResource DangerBrush}"
+                           FontSize="11"
+                           IsVisible="{Binding PortError, Converter={StaticResource StringNotEmpty}}"/>
+              </StackPanel>
+            </Grid>
+
+            <!-- HTTPS toggle -->
+            <CheckBox IsChecked="{Binding UseHttps}"
+                      Foreground="{StaticResource TextMutedBrush}"
+                      FontSize="13">
+              <TextBlock Text="Use HTTPS (recommended)"/>
+            </CheckBox>
+
+            <!-- Username / Password -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Username"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBox PlaceholderText="Dev Mode username"
+                         Text="{Binding Username}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Password"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBox PlaceholderText="Dev Mode password"
+                         Text="{Binding Password}"
+                         PasswordChar="●"/>
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8"
+                        IsVisible="{Binding PasswordDecryptFailed}">
+              <TextBlock Text="Stored password could not be decrypted (config from another machine/user or corrupt)."
+                         FontSize="12"
+                         TextWrapping="Wrap"
+                         VerticalAlignment="Center"
+                         Foreground="{StaticResource DangerBrush}"/>
+              <Button Content="Reconfigure"
+                      Command="{Binding ReconfigureCredentialsCommand}"
+                      Padding="12,6"/>
+            </StackPanel>
+
+            <Separator Background="{StaticResource BorderBrush}" Height="1" Margin="0,4"/>
+
+            <!-- Actions -->
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="8">
+              <Button x:Name="TestConnBtn"
+                      Command="{Binding TestConnectionCommand}"
+                      IsEnabled="{Binding IsTestingConnection, Converter={StaticResource BoolInverse}}"
+                      Padding="16,8">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Grid>
+                    <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-test-20.png"
+                           IsVisible="{Binding #TestConnBtn.IsEnabled}"
+                           Width="20" Height="20" Stretch="Uniform"/>
+                    <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-test-20-disabled.png"
+                           IsVisible="{Binding #TestConnBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
+                           Width="20" Height="20" Stretch="Uniform"/>
+                  </Grid>
+                  <TextBlock Grid.Column="1" Text="Test Connection"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </StackPanel>
+
+          </StackPanel>
+        </Border>
+
+        <!-- Maintenance Section -->
+        <Border Classes="Card" Padding="16">
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Background="#149ACA3C" CornerRadius="7" Width="28" Height="28">
+                <Image Source="avares://XBVault/Assets/Views/UsbPermissionWindow/usbperm-gear-20.png"
+                       Width="16" Height="16" Stretch="Uniform"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="MAINTENANCE"
+                         Classes="SectionHeader" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Logs folder"
+                           FontSize="13"/>
+                <TextBlock Text="Open the app's log directory"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding OpenLogsFolderCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-folder-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Open"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Logs screen"
+                           FontSize="13"/>
+                <TextBlock Text="Jump to the live log console"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding GoToLogsCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-logs-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Open"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+
+            <Separator Background="{StaticResource BorderBrush}" Height="1"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Local package cache"
+                           FontSize="13"/>
+                <TextBlock Text="{Binding CacheSizeText}"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding ClearCacheCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-clear-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Clear cache"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+
+        <!-- Application Section (cache, logging, app management) -->
+        <Border Classes="Card" Padding="24" Grid.Column="1" VerticalAlignment="Top">
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Border Background="#149ACA3C" CornerRadius="7" Width="28" Height="28">
+                <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-settings-32.png"
+                       Width="16" Height="16" Stretch="Uniform"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="APPLICATION"
+                         Classes="SectionHeader" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Reset window size"
+                           FontSize="13"/>
+                <TextBlock Text="Restore the default main window size on next start"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding ResetWindowSizeCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-reset-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Reset size"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+
+            <Separator Background="{StaticResource BorderBrush}" Height="1"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Minimum log level"
+                           FontSize="13"/>
+              </StackPanel>
+              <ComboBox Grid.Column="1"
+                        ItemsSource="{Binding LogLevels}"
+                        SelectedItem="{Binding SelectedLogLevel}"
+                        Width="160"/>
+            </Grid>
+            <TextBlock Text="Changes take effect immediately. Restart to capture startup logs."
+                       FontSize="11"
+                       Foreground="{StaticResource TextDimBrush}"
+                       TextWrapping="Wrap"/>
+
+            <Separator Background="{StaticResource BorderBrush}" Height="1"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="UI scale"
+                           FontSize="13"/>
+                <TextBlock Text="Shrinks the interface when it doesn't fit your screen"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <ComboBox Grid.Column="1"
+                        ItemsSource="{Binding UiScaleOptions}"
+                        SelectedItem="{Binding UiScalePercent}"
+                        Width="160">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding StringFormat='{}{0}%'}"/>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </Grid>
+            <TextBlock Text="Applied immediately to open windows"
+                       FontSize="11"
+                       Foreground="{StaticResource TextDimBrush}"
+                       TextWrapping="Wrap"/>
+
+            <Separator Background="{StaticResource BorderBrush}" Height="1"/>
+
+            <!-- Autoconnect toggle -->
+            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Autoconnect"
+                           FontSize="13"/>
+                <TextBlock Text="Connects to the Xbox at startup and automatically before operations that need it"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           TextWrapping="Wrap"/>
+              </StackPanel>
+              <CheckBox Grid.Column="1"
+                        IsChecked="{Binding AutoConnect}"
+                        VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Update check interval -->
+            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Update check interval"
+                           FontSize="13"/>
+                <TextBlock Text="How often the app checks installed packages for newer versions"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           TextWrapping="Wrap"/>
+              </StackPanel>
+              <ComboBox Grid.Column="1"
+                        ItemsSource="{Binding UpdateCheckIntervals}"
+                        SelectedValue="{Binding UpdateCheckIntervalMinutes}"
+                        Width="160"
+                        VerticalAlignment="Center"/>
+            </Grid>
+
+            <Separator Background="{StaticResource BorderBrush}" Height="1"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Restart application"
+                           FontSize="13"/>
+                <TextBlock Text="Restart to apply changes or resolve issues"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding RestartAppCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-restart-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Restart"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Reset all settings"
+                           FontSize="13"/>
+                <TextBlock Text="Clear saved connection and preferences to defaults"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding ResetSettingsCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-reset-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Reset"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Open settings folder"
+                           FontSize="13"/>
+                <TextBlock Text="View or edit the settings file directly"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMutedBrush}"/>
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Command="{Binding OpenSettingsFolderCommand}"
+                      Padding="12,6"
+                      VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-folder-20.png"
+                         Width="20" Height="20"
+                         Stretch="Uniform"/>
+                  <TextBlock Grid.Column="1" Text="Open"
+                             FontSize="12"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Button>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Version -->
+        <TextBlock x:Name="VersionText"
+                   Grid.Row="1"
+                   Grid.ColumnSpan="2"
+                   FontSize="11"
+                   Foreground="{StaticResource TextDimBrush}"
+                   HorizontalAlignment="Center"
+                   Margin="0,8,0,24"/>
+
+      </Grid>
+    </ScrollViewer>
+
+  </Grid>
+
+</UserControl>

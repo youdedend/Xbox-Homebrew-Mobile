@@ -1,0 +1,119 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: APK (${{ matrix.rid }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [android-arm64, android-x64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # The runner image already ships the Android SDK; we only make sure the
+      # required platform/build-tools are installed. Doing it by hand keeps the
+      # build independent of the flaky "setup-android" action.
+      - name: Setup Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+          mkdir -p "$sdk_root"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          export ANDROID_SDK_ROOT="$sdk_root"
+          export ANDROID_HOME="$sdk_root"
+
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(command -v sdkmanager || true)"
+          fi
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager was not found on the runner"
+            exit 1
+          fi
+
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      # net10.0-android36.0 needs the "android" workload.
+      - name: Install the Android workload
+        run: |
+          set -euo pipefail
+          if ! dotnet workload list --include-installed | grep -qE '^android[[:space:]]'; then
+            dotnet workload install android
+          else
+            echo "android workload already installed"
+          fi
+
+      - name: Restore
+        run: dotnet restore XBVault.Android/XBVault.Android.csproj -r ${{ matrix.rid }}
+
+      - name: Publish
+        run: |
+          dotnet publish XBVault.Android/XBVault.Android.csproj \
+            -c Release -r ${{ matrix.rid }} -f net10.0-android36.0 \
+            --no-restore -p:AndroidPackageFormat=apk
+
+      - name: Collect the APK
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="XBVault-${{ matrix.rid }}.apk"
+          apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          if [ -z "$apk" ]; then
+            echo "::error::No APK was produced"
+            exit 1
+          fi
+          echo "Found $apk"
+          cp "$apk" "$out"
+          echo "name=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: XBVault-${{ matrix.rid }}
+          path: ${{ steps.apk.outputs.name }}
+          if-no-files-found: error
+
+  syntax:
+    name: C# syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install tree-sitter
+        run: python -m pip install --quiet tree_sitter tree_sitter_c_sharp
+
+      - name: Check every C# file parses
+        run: python tools/cs-syntax-check.py .
