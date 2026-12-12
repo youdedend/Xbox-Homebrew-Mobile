@@ -8,10 +8,10 @@
 
   <UserControl.Styles>
     <Style Selector="TextBlock">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
 
     <Style Selector="Button.TabBtn">
@@ -28,25 +28,25 @@
     <Style Selector="Button.HamburgerItem">
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="CornerRadius" Value="8"/>
-      <Setter Property="Padding" Value="18,14"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="14,16"/>
       <Setter Property="HorizontalContentAlignment" Value="Left"/>
       <Setter Property="HorizontalAlignment" Value="Stretch"/>
       <Setter Property="FontSize" Value="16"/>
       <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
       <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
 
     <Style Selector="Button.HamburgerItem:pointerover">
       <Setter Property="Background" Value="#339ACA3C"/>
     </Style>
 
+    <!-- The flyout presenter is only a positioning shell; the panel below paints itself -->
     <Style Selector="FlyoutPresenter">
-      <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
-      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
-      <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="0"/>
       <Setter Property="Padding" Value="0"/>
     </Style>
 
@@ -88,65 +88,98 @@
 
   <Grid RowDefinitions="Auto,*,Auto" x:Name="RootGrid" Margin="0,24,0,0">
 
-    <!-- Title Bar: gradient with logo, title, connect, hamburger -->
+    <!-- Title Bar: green gradient with the Xbox mark, wordmark, brand graphic and menu -->
     <views:MobileTitleBar Grid.Row="0"
                           x:Name="TitleBar"
                           Title="XB Homebrew Vault"
                           ShowBackButton="False">
       <views:MobileTitleBar.RightContent>
-        <Button Classes="TabBtn" Width="52" Height="52"
-                ToolTip.Tip="Connection" Click="OnConnectionClick">
-          <Image x:Name="ConnectionIcon"
-                 Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-connect-32.png"
-                 Width="26" Height="26" Stretch="Uniform"/>
-        </Button>
+        <!-- Brand graphic: code window + gamepad, matching the Vault One app bar -->
+        <Grid Width="34" Height="34" Margin="0,0,4,0">
+          <Image Source="avares://XBVault/Assets/Views/FileExplorerView/fileexplorer-code-24.png"
+                 Width="19" Height="19" Stretch="Uniform"
+                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
+          <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-browse-32.png"
+                 Width="21" Height="21" Stretch="Uniform"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+          <Border Width="12" Height="12" CornerRadius="6"
+                  Background="#E23C3C"
+                  HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                  Margin="9,0,0,1">
+            <TextBlock Text="×" FontSize="9" FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </Grid>
       </views:MobileTitleBar.RightContent>
       <views:MobileTitleBar.FarRightContent>
         <Button x:Name="HamburgerBtn" Classes="TabBtn"
-                Width="52" Height="52" Click="OnHamburgerClick">
+                Width="46" Height="46" Click="OnHamburgerClick">
           <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-hamburger-20.png"
-                 Width="26" Height="26" Stretch="Uniform"/>
+                 Width="24" Height="24" Stretch="Uniform"/>
           <Button.Flyout>
             <Flyout Placement="BottomEdgeAlignedRight">
-              <StackPanel Width="280" Spacing="2" Margin="6" Background="{StaticResource SurfaceAltBrush}">
-                <Button Classes="HamburgerItem" Click="OnMenuNotifications" IsVisible="False">
-                  <StackPanel Orientation="Horizontal" Spacing="14">
-                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-bell-20.png"
-                           Width="24" Height="24" Stretch="Uniform"/>
-                    <TextBlock Text="Notifications" VerticalAlignment="Center" FontSize="15"/>
-                  </StackPanel>
-                </Button>
-                <Button Classes="HamburgerItem" Click="OnMenuJobs" IsVisible="False">
-                  <StackPanel Orientation="Horizontal" Spacing="14">
-                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-tasks-20.png"
-                           Width="24" Height="24" Stretch="Uniform"/>
-                    <TextBlock Text="Jobs" VerticalAlignment="Center" FontSize="15"/>
-                  </StackPanel>
-                </Button>
-                <Border Height="1" Background="{StaticResource BorderBrush}" Margin="10,6" IsVisible="False"/>
-                <Button Classes="HamburgerItem" Click="OnMenuSettings">
-                  <StackPanel Orientation="Horizontal" Spacing="14">
-                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-settings-32.png"
-                           Width="24" Height="24" Stretch="Uniform"/>
-                    <TextBlock Text="Settings" VerticalAlignment="Center" FontSize="15"/>
-                  </StackPanel>
-                </Button>
-                <Button Classes="HamburgerItem" Click="OnMenuLogs">
-                  <StackPanel Orientation="Horizontal" Spacing="14">
-                    <Image Source="avares://XBVault/Assets/Views/LogsView/logs-eventlog-20.png"
-                           Width="24" Height="24" Stretch="Uniform"/>
-                    <TextBlock Text="Logs" VerticalAlignment="Center" FontSize="15"/>
-                  </StackPanel>
-                </Button>
-                <Border Height="1" Background="{StaticResource BorderBrush}" Margin="10,6"/>
-                <Button Classes="HamburgerItem" Click="OnMenuAbout">
-                  <StackPanel Orientation="Horizontal" Spacing="14">
-                    <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-about-32.png"
-                           Width="24" Height="24" Stretch="Uniform"/>
-                    <TextBlock Text="About" VerticalAlignment="Center" FontSize="15"/>
-                  </StackPanel>
-                </Button>
-              </StackPanel>
+              <Border Background="{StaticResource SurfaceAltBrush}"
+                      BorderBrush="{StaticResource CardBorderBrush}"
+                      BorderThickness="1"
+                      CornerRadius="14"
+                      Padding="6"
+                      Margin="0,4,0,0">
+                <StackPanel Width="268" Spacing="0">
+                  <Button Classes="HamburgerItem" Click="OnMenuNotifications" IsVisible="False">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                      <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-bell-20.png"
+                             Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center"/>
+                      <TextBlock Text="Notifications" VerticalAlignment="Center" FontSize="16"/>
+                    </StackPanel>
+                  </Button>
+                  <Button Classes="HamburgerItem" Click="OnMenuJobs" IsVisible="False">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                      <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-tasks-20.png"
+                             Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center"/>
+                      <TextBlock Text="Jobs" VerticalAlignment="Center" FontSize="16"/>
+                    </StackPanel>
+                  </Button>
+
+                  <!-- Xbox connection -->
+                  <Button Classes="HamburgerItem" Click="OnMenuConnect">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                      <Image x:Name="ConnectMenuIcon"
+                             Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
+                             Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center"/>
+                      <TextBlock x:Name="ConnectMenuLabel" Text="Connect to Xbox"
+                                 VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                    </StackPanel>
+                  </Button>
+
+                  <Border Height="1" Background="{StaticResource BorderBrush}" Margin="12,4"/>
+
+                  <Button Classes="HamburgerItem" Click="OnMenuSettings">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                      <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-settings-32.png"
+                             Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center"/>
+                      <TextBlock Text="Settings" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                    </StackPanel>
+                  </Button>
+                  <Button Classes="HamburgerItem" Click="OnMenuLogs">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                      <Image Source="avares://XBVault/Assets/Views/LogsView/logs-eventlog-20.png"
+                             Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center"/>
+                      <TextBlock Text="Logs" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                    </StackPanel>
+                  </Button>
+
+                  <Border Height="1" Background="{StaticResource BorderBrush}" Margin="12,4"/>
+
+                  <Button Classes="HamburgerItem" Click="OnMenuAbout">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                      <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-about-32.png"
+                             Width="26" Height="26" Stretch="Uniform" VerticalAlignment="Center"/>
+                      <TextBlock Text="About" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+              </Border>
             </Flyout>
           </Button.Flyout>
         </Button>
@@ -175,49 +208,53 @@
         <Grid ColumnDefinitions="*,*,*,*">
           <!-- Browse -->
           <Button Grid.Column="0" x:Name="TabBrowseBtn" Classes="TabBtn" Click="OnTabBrowse" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
-            <StackPanel Spacing="3" Margin="0,10,0,8">
+            <StackPanel Spacing="4" Margin="0,10,0,10">
               <Image x:Name="TabBrowseIcon"
                      Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-browse-32.png"
-                     Width="32" Height="32" Stretch="Uniform"/>
+                     Width="28" Height="28" Stretch="Uniform"
+                     RenderOptions.BitmapInterpolationMode="MediumQuality"/>
               <TextBlock x:Name="TabBrowseLabel" Text="Browse"
-                         FontSize="12" FontWeight="SemiBold"
-                         FontFamily="{StaticResource BodyFont}"
+                         FontSize="12.5" FontWeight="SemiBold"
+                         FontFamily="{StaticResource MobileFont}"
                          HorizontalAlignment="Center"/>
             </StackPanel>
           </Button>
-          <!-- Catalog -->
+          <!-- Installed -->
           <Button Grid.Column="1" x:Name="TabInstalledBtn" Classes="TabBtn" Click="OnTabInstalled" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
-            <StackPanel Spacing="3" Margin="0,10,0,8">
+            <StackPanel Spacing="4" Margin="0,10,0,10">
               <Image x:Name="TabInstalledIcon"
                      Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-installed-32.png"
-                     Width="32" Height="32" Stretch="Uniform"/>
+                     Width="28" Height="28" Stretch="Uniform"
+                     RenderOptions.BitmapInterpolationMode="MediumQuality"/>
               <TextBlock x:Name="TabInstalledLabel" Text="Installed"
-                         FontSize="12" FontWeight="SemiBold"
-                         FontFamily="{StaticResource BodyFont}"
+                         FontSize="12.5" FontWeight="SemiBold"
+                         FontFamily="{StaticResource MobileFont}"
                          HorizontalAlignment="Center"/>
             </StackPanel>
           </Button>
           <!-- Explorer -->
           <Button Grid.Column="2" x:Name="TabFilesBtn" Classes="TabBtn" Click="OnTabFiles" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
-            <StackPanel Spacing="3" Margin="0,10,0,8">
+            <StackPanel Spacing="4" Margin="0,10,0,10">
               <Image x:Name="TabFilesIcon"
                      Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-fileexplorer-32.png"
-                     Width="32" Height="32" Stretch="Uniform"/>
+                     Width="28" Height="28" Stretch="Uniform"
+                     RenderOptions.BitmapInterpolationMode="MediumQuality"/>
               <TextBlock x:Name="TabFilesLabel" Text="Explorer"
-                         FontSize="12" FontWeight="SemiBold"
-                         FontFamily="{StaticResource BodyFont}"
+                         FontSize="12.5" FontWeight="SemiBold"
+                         FontFamily="{StaticResource MobileFont}"
                          HorizontalAlignment="Center"/>
             </StackPanel>
           </Button>
           <!-- Tools -->
           <Button Grid.Column="3" x:Name="TabToolsBtn" Classes="TabBtn" Click="OnTabTools" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
-            <StackPanel Spacing="3" Margin="0,10,0,8">
+            <StackPanel Spacing="4" Margin="0,10,0,10">
               <Image x:Name="TabToolsIcon"
                      Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-tools-32.png"
-                     Width="32" Height="32" Stretch="Uniform"/>
+                     Width="28" Height="28" Stretch="Uniform"
+                     RenderOptions.BitmapInterpolationMode="MediumQuality"/>
               <TextBlock x:Name="TabToolsLabel" Text="Tools"
-                         FontSize="12" FontWeight="SemiBold"
-                         FontFamily="{StaticResource BodyFont}"
+                         FontSize="12.5" FontWeight="SemiBold"
+                         FontFamily="{StaticResource MobileFont}"
                          HorizontalAlignment="Center"/>
             </StackPanel>
           </Button>

@@ -12,7 +12,8 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid ClipToBounds="True">
+  <!-- Vault One app bar: Xbox-green gradient, Xbox mark, wordmark, actions -->
+  <Grid ClipToBounds="True" Height="56">
     <Grid.Background>
       <StaticResource ResourceKey="TitleGradient"/>
     </Grid.Background>
@@ -22,33 +23,34 @@
       <Button Grid.Column="0"
               x:Name="BackBtn"
               Classes="TabBtn"
-              Width="48" Height="48"
+              Width="44" Height="44"
+              Margin="4,0,0,0"
               IsVisible="{Binding #Self.ShowBackButton}"
               Click="OnBackClick">
         <Image Source="avares://XBVault/Assets/Views/MobileTitleBar/mobiletitlebar-back-32.png"
-               Width="28" Height="28"
+               Width="26" Height="26"
                Stretch="Uniform"/>
       </Button>
 
-      <!-- Col 1: App icon -->
+      <!-- Col 1: Xbox mark -->
       <Image Grid.Column="1"
-             Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-app.png"
-             Width="36" Height="36"
+             Source="avares://XBVault/Assets/Views/MobileMainWindow/mobilemainwindow-app-80.png"
+             Width="32" Height="32"
              Stretch="Uniform"
-             Margin="12,0,10,0"
+             Margin="12,0,0,0"
              VerticalAlignment="Center"
              IsVisible="{Binding #Self.ShowAppIcon}"/>
 
-      <!-- Col 2: Title text -->
+      <!-- Col 2: Wordmark -->
       <TextBlock Grid.Column="2"
                  Text="{Binding #Self.Title}"
-                 FontFamily="{StaticResource TitleFont}"
-                 FontSize="18" FontWeight="Bold"
-                 Foreground="#1A1A1A"
+                 FontFamily="{StaticResource MobileHeadingFont}"
+                 FontSize="21" FontWeight="Bold"
+                 Foreground="{StaticResource MobileBarFgBrush}"
                  VerticalAlignment="Center"
-                 Margin="4,0,0,0"/>
+                 Margin="14,0,0,0"/>
 
-      <!-- Col 3: Optional content slot (e.g. connect button) -->
+      <!-- Col 3: Optional content slot (e.g. brand graphic) -->
       <ContentControl Grid.Column="3"
                       Content="{Binding #Self.RightContent}"
                       x:Name="RightContentSlot"

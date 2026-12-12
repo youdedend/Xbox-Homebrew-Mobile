@@ -10,10 +10,10 @@
 
   <UserControl.Styles>
     <Style Selector="TextBlock">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
-      <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button.ToolBtn">
       <Setter Property="Background" Value="Transparent"/>
@@ -78,51 +78,70 @@
 
   <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
 
+    <!-- Header -->
+    <StackPanel Grid.Row="0" Margin="18,20,18,14">
+      <TextBlock Text="EXPLORER"
+                 FontFamily="{StaticResource MobileHeadingFont}"
+                 FontSize="21" FontWeight="Bold"
+                 LetterSpacing="0.5"
+                 Foreground="{StaticResource TextBrush}"/>
+      <TextBlock Text="Browse your Xbox file system"
+                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
+                 Margin="0,4,0,0"/>
+    </StackPanel>
+
     <!-- Disconnected state -->
-    <Border Grid.Row="0" Grid.RowSpan="6"
+    <Border Grid.Row="1" Grid.RowSpan="5"
             IsVisible="{Binding ShowDisconnectedContent}"
             Background="{StaticResource BgBrush}">
-      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
         <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-disconnected-64.png"
-               Width="64" Height="64" Stretch="Uniform"
-               HorizontalAlignment="Center" Opacity="0.6"/>
-        <TextBlock Text="Not connected" FontSize="16" FontWeight="SemiBold"
+               Width="76" Height="76" Stretch="Uniform"
+               RenderOptions.BitmapInterpolationMode="MediumQuality"
+               HorizontalAlignment="Center" Opacity="0.85"/>
+        <TextBlock Text="Not connected" FontSize="17" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
+        <TextBlock Text="Connect to browse Xbox files" FontSize="14"
                    Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
-        <TextBlock Text="Connect to browse Xbox files" FontSize="13"
-                   Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center"/>
         <Button Command="{Binding ConnectCommand}"
-                Padding="20,12" FontSize="15"
+                MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+                Background="{StaticResource SurfaceAltBrush}"
+                BorderThickness="0"
                 HorizontalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
             <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
-                   Width="22" Height="22" Stretch="Uniform"/>
-            <TextBlock Text="Connect" VerticalAlignment="Center"/>
+                   Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Text="Connect" VerticalAlignment="Center" FontWeight="SemiBold"/>
           </StackPanel>
         </Button>
       </StackPanel>
     </Border>
 
     <!-- Prompt state (connected but SFTP not started) -->
-    <StackPanel Grid.Row="0" Grid.RowSpan="6"
+    <StackPanel Grid.Row="1" Grid.RowSpan="5"
                 IsVisible="{Binding ShowPromptContent}"
-                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
       <Image Source="avares://XBVault/Assets/Views/MobileFileExplorer/mobilefileexplorer-empty-64.png"
-             Width="64" Height="64" Stretch="Uniform" Opacity="0.6" HorizontalAlignment="Center"/>
-      <TextBlock Text="Ready to browse" FontSize="16" FontWeight="SemiBold"
+             Width="76" Height="76" Stretch="Uniform" Opacity="0.85" HorizontalAlignment="Center"/>
+      <TextBlock Text="Ready to browse" FontSize="17" FontWeight="SemiBold"
+                 Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
+      <TextBlock Text="Tap below to explore Xbox file system" FontSize="14"
                  Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
-      <TextBlock Text="Tap below to explore Xbox file system" FontSize="13"
-                 Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center"/>
-      <Button Command="{Binding InitializeCommand}" Padding="20,12" FontSize="15" HorizontalAlignment="Center">
-        <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Command="{Binding InitializeCommand}"
+              MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+              Background="{StaticResource SurfaceAltBrush}"
+              BorderThickness="0"
+              HorizontalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="10">
           <Image Source="avares://XBVault/Assets/Views/MobileFileExplorer/mobilefileexplorer-folder-20.png"
-                 Width="22" Height="22" Stretch="Uniform"/>
-          <TextBlock Text="Browse Files" VerticalAlignment="Center"/>
+                 Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
+          <TextBlock Text="Browse Files" VerticalAlignment="Center" FontWeight="SemiBold"/>
         </StackPanel>
       </Button>
     </StackPanel>
 
     <!-- Loading state -->
-    <StackPanel Grid.Row="0" Grid.RowSpan="6"
+    <StackPanel Grid.Row="1" Grid.RowSpan="5"
                 IsVisible="{Binding IsLoading}"
                 HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
       <controls:CdSpinner HorizontalAlignment="Center"
@@ -130,7 +149,7 @@
     </StackPanel>
 
     <!-- Ready state: toolbar + path + file list + activity + status -->
-    <Grid Grid.Row="0" Grid.RowSpan="6"
+    <Grid Grid.Row="1" Grid.RowSpan="5"
           IsVisible="{Binding ShowReadyContent}"
           RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
 
