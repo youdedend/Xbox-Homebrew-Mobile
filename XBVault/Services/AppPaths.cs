@@ -65,6 +65,15 @@ public static class AppPaths
     public static bool HasPlatformOverride => _platform is not null;
 
     /// <summary>
+    /// Removes the platform override and falls back to the desktop defaults.
+    /// Used by the test suite to restore the original state.
+    /// </summary>
+    internal static void Reset()
+    {
+        _platform = null;
+    }
+
+    /// <summary>
     /// Creates <paramref name="path"/> if missing. Returns false when the
     /// directory cannot be created (read-only storage, permission denied).
     /// Never throws — callers use the result to degrade gracefully.
@@ -111,11 +120,15 @@ public static class AppPaths
         if (string.IsNullOrWhiteSpace(name))
             return "file";
 
+        // Characters that are illegal on Windows — the files travel between
+        // Android, the desktop and the Xbox, so the strictest rule wins.
+        const string reserved = "<>:\"/\\|?*";
+
         var invalid = Path.GetInvalidFileNameChars();
         var buffer = name.ToCharArray();
         for (var i = 0; i < buffer.Length; i++)
         {
-            if (Array.IndexOf(invalid, buffer[i]) >= 0 || buffer[i] is '/' or '\\')
+            if (Array.IndexOf(invalid, buffer[i]) >= 0 || reserved.IndexOf(buffer[i]) >= 0)
                 buffer[i] = '_';
         }
 
