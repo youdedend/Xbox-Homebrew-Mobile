@@ -130,7 +130,7 @@ fi
 # Wait until the app owns the foreground, otherwise the screenshot would
 # show the launcher.
 foreground=""
-for _ in $(seq 1 45); do
+for _ in $(seq 1 30); do
   foreground="$(adb shell dumpsys window 2>/dev/null \
     | grep -E 'mCurrentFocus|mFocusedApp' \
     | grep -i 'xbvault' \
@@ -141,10 +141,28 @@ for _ in $(seq 1 45); do
   sleep 2
 done
 log "foreground=${foreground:-none}"
+log "pid=$(adb shell pidof "${PKG}" 2>/dev/null | tr -d '\r' || true)"
+
 if [ -z "${foreground}" ]; then
   echo "::error::the app did not come to the foreground"
-  run adb shell dumpsys window
-  run adb logcat -d -t 400
+  # The whole log is dumped, not just the tail: the crash happens right
+  # after the start and would be pushed out of the buffer.
+  adb logcat -d > "${SCREEN_DIR}/logcat-failed.txt" 2>/dev/null || true
+  adb logcat -b crash -d > "${SCREEN_DIR}/logcat-crash.txt" 2>/dev/null || true
+  adb shell dumpsys activity activities > "${SCREEN_DIR}/activities.txt" 2>/dev/null || true
+  adb shell dumpsys activity exit-info "${PKG}" > "${SCREEN_DIR}/exit-info.txt" 2>/dev/null || true
+  echo "--- the crash buffer ---"
+  cat "${SCREEN_DIR}/logcat-crash.txt" 2>/dev/null || true
+  echo "--- the exit info ---"
+  head -n 60 "${SCREEN_DIR}/exit-info.txt" 2>/dev/null || true
+  echo "--- the log of the app itself ---"
+  adb shell "run-as ${PKG} sh -c 'ls files/logs 2>/dev/null'" 2>/dev/null || true
+  adb shell "run-as ${PKG} sh -c 'cat files/logs/* 2>/dev/null'" \
+    > "${SCREEN_DIR}/app-log.txt" 2>/dev/null || true
+  tail -n 60 "${SCREEN_DIR}/app-log.txt" 2>/dev/null || true
+  echo "--- the lines that mention the app ---"
+  grep -i -E "xbvault|AndroidRuntime|FATAL|Avalonia|monodroid" \
+    "${SCREEN_DIR}/logcat-failed.txt" 2>/dev/null | head -n 120 || true
   exit 1
 fi
 
