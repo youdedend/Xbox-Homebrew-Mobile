@@ -14,6 +14,17 @@ $ adb shell input keyevent KEYCODE_MENU
 $ adb shell settings put global window_animation_scale 0
 $ adb shell settings put global transition_animation_scale 0
 $ adb shell settings put global animator_duration_scale 0
+=== disabling the bundled messaging app ===
+disabling com.google.android.apps.messaging
+$ adb shell pm disable-user --user 0 com.google.android.apps.messaging
+Package com.google.android.apps.messaging new state: disabled-user
+disabling com.android.mms.service
+$ adb shell pm disable-user --user 0 com.android.mms.service
+Package com.android.mms.service new state: disabled-user
+$ adb shell pm list packages -d
+package:com.google.android.apps.messaging
+package:com.google.android.gms.supervision
+package:com.android.mms.service
 === setting the screen geometry ===
 $ adb shell wm size 1080x2316
 $ adb shell wm density 420
@@ -295,90 +306,30 @@ Starting: Intent { cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainA
 Status: ok
 LaunchState: COLD
 Activity: io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity
-TotalTime: 6604
-WaitTime: 6704
+TotalTime: 8138
+WaitTime: 8173
 Complete
-=== foreground=  mCurrentFocus=Window{431bb47 u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} ===
-=== pid=2675 ===
+=== foreground=  mCurrentFocus=Window{80a6a2 u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} ===
+=== pid=3261 ===
 === capturing the screens ===
 could not find 'Cancel' in the UI tree
 no wizard to dismiss
-captured 01-browse.png (847296 bytes)
+captured 01-browse.png (878224 bytes)
 01-browse: ok ('BROWSE' is on screen)
-captured 02-overflow-menu.png (822899 bytes)
-::warning::02-overflow-menu does not show 'Settings'
-text=""
-text=""
-text=""
-text=""
-text=""
-text=""
-text="Messages isn't responding"
-text=""
-text=""
-text=""
-text="Close app"
-text="Wait"
-could not find 'Installed' in the UI tree
-captured 03-installed.png (528152 bytes)
-::warning::03-installed does not show 'Not connected'
-text=""
-text=""
-text=""
-text=""
-text=""
-text=""
-text="Messages isn't responding"
-text=""
-text=""
-text=""
-text="Close app"
-text="Wait"
-could not find 'Explorer' in the UI tree
-captured 04-explorer.png (528152 bytes)
-::warning::04-explorer does not show 'EXPLORER'
-text=""
-text=""
-text=""
-text=""
-text=""
-text=""
-text="Messages isn't responding"
-text=""
-text=""
-text=""
-text="Close app"
-text="Wait"
-could not find 'Tools' in the UI tree
-captured 05-tools.png (528085 bytes)
-::warning::05-tools does not show 'TOOLS'
-text=""
-text=""
-text=""
-text=""
-text=""
-text=""
-text="Messages isn't responding"
-text=""
-text=""
-text=""
-text="Close app"
-text="Wait"
-could not find 'Browse' in the UI tree
-captured 06-browse-again.png (528244 bytes)
-::warning::06-browse-again does not show 'BROWSE'
-text=""
-text=""
-text=""
-text=""
-text=""
-text=""
-text="Messages isn't responding"
-text=""
-text=""
-text=""
-text="Close app"
-text="Wait"
+the overflow menu opened (tap at y=175)
+captured 02-overflow-menu.png (841606 bytes)
+02-overflow-menu: ok ('Settings' is on screen)
+tapping 'Installed' at 404x2206
+captured 03-installed.png (117100 bytes)
+03-installed: ok ('Not connected' is on screen)
+tapping 'Explorer' at 675x2206
+captured 04-explorer.png (118790 bytes)
+04-explorer: ok ('EXPLORER' is on screen)
+tapping 'Tools' at 944x2206
+captured 05-tools.png (118694 bytes)
+05-tools: ok ('TOOLS' is on screen)
+tapping 'Browse' at 135x2206
+captured 06-browse-again.png (877999 bytes)
+06-browse-again: ok ('BROWSE' is on screen)
 === collecting the diagnostics ===
 === captured 6 screenshots ===
-::error::5 screens do not show what they should
