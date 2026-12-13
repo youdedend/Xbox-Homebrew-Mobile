@@ -364,9 +364,8 @@ risk.
 | `XBVault/Views/MobileInstalledView.axaml` | نفس الترويسة، وصف البحث، وحالة «غير متصل» (رأس القابس + زر `Connect` بارز). |
 | `XBVault/Views/MobileToolsView.axaml` | ترويسة `TOOLS` + حالة عدم الاتصال الجديدة. |
 | `XBVault/Views/MobileFileExplorerView.axaml` | ترويسة `EXPLORER` + حالة عدم الاتصال الجديدة. |
-| `XBVault/Assets/Themes/BladesTheme.axaml` | رموز التصميم الجديدة (`MobileFont`، `TitleGradient`، حدود الكبسولة الخضراء، لون سهم القائمة). |
+| `XBVault/Assets/Themes/BladesTheme.axaml` | رموز التصميم الجديدة (`MobileFont`، `TitleGradient`، حدود الكبسولة الخضراء، لون سهم القائمة)، وموارد `avares:` لكل وزن من Oxanium (`MobileFont` … `MobileBrandFont`) — لا حاجة إلى تسجيل الخط يدويًا عبر `CustomizeAppBuilder`. |
 | `XBVault/Assets/Fonts/Oxanium-*.ttf` | خط Oxanium مضمَّن بكل الأوزان مع نص رخصة OFL في `Assets/Fonts/OFL/`. |
-| `XBVault.Android/AndroidApp.cs` | تسجيل خط Oxanium المضمَّن على أندرويد عبر `CustomizeAppBuilder`. |
 
 ### ما لم يتغيّر
 
@@ -382,9 +381,21 @@ interface face, the page headings are Oxanium 700 at 19.4 DIP, and the
 muted body copy is Oxanium 400. The colours and the geometry come from the
 same measurements.
 
+The Oxanium weights are referenced directly as `avares:` resources in
+`XBVault/Assets/Themes/BladesTheme.axaml` (`MobileFont`, `MobileFontLight`,
+`MobileFontMedium`, `MobileFontSemiBold`, `MobileFontBold`,
+`MobileFontExtraBold`, `MobileHeadingFont`, `MobileBrandFont`). Nothing has
+to be registered by hand in `CustomizeAppBuilder` — the bundled
+`Oxanium-*.ttf` files are loaded straight from the assembly.
+
 Visual parity has **not** been verified on a running device yet. The images
 that were previously shown here were generated from the XAML values and are
 illustrations, not runtime evidence — they have been removed for that
-reason. Runtime verification now runs in
+reason. Runtime verification runs in
 `.github/workflows/android-screenshots.yml`, which builds the APK, boots an
-Android emulator and captures the real screens as a workflow artifact.
+Android emulator and captures the real screens. The capture itself lives in
+`tools/capture-android-screens.sh`; the workflow calls it with a single
+line, because the emulator action executes every line of its `script` input
+separately. The AVD is created with the geometry of the reference design
+(1080x2316 at density 420, a 411 DIP wide viewport) by
+`tools/configure-emulator-avd.sh`.

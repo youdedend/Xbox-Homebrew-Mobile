@@ -85,7 +85,7 @@ fi
 # The setup wizard covers the whole window on the very first start.  The
 # reference screenshots show the shell itself, so the wizard is marked as
 # done before the app is started.  The file lives in the private storage of
-# the app, which "run-as" reaches for a debug build.
+# the app, which "run-as" reaches for a debuggable build.
 log "seeding the settings"
 cat > "${SCREEN_DIR}/settings.json" <<'JSON'
 {

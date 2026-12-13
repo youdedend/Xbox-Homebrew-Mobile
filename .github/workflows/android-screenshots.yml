@@ -90,8 +90,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find XBVault.Android/bin/Debug -name '*.apk' -type f \
-            | grep -vE '\-Signed\.apk$' | head -n 1)"
+          # The build produces an unsigned intermediate APK and a signed one.
+          # Only the signed APK can be installed on a device.
+          apk="$(find XBVault.Android/bin/Debug -name '*-Signed.apk' -type f | head -n 1)"
           if [ -z "$apk" ]; then
             apk="$(find XBVault.Android/bin/Debug -name '*.apk' -type f | head -n 1)"
           fi
@@ -102,6 +103,30 @@ jobs:
           echo "Found $apk"
           cp "$apk" "$RUNNER_TEMP/xbvault.apk"
           echo "path=$RUNNER_TEMP/xbvault.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the signer
+        shell: bash
+        env:
+          SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+        run: |
+          set -euo pipefail
+          build_tools="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          apk="$RUNNER_TEMP/xbvault.apk"
+          if ! "$build_tools/apksigner" verify "$apk"; then
+            echo "::notice::the APK is not signed, signing it with a debug key"
+            key="$RUNNER_TEMP/debug.keystore"
+            keytool -genkeypair -v -keystore "$key" -storepass android \
+              -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US" > /dev/null
+            "$build_tools/zipalign" -f -p 4 "$apk" "$RUNNER_TEMP/aligned.apk"
+            "$build_tools/apksigner" sign \
+              --ks "$key" --ks-pass pass:android --key-pass pass:android \
+              --ks-key-alias androiddebugkey \
+              "$RUNNER_TEMP/aligned.apk"
+            mv "$RUNNER_TEMP/aligned.apk" "$apk"
+          fi
+          "$build_tools/apksigner" verify --print-certs "$apk"
 
       - name: Enable KVM
         shell: bash
