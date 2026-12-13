@@ -1,15 +1,15 @@
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 --- kvm ---
-crw-rw-rw- 1 root kvm 10, 232 Dec 13 03:39 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 13 04:13 /dev/kvm
 --- cpu ---
 8
 --- emulator binary ---
 ls: cannot access '/usr/local/lib/android/sdk/emulator/emulator': No such file or directory
-/home/runner/work/_temp/06a11461-8768-4a1c-aa79-0994e319399c.sh: line 12: /usr/local/lib/android/sdk/emulator/emulator: No such file or directory
+/home/runner/work/_temp/7bf488a8-dba6-42c0-ac96-5d1944586c3a.sh: line 12: /usr/local/lib/android/sdk/emulator/emulator: No such file or directory
 --- avds ---
 Available Android Virtual Devices:
 --- installed system images ---
 ls: cannot access '/usr/local/lib/android/sdk/system-images': No such file or directory
 --- disk ---
-Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/cow-root  145G   61G   84G  43% /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   65G   80G  45% /

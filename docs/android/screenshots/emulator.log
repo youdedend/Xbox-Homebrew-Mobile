@@ -3,7 +3,7 @@ $ adb version
 Android Debug Bridge version 1.0.41
 Version 37.0.3-16887417
 Installed as /usr/local/lib/android/sdk/platform-tools/adb
-Running on Linux 7.0.0-1018-aws (x86_64)
+Running on Linux 7.0.0-1020-azure (x86_64)
 ANDROID_SERIAL=emulator-5554
 === waiting for the device ===
 $ adb wait-for-device
@@ -270,8 +270,13 @@ package:com.android.simappdialog.auto_generated_rro_product__
 package:com.android.externalstorage
 package:com.android.server.telecom
 === seeding the settings ===
-$ adb shell run-as io.github.marcelofrau.xbvault sh -c 'mkdir -p files && echo ewogICJYYm94Q29ubmVjdGlvbiI6IHsKICAgICJBZGRyZXNzIjogIiIsCiAgICAiVXNlcm5hbWUiOiAiIiwKICAgICJFbmNyeXB0ZWRQYXNzd29yZCI6ICIiLAogICAgIlVzZUh0dHBzIjogdHJ1ZSwKICAgICJQb3J0IjogMTE0NDMKICB9LAogICJMYXN0U2VsZWN0ZWRUYWIiOiAiQnJvd3NlIiwKICAiV2l6YXJkQ29tcGxldGVkIjogdHJ1ZQp9Cg== | base64 -d > files/settings.json'
-$ adb shell run-as io.github.marcelofrau.xbvault cat files/settings.json
+$ adb root
+restarting adbd as root
+$ adb wait-for-device
+$ adb shell mkdir -p /data/data/io.github.marcelofrau.xbvault/files
+$ adb shell echo ewogICJYYm94Q29ubmVjdGlvbiI6IHsKICAgICJBZGRyZXNzIjogIiIsCiAgICAiVXNlcm5hbWUiOiAiIiwKICAgICJFbmNyeXB0ZWRQYXNzd29yZCI6ICIiLAogICAgIlVzZUh0dHBzIjogdHJ1ZSwKICAgICJQb3J0IjogMTE0NDMKICB9LAogICJMYXN0U2VsZWN0ZWRUYWIiOiAiQnJvd3NlIiwKICAiV2l6YXJkQ29tcGxldGVkIjogdHJ1ZQp9Cg== | base64 -d > /data/data/io.github.marcelofrau.xbvault/files/settings.json
+$ adb shell chown -R 10209:10209 /data/data/io.github.marcelofrau.xbvault/files
+$ adb shell cat /data/data/io.github.marcelofrau.xbvault/files/settings.json
 {
   "XboxConnection": {
     "Address": "",
@@ -288,132 +293,92 @@ $ adb shell run-as io.github.marcelofrau.xbvault cat files/settings.json
 $ adb shell am start -W -n io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity
 Starting: Intent { cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity }
 Status: ok
-LaunchState: UNKNOWN (0)
+LaunchState: COLD
 Activity: io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity
-WaitTime: 2715
+TotalTime: 6604
+WaitTime: 6704
 Complete
-=== foreground=none ===
-=== pid= ===
-::error::the app did not come to the foreground
---- the crash buffer ---
---------- beginning of crash
-12-13 03:40:25.738  2540  2540 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2540 (elofrau.xbvault), pid 2540 (elofrau.xbvault)
-12-13 03:40:26.713  2592  2592 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
-12-13 03:40:26.713  2592  2592 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys'
-12-13 03:40:26.713  2592  2592 F DEBUG   : Revision: '0'
-12-13 03:40:26.713  2592  2592 F DEBUG   : ABI: 'x86_64'
-12-13 03:40:26.713  2592  2592 F DEBUG   : Timestamp: 2026-12-13 03:40:25.853640509+0000
-12-13 03:40:26.713  2592  2592 F DEBUG   : Process uptime: 2s
-12-13 03:40:26.713  2592  2592 F DEBUG   : Cmdline: io.github.marcelofrau.xbvault
-12-13 03:40:26.713  2592  2592 F DEBUG   : pid: 2540, tid: 2540, name: elofrau.xbvault  >>> io.github.marcelofrau.xbvault <<<
-12-13 03:40:26.713  2592  2592 F DEBUG   : uid: 10209
-12-13 03:40:26.713  2592  2592 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
-12-13 03:40:26.713  2592  2592 F DEBUG   : Abort message: 'No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...'
-12-13 03:40:26.713  2592  2592 F DEBUG   :     rax 0000000000000000  rbx 00007ffdb2ef50e8  rcx 00007d55bf124b90  rdx 0000000000000006
-12-13 03:40:26.713  2592  2592 F DEBUG   :     r8  0000000000000000  r9  0000000000000000  r10 00007ffdb2ef50f0  r11 0000000000000203
-12-13 03:40:26.714  2592  2592 F DEBUG   :     r12 00007d53202ab3f3  r13 00007d53cd4bb180  r14 00000000000009ec  r15 00000000000009ec
-12-13 03:40:26.714  2592  2592 F DEBUG   :     rdi 00000000000009ec  rsi 00000000000009ec
-12-13 03:40:26.714  2592  2592 F DEBUG   :     rbp 00007ffdb2ef53d0  rsp 00007ffdb2ef50e0  rip 00007d55bf124b90
-12-13 03:40:26.714  2592  2592 F DEBUG   : 2 total frames
-12-13 03:40:26.714  2592  2592 F DEBUG   : backtrace:
-12-13 03:40:26.714  2592  2592 F DEBUG   :       #00 pc 000000000005cb90  /apex/com.android.runtime/lib64/bionic/libc.so (abort+192) (BuildId: eb58b4d427279994f00c0e1818477e4f)
-12-13 03:40:26.714  2592  2592 F DEBUG   :       #01 pc 00000000000b741f  /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so (xamarin::android::Helpers::abort_application(_LogCategories, char const*, bool, std::__ndk1::source_location)+767) (BuildId: df26cf8108afd174e035ff61030cb930cde02c25)
---- the exit info ---
-ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
-Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
-  package: io.github.marcelofrau.xbvault
-    Historical Process Exit for uid=10209
-        ApplicationExitInfo #0:
-          timestamp=2026-12-13 03:40:26.784 pid=2540 realUid=10209 packageUid=10209 definingUid=10209 user=0
-          process=io.github.marcelofrau.xbvault reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
-          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null
---- the log of the app itself ---
---- the lines that mention the app ---
-12-13 03:40:24.300   900   958 V WindowManagerShell: Transition requested (#7): android.os.BinderProxy@bb0ac1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} topActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=1 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f309266} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{52d99a7 crc647da56a516f0b6d42.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2316 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 7 }
-12-13 03:40:24.324   555  1806 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-13 03:40:24.332   555  1803 D CoreBackPreview: Window{d983182 u0 Splash Screen io.github.marcelofrau.xbvault}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d5498d0, mPriority=0, mIsAnimationCallback=false}
-12-13 03:40:24.343   555  1807 I AppsFilter: interaction: PackageSetting{44fcd3b com.android.microdroid.empty_payload/10189} -> PackageSetting{9d8085 io.github.marcelofrau.xbvault/10209} BLOCKED
-12-13 03:40:24.361  1168  1168 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity }
-12-13 03:40:24.900   555   575 V WindowManager: Sent Transition (#7) createdAt=12-13 03:40:24.256 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} topActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=1 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a6838b0 crc647da56a516f0b6d42.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2316 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 7 }
-12-13 03:40:24.900   555   575 V WindowManager:         {WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x6f79a87 sb=Rect(0, 0 - 1080, 2316) eb=Rect(0, 0 - 1080, 2316) d=0 taskParent=-1},
-12-13 03:40:24.972   555   587 I ActivityManager: Start proc 2540:io.github.marcelofrau.xbvault/u0a209 for next-top-activity {io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity}
-12-13 03:40:24.998   555   848 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package io.github.marcelofrau.xbvault isStopped false
-12-13 03:40:25.055   555   870 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='io.github.marcelofrau.xbvault, mAppProcessToken='null'}
-12-13 03:40:25.342  2540  2540 I elofrau.xbvault: Late-enabling -Xcheck:jni
-12-13 03:40:25.365  2540  2540 I elofrau.xbvault: Using CollectorTypeCMC GC.
-12-13 03:40:25.365  2540  2540 W elofrau.xbvault: Unexpected CPU variant for x86: x86_64.
-12-13 03:40:25.365  2540  2540 W elofrau.xbvault: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
-12-13 03:40:25.384   555   555 I AppsFilter: interaction: PackageSetting{4e26aba com.android.microdroid.empty_payload/10189} -> PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} BLOCKED
-12-13 03:40:25.428  2540  2540 W ziparchive: Unable to open '/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.dm': No such file or directory
-12-13 03:40:25.428  2540  2540 W ziparchive: Unable to open '/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.dm': No such file or directory
-12-13 03:40:25.609  2540  2540 D nativeloader: Configuring clns-7 for other apk /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64:/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.marcelofrau.xbvault
-12-13 03:40:25.617   555   860 D ShortcutService: adding package: io.github.marcelofrau.xbvault userId0
-12-13 03:40:25.617   555   860 D ShortcutService: handlePackageAdded: io.github.marcelofrau.xbvault user=0
-12-13 03:40:25.617   555   860 D ShortcutService: rescanPackageIfNeeded 0@io.github.marcelofrau.xbvault, forceRescan=true , isNewApp=true
-12-13 03:40:25.628   555   860 D ShortcutService: Package io.github.marcelofrau.xbvault has 0 manifest shortcut(s), and 0 share target(s)
-12-13 03:40:25.728  2540  2540 D nativeloader: Load /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonosgen-2.0.so using ns clns-7 from class loader (caller=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk): ok
-12-13 03:40:25.729  2540  2540 D nativeloader: Load /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libxamarin-app.so using ns clns-7 from class loader (caller=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk): ok
-12-13 03:40:25.732  2540  2540 D nativeloader: Load /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so using ns clns-7 from class loader (caller=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk): ok
-12-13 03:40:25.736  2540  2540 W monodroid: Creating public update directory: `/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64`
-12-13 03:40:25.737  2540  2540 W elofrau.xbvault: Attempt to remove non-JNI local reference
-12-13 03:40:25.737  2540  2540 W monodroid: runtime args empty
-12-13 03:40:25.738  2540  2540 F monodroid: No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...
-12-13 03:40:25.738  2540  2540 F monodroid: ALL entries in APK named `lib/x86_64/` MUST be STORED. Gradle's minification may COMPRESS such entries.
-12-13 03:40:25.738  2540  2540 F monodroid: Abort at monodroid-glue.cc:757:3 ('static MonoDomain *xamarin::android::internal::MonodroidRuntime::create_domain(JNIEnv *, jstring_array_wrapper &, bool, bool)')
-12-13 03:40:25.738  2540  2540 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2540 (elofrau.xbvault), pid 2540 (elofrau.xbvault)
-12-13 03:40:26.082  1168  1218 D SessionCommitReceiver: Removing PromiseIcon for package: io.github.marcelofrau.xbvault, install reason: 0, alreadyAddedPromiseIcon: false
-12-13 03:40:26.713  2592  2592 F DEBUG   : Cmdline: io.github.marcelofrau.xbvault
-12-13 03:40:26.713  2592  2592 F DEBUG   : pid: 2540, tid: 2540, name: elofrau.xbvault  >>> io.github.marcelofrau.xbvault <<<
-12-13 03:40:26.713  2592  2592 F DEBUG   : Abort message: 'No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...'
-12-13 03:40:26.714  2592  2592 F DEBUG   :       #01 pc 00000000000b741f  /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so (xamarin::android::Helpers::abort_application(_LogCategories, char const*, bool, std::__ndk1::source_location)+767) (BuildId: df26cf8108afd174e035ff61030cb930cde02c25)
-12-13 03:40:26.803   555  1803 I ActivityManager: Process io.github.marcelofrau.xbvault (pid 2540) has died: fg  TOP 
-12-13 03:40:26.804   555  1803 W ActivityTaskManager: ProcessRecord{cd16f4c 2540:io.github.marcelofrau.xbvault/u0a209} is removed with pending start ActivityRecord{fc9c10f u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity t8}
-12-13 03:40:26.809   900   958 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@86eb4c3 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=0 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4089140} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
-12-13 03:40:26.821   555   650 W UsageStatsService: Unexpected activity event reported! (io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity event : 23 instanceId : 247704442)
-12-13 03:40:26.969   555   575 V WindowManager: Sent Transition (#11) createdAt=12-13 03:40:26.804 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=0 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
-12-13 03:40:26.970   555   575 V WindowManager:         {WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x6f79a87 sb=Rect(0, 0 - 1080, 2316) eb=Rect(0, 0 - 1080, 2316) d=0 taskParent=-1},
-12-13 03:40:27.168  1059  1059 D CarrierSvcBindHelper: onPackageAdded: io.github.marcelofrau.xbvault
-12-13 03:40:27.203  1059  1280 D ImsResolver: maybeAddedImsService, packageName: io.github.marcelofrau.xbvault
-12-13 03:40:27.236   555  1797 W InputManager-JNI: Input channel object 'd983182 Splash Screen io.github.marcelofrau.xbvault (client)' was disposed without first being removed with the input manager!
-12-13 03:40:27.670  1059  1059 D CarrierSvcBindHelper: onPackageModified: io.github.marcelofrau.xbvault
-12-13 03:40:27.720   913   913 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.marcelofrau.xbvault, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-13 03:40:27.841   555   860 D ShortcutService: changing package: io.github.marcelofrau.xbvault userId0
-12-13 03:40:27.841   555   860 D ShortcutService: handlePackageChanged: io.github.marcelofrau.xbvault user=0
-12-13 03:40:27.841   555   860 D ShortcutService: rescanPackageIfNeeded 0@io.github.marcelofrau.xbvault, forceRescan=true , isNewApp=true
-12-13 03:40:27.857   555   860 D ShortcutService: Package io.github.marcelofrau.xbvault has 0 manifest shortcut(s), and 0 share target(s)
-12-13 03:40:27.881  1059  1280 D ImsResolver: maybeAddedImsService, packageName: io.github.marcelofrau.xbvault
-12-13 03:40:28.445  1396  1396 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.marcelofrau.xbvault], userId:[0], reason:[package is added.].
-12-13 03:40:28.614  1168  1218 D PackageUpdatedTask: Package updated: mOp=ADD packages=[io.github.marcelofrau.xbvault]
-12-13 03:40:29.723  1168  1181 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
-12-13 03:40:29.986  1396  1396 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.marcelofrau.xbvault.
-12-13 03:40:30.008  1396  2427 I AiAiEcho: AppIndexer Package:[io.github.marcelofrau.xbvault] UserProfile:[0] Enabled:[true].
-12-13 03:40:30.010  1168  1218 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[io.github.marcelofrau.xbvault]
-12-13 03:40:30.013  1396  2427 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.marcelofrau.xbvault], userId:[0], reason:[package is updated.].
-12-13 03:40:31.281  1201  2037 I FontLog : Package io.github.marcelofrau.xbvault has no metadata [CONTEXT service_id=132 ]
-12-13 03:40:31.358  1427  2251 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package io.github.marcelofrau.xbvault [CONTEXT service_id=258 ]
-12-13 03:40:31.407   555   572 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{22d83f3 com.google.android.documentsui/10096} BLOCKED
-12-13 03:40:33.359   900   909 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
-12-13 03:40:33.510   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{d85d41b com.google.android.googlequicksearchbox/10143} BLOCKED
-12-13 03:40:33.511   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{7db9b8 com.android.camera2/10156} BLOCKED
-12-13 03:40:33.511   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{6e5391 com.google.android.rkpdapp/10201} BLOCKED
-12-13 03:40:33.511   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{f95f2f6 com.google.android.settings.intelligence/10142} BLOCKED
-12-13 03:40:34.471   555  1804 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{7132c7f com.google.android.settings.intelligence/10142} BLOCKED
-12-13 03:40:34.473   555  1020 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{eb8119b com.google.android.settings.intelligence/10142} BLOCKED
-12-13 03:40:34.699   555   982 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{1c2ccd com.google.android.devicelockcontroller/10204} BLOCKED
-12-13 03:40:35.422  1427  1441 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
-12-13 03:40:35.879   555  2828 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{84147b6 com.google.android.healthconnect.controller/10196} BLOCKED
-12-13 03:40:38.249   555   960 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{4014511 com.google.android.apps.messaging/10131} BLOCKED
-12-13 03:40:38.267   555  3190 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{848c69 com.google.android.apps.safetyhub/10129} BLOCKED
-12-13 03:40:39.736  1427  1441 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
-12-13 03:40:42.608  1168  1181 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
-12-13 03:40:43.210  1427  1441 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
-12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{f4b3691 com.google.android.youtube/10167} BLOCKED
-12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{2cc99f6 com.google.android.apps.messaging/10131} BLOCKED
-12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{24ab1f7 com.google.android.apps.safetyhub/10129} BLOCKED
-12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{76ad551 com.google.android.apps.maps/10152} BLOCKED
-12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{8113864 com.google.android.rkpdapp/10201} BLOCKED
-12-13 03:40:49.960   555  2532 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{86a0987 com.google.android.settings.intelligence/10142} BLOCKED
-12-13 03:40:54.551   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{fa85ee5 com.google.android.googlequicksearchbox/10143} BLOCKED
-12-13 03:40:54.552   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{1b85dba com.google.android.apps.messaging/10131} BLOCKED
-12-13 03:40:54.552   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{feac46b com.google.android.as/10135} BLOCKED
-12-13 03:41:09.220   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{35cb5c6 com.google.android.as/10135} BLOCKED
+=== foreground=  mCurrentFocus=Window{431bb47 u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} ===
+=== pid=2675 ===
+=== capturing the screens ===
+could not find 'Cancel' in the UI tree
+no wizard to dismiss
+captured 01-browse.png (847296 bytes)
+01-browse: ok ('BROWSE' is on screen)
+captured 02-overflow-menu.png (822899 bytes)
+::warning::02-overflow-menu does not show 'Settings'
+text=""
+text=""
+text=""
+text=""
+text=""
+text=""
+text="Messages isn't responding"
+text=""
+text=""
+text=""
+text="Close app"
+text="Wait"
+could not find 'Installed' in the UI tree
+captured 03-installed.png (528152 bytes)
+::warning::03-installed does not show 'Not connected'
+text=""
+text=""
+text=""
+text=""
+text=""
+text=""
+text="Messages isn't responding"
+text=""
+text=""
+text=""
+text="Close app"
+text="Wait"
+could not find 'Explorer' in the UI tree
+captured 04-explorer.png (528152 bytes)
+::warning::04-explorer does not show 'EXPLORER'
+text=""
+text=""
+text=""
+text=""
+text=""
+text=""
+text="Messages isn't responding"
+text=""
+text=""
+text=""
+text="Close app"
+text="Wait"
+could not find 'Tools' in the UI tree
+captured 05-tools.png (528085 bytes)
+::warning::05-tools does not show 'TOOLS'
+text=""
+text=""
+text=""
+text=""
+text=""
+text=""
+text="Messages isn't responding"
+text=""
+text=""
+text=""
+text="Close app"
+text="Wait"
+could not find 'Browse' in the UI tree
+captured 06-browse-again.png (528244 bytes)
+::warning::06-browse-again does not show 'BROWSE'
+text=""
+text=""
+text=""
+text=""
+text=""
+text=""
+text="Messages isn't responding"
+text=""
+text=""
+text=""
+text="Close app"
+text="Wait"
+=== collecting the diagnostics ===
+=== captured 6 screenshots ===
+::error::5 screens do not show what they should
