@@ -76,30 +76,54 @@ jobs:
       - name: Restore
         run: dotnet restore XBVault.Android/XBVault.Android.csproj -r android-x64
 
-      # The emulator runs an x86_64 image, so the APK is built for android-x64.
-      # The assemblies are embedded into the package: a debug build would
-      # otherwise expect them to be pushed separately ("fast deployment") and
-      # the app would abort on the start.
-      - name: Build the debug APK
+      # The build uses the fixed key of the repository, exactly like the
+      # release workflow, so the screenshots show the same app that is
+      # published.  A published package carries its assemblies inside; a
+      # plain "dotnet build" would produce a fast-deployment package that
+      # aborts on the start.
+      - name: Prepare the signing key
+        id: signing
+        shell: bash
         run: |
           set -euo pipefail
-          dotnet build XBVault.Android/XBVault.Android.csproj \
-            -c Debug -r android-x64 -f net10.0-android36.0 \
-            --no-restore \
-            -p:AndroidPackageFormat=apk \
-            -p:EmbedAssembliesIntoApk=true \
-            -p:AndroidEnableMultiDex=true
+          properties="signing/keystore.properties"
+          prop() {
+            grep -E "^$1=" "$properties" | head -n 1 | cut -d= -f2- | tr -d '\r'
+          }
+          keystore="$(prop AndroidSigningKeyStore)"
+          keytool -list -keystore "$keystore" -alias "$(prop AndroidSigningKeyAlias)" \
+            -storepass "$(prop AndroidSigningStorePass)" > /dev/null
+          echo "store_password=$(prop AndroidSigningStorePass)" >> "$GITHUB_OUTPUT"
+          echo "key_alias=$(prop AndroidSigningKeyAlias)" >> "$GITHUB_OUTPUT"
+          echo "key_password=$(prop AndroidSigningKeyPass)" >> "$GITHUB_OUTPUT"
+
+      # The emulator runs an x86_64 image, so the APK is built for android-x64.
+      - name: Build the APK
+        env:
+          KEYSTORE: ${{ github.workspace }}/signing/xbvault-release.p12
+          STORE_PASSWORD: ${{ steps.signing.outputs.store_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
+        run: |
+          set -euo pipefail
+          dotnet publish XBVault.Android/XBVault.Android.csproj \
+            -c Release -r android-x64 -f net10.0-android36.0 \
+            --no-restore -p:AndroidPackageFormat=apk \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$KEYSTORE" \
+            -p:AndroidSigningStorePass="$STORE_PASSWORD" \
+            -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
+            -p:AndroidSigningKeyPass="$KEY_PASSWORD" \
+            -p:AndroidApkSignerAdditionalArguments="--ks-type PKCS12"
 
       - name: Locate the APK
         id: apk
         shell: bash
         run: |
           set -euo pipefail
-          # The build produces an unsigned intermediate APK and a signed one.
-          # Only the signed APK can be installed on a device.
-          apk="$(find XBVault.Android/bin/Debug -name '*-Signed.apk' -type f | head -n 1)"
+          apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
           if [ -z "$apk" ]; then
-            apk="$(find XBVault.Android/bin/Debug -name '*.apk' -type f | head -n 1)"
+            apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
           fi
           if [ -z "$apk" ]; then
             echo "::error::No APK was produced"
@@ -109,7 +133,10 @@ jobs:
           cp "$apk" "$RUNNER_TEMP/xbvault.apk"
           echo "path=$RUNNER_TEMP/xbvault.apk" >> "$GITHUB_OUTPUT"
 
-      - name: Verify the signer
+      # A package without the managed assemblies aborts on the start with
+      # "No assemblies found ... Assuming this is part of Fast Deployment".
+      # The check catches that before the emulator is booted.
+      - name: Verify the package
         shell: bash
         env:
           SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
@@ -117,33 +144,10 @@ jobs:
           set -euo pipefail
           build_tools="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
           apk="$RUNNER_TEMP/xbvault.apk"
-          if ! "$build_tools/apksigner" verify "$apk"; then
-            echo "::notice::the APK is not signed, signing it with a debug key"
-            key="$RUNNER_TEMP/debug.keystore"
-            keytool -genkeypair -v -keystore "$key" -storepass android \
-              -alias androiddebugkey -keypass android \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US" > /dev/null
-            "$build_tools/zipalign" -f -p 4 "$apk" "$RUNNER_TEMP/aligned.apk"
-            "$build_tools/apksigner" sign \
-              --ks "$key" --ks-pass pass:android --key-pass pass:android \
-              --ks-key-alias androiddebugkey \
-              "$RUNNER_TEMP/aligned.apk"
-            mv "$RUNNER_TEMP/aligned.apk" "$apk"
-          fi
           "$build_tools/apksigner" verify --print-certs "$apk"
-
-      # A debug build that does not embed its assemblies aborts on the start
-      # with "No assemblies found ... Assuming this is part of Fast
-      # Deployment".  The check catches that before the emulator is booted.
-      - name: Verify that the assemblies are inside the APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          apk="$RUNNER_TEMP/xbvault.apk"
           echo "--- the managed assemblies in the package ---"
-          unzip -l "$apk" | grep -E '\.dll$|assemblies\.json|libmonodroid' | head -n 20 || true
-          if ! unzip -l "$apk" | grep -q 'assemblies\.json'; then
+          unzip -l "$apk" | grep -E 'assemblies|\.dll$' | head -n 20 || true
+          if ! unzip -l "$apk" | grep -qiE 'assemblies'; then
             echo "::error::the APK does not contain the managed assemblies"
             exit 1
           fi
