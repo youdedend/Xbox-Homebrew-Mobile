@@ -3,7 +3,7 @@ $ adb version
 Android Debug Bridge version 1.0.41
 Version 37.0.3-16887417
 Installed as /usr/local/lib/android/sdk/platform-tools/adb
-Running on Linux 7.0.0-1020-azure (x86_64)
+Running on Linux 7.0.0-1018-aws (x86_64)
 ANDROID_SERIAL=emulator-5554
 === waiting for the device ===
 $ adb wait-for-device
@@ -290,1188 +290,130 @@ Starting: Intent { cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainA
 Status: ok
 LaunchState: UNKNOWN (0)
 Activity: io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity
-WaitTime: 2832
+WaitTime: 2715
 Complete
 === foreground=none ===
+=== pid= ===
 ::error::the app did not come to the foreground
-$ adb shell dumpsys window
-
-WINDOW MANAGER LAST ANR (dumpsys window lastanr)
-  <no ANR has occurred since boot>
-
-WINDOW MANAGER POLICY STATE (dumpsys window policy)
-    mSafeMode=false mSystemReady=true mSystemBooted=true
-    mCameraLensCoverState=CAMERA_LENS_COVER_ABSENT
-    mWakeGestureEnabledSetting=true
-    mUiMode=UI_MODE_TYPE_NORMALmEnableCarDockHomeCapture=false
-    mLidKeyboardAccessibility=0 mLidNavigationAccessibility=0 getLidBehavior=LID_BEHAVIOR_NONE
-    mLongPressOnBackBehavior=LONG_PRESS_BACK_NOTHING
-    mLongPressOnHomeBehavior=LONG_PRESS_HOME_NOTHING
-    mDoubleTapOnHomeBehavior=DOUBLE_TAP_HOME_NOTHING
-    mShortPressOnPowerBehavior=SHORT_PRESS_POWER_GO_TO_SLEEP
-    mLongPressOnPowerBehavior=LONG_PRESS_POWER_ASSISTANT
-    mSettingsKeyBehavior=SETTINGS_KEY_BEHAVIOR_SETTINGS_ACTIVITY
-    mLongPressOnPowerAssistantTimeoutMs=500
-    mVeryLongPressOnPowerBehavior=VERY_LONG_PRESS_POWER_NOTHING
-    mDoublePressOnPowerBehavior=MULTI_PRESS_POWER_NOTHING
-    mTriplePressOnPowerBehavior=MULTI_PRESS_POWER_NOTHING
-    mSupportShortPressPowerWhenDefaultDisplayOn=false
-    mPowerVolUpBehavior=POWER_VOLUME_UP_BEHAVIOR_GLOBAL_ACTIONS
-    mShortPressOnSleepBehavior=SHORT_PRESS_SLEEP_GO_TO_SLEEP
-    mShortPressOnWindowBehavior=SHORT_PRESS_WINDOW_PICTURE_IN_PICTURE
-    mShortPressOnStemPrimaryBehavior=SHORT_PRESS_PRIMARY_NOTHING
-    mDoublePressOnStemPrimaryBehavior=DOUBLE_PRESS_PRIMARY_NOTHING
-    mTriplePressOnStemPrimaryBehavior=TRIPLE_PRESS_PRIMARY_NOTHING
-    mLongPressOnStemPrimaryBehavior=LONG_PRESS_PRIMARY_NOTHING
-    mAllowStartActivityForLongPressOnPowerDuringSetup=false
-    mHasSoftInput=true
-    mDismissImeOnBackKeyPressed=false mIncallPowerBehavior=sleep
-    mIncallBackBehavior=<nothing> mEndcallBehavior=sleep
-    mDisplayHomeButtonHandlers=
-    mKeyguardOccluded=false mKeyguardOccludedChanged=false mPendingKeyguardOccluded=false
-    mAllowLockscreenWhenOnDisplays=false mLockScreenTimeout=2147483647 mLockScreenTimerActive=false
-    mKidsModeEnabled=false
-mHapticTextHandleEnabled=false
-    mKeyMapping.size=0
-    KeyCombination rules:
-      KEYCODE_VOLUME_DOWN + KEYCODE_POWER
-      KEYCODE_VOLUME_DOWN + KEYCODE_VOLUME_UP
-      KEYCODE_VOLUME_UP + KEYCODE_POWER
-    SingleKey rules:
-      KeyCode=KEYCODE_POWER, LongPress=true, VeryLongPress=false, MaxMultiPressCount=1
-    Deferred key action executor:
-      empty
-    WakeGestureListener
-      mTriggerRequested=false
-      mSensor=null
-    KeyguardServiceDelegate
-      showing=false
-      inputRestricted=false
-      occluded=false
-      secure=false
-      dreaming=false
-      systemIsReady=true
-      deviceHasKeyguard=true
-      enabled=true
-      offReason=0
-      currentUser=-10000
-      bootCompleted=true
-      screenState=SCREEN_STATE_ON
-      interactiveState=INTERACTIVE_STATE_AWAKE
-      KeyguardStateMonitor
-        mIsShowing=false
-        mSimSecure=false
-        mInputRestricted=false
-        mTrusted=false
-        mCurrentUserId=0
-    Looper state:
-      Looper (android.ui, tid 22) {45d89a1}
-        (Total messages: 0, polling=true, quitting=false)
-
-WINDOW MANAGER ANIMATOR STATE (dumpsys window animator)
-    Display{#0 state=ON size=1080x2316 ROTATION_0}:
-      Window #0: WindowStateAnimator{10c3916 com.android.systemui.wallpapers.ImageWallpaper}
-      Window #1: WindowStateAnimator{822bc84 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-      Window #2: WindowStateAnimator{e52ac6d InputMethod}
-      Window #3: WindowStateAnimator{30ad0a2 ShellDropTarget}
-      Window #4: WindowStateAnimator{6786133 StatusBar}
-      Window #5: WindowStateAnimator{f511cf0 NotificationShade}
-      Window #6: WindowStateAnimator{76954ee Taskbar}
-      Window #7: WindowStateAnimator{dcddd8f ScreenDecorOverlay}
-      Window #8: WindowStateAnimator{5c3181c ScreenDecorOverlayBottom}
-
-
-
-WINDOW MANAGER SESSIONS (dumpsys window sessions)
-  Session Session{2e9a79f 911:u0a10180}:
-    numWindow=6 mCanAddInternalSystemWindow=true mAlertWindowSurfaces={} mClientDead=false mSurfaceSession=android.view.SurfaceSession@711fc25
-    mPackageName=com.android.systemui
-  Session Session{2f4fa92 559:1000}:
-    numWindow=0 mCanAddInternalSystemWindow=true mAlertWindowSurfaces={} mClientDead=false mSurfaceSession=android.view.SurfaceSession@719d1fa
-    mPackageName=android
-  Session Session{3db4dcd 1338:u0a10150}:
-    numWindow=1 mCanAddInternalSystemWindow=false mAlertWindowSurfaces={} mClientDead=false mSurfaceSession=android.view.SurfaceSession@554c3ab
-    mPackageName=com.google.android.inputmethod.latin
-  Session Session{4943df2 1164:u0a10179}:
-    numWindow=2 mCanAddInternalSystemWindow=true mAlertWindowSurfaces={} mClientDead=false mSurfaceSession=android.view.SurfaceSession@9f79a08
-    mPackageName=com.google.android.apps.nexuslauncher
-  Session Session{df49ab9 1101:1000}:
-    numWindow=0 mCanAddInternalSystemWindow=true mAlertWindowSurfaces={} mClientDead=false mSurfaceSession=android.view.SurfaceSession@98b35a1
-    mPackageName=com.android.settings
-
-WINDOW MANAGER DISPLAY CONTENTS (dumpsys window displays)
-  Display: mDisplayId=0 (organized)
-    init=1080x2316 420dpi mMinSizeOfResizeableTaskDp=220 cur=1080x2316 app=1080x2316 rng=1080x1080-2316x2316
-    deferred=false mLayoutNeeded=false
-  mLastOrientationSource=WindowedMagnification:0:31@206078135
-  deepestLastOrientationSource=ActivityRecord{f9976af u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-  overrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h882dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2316) mAppBounds=Rect(0, 0 - 1080, 2316) mMaxBounds=Rect(0, 0 - 1080, 2316) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.23 fontWeightAdjustment=0}
-  mLayoutSeq=77
-  mCurrentFocus=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-  mFocusedApp=ActivityRecord{f9976af u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-
-  mHoldScreenWindow=null
-  mObscuringWindow=Window{8b0b1d8 u0 com.android.systemui.wallpapers.ImageWallpaper}
-  mLastWakeLockHoldingWindow=null
-  mLastWakeLockObscuringWindow=null
-
-  displayId=0
-  mWallpaperTarget=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-  mLastWallpaperZoomOut=0.0
-  token WallpaperWindowToken{52f3324 token=android.os.Binder@90cdfb7}:
-    canShowWhenLocked=true
-    mWallpaperX=0.0
-    mWallpaperY=0.5
-    mWallpaperXStep=0.33333334
-    mWallpaperYStep=1.0
-    mWallpaperDisplayOffsetX=NA
-    mWallpaperDisplayOffsetY=NA
-
-  mSystemGestureExclusion=SkRegion((0,63,1080,2316))
-
-  Display areas in top down Z order:
-    * Leaf:36:36
-    * HideDisplayCutout:32:35
-      * OneHanded:34:35
-        * FullscreenMagnification:34:35
-          * Leaf:34:35
-      * FullscreenMagnification:33:33
-        * Leaf:33:33
-      * OneHanded:32:32
-        * Leaf:32:32
-    * WindowedMagnification:0:31
-      * HideDisplayCutout:26:31
-        * OneHanded:26:31
-          * FullscreenMagnification:29:31
-            * Leaf:29:31
-          * Leaf:28:28
-          * FullscreenMagnification:26:27
-            * Leaf:26:27
-      * Leaf:24:25
-      * HideDisplayCutout:18:23
-        * OneHanded:18:23
-          * FullscreenMagnification:18:23
-            * Leaf:18:23
-      * OneHanded:17:17
-        * FullscreenMagnification:17:17
-          * Leaf:17:17
-      * HideDisplayCutout:16:16
-        * OneHanded:16:16
-          * FullscreenMagnification:16:16
-            * Leaf:16:16
-      * OneHanded:15:15
-        * FullscreenMagnification:15:15
-          * Leaf:15:15
-      * HideDisplayCutout:0:14
-        * OneHanded:0:14
-          * ImePlaceholder:13:14
-            * ImeContainer
-          * FullscreenMagnification:0:12
-            * Leaf:3:12
-            * DefaultTaskDisplayArea (organized)
-            * Leaf:0:1
-
-  Task display areas in top down Z order:
-    TaskDisplayArea DefaultTaskDisplayArea
-      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
-      mPreferredTopFocusableRootTask=Task{cd4f78d #1 type=home}
-      mLastFocusedRootTask=Task{cd4f78d #1 type=home}
-      Application tokens in top down Z order:
-      * Task{cd4f78d #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-        bounds=[0,0][1080,2316]
-        * Task{db0abc #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
-          bounds=[0,0][1080,2316]
-          * ActivityRecord{f9976af u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-          * TaskFragment{8e653e7 mode=multi-window organizerUid=10179 organizerProc=com.google.android.apps.nexuslauncher}
-            bounds=[0,0][1080,2316]
-      * Task{b7b7bfb #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
-        bounds=[0,0][1080,2316]
-        * Task{cecee71 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
-          bounds=[0,2316][1080,3474]
-        * Task{27c7418 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
-          bounds=[0,0][1080,2316]
-
-  no ScreenRotationAnimation 
-
-  rootHomeTask=Task=1
-
-  PinnedTaskController
-    mIsImeShowing=false
-    mImeHeight=0
-    mMinAspectRatio=0.41841003
-    mMaxAspectRatio=2.39
-
-  DisplayFrames w=1080 h=2316 r=0
-
-  DisplayPolicy
-    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
-    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_OPEN
-    mAwake=true mScreenOnEarly=true mScreenOnFully=true
-    mKeyguardDrawComplete=true mWindowManagerDrawComplete=true
-    mHdmiPlugged=false
-    mLastBehavior=DEFAULT
-    mShowingDream=false mDreamingLockscreen=false
-    mStatusBar=Window{d62e26c u0 StatusBar}
-    mExpandedPanel=Window{cc6a9c3 u0 NotificationShade}
-    isKeyguardShowing=false
-    mNavigationBar=Window{637f88f u0 Taskbar}
-    mNavBarOpacityMode=2
-    mNavigationBarCanMove=false
-    mNavigationBarPosition=4
-    mLeftGestureHost=Window{637f88f u0 Taskbar}
-    mTopGestureHost=Window{d62e26c u0 StatusBar}
-    mRightGestureHost=Window{637f88f u0 Taskbar}
-    mBottomGestureHost=Window{637f88f u0 Taskbar}
-    mFocusedWindow=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mTopFullscreenOpaqueWindowState=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mSystemBarColorApps={ActivityRecord{f9976af u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}}
-    mNavBarColorWindowCandidate=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mNavBarBackgroundWindowCandidate=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mLastStatusBarAppearanceRegions=
-      AppearanceRegion{ bounds=[0,0][1080,2316]}
-    mLastLetterboxDetails=
-    mStatusBarBackgroundWindows=
-      Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mTopIsFullscreen=false
-    mImeInsetsConsumed=false
-    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
-    mRemoteInsetsControllerControlsSystemBars=false
-    mDecorInsetsInfo:
-      ROTATION_0={nonDecorInsets=[0,0][0,0], overrideNonDecorInsets=[0,0][0,63], configInsets=[0,0][0,0], overrideConfigInsets=[0,63][0,63], nonDecorFrame=[0,0][1080,2316], overrideNonDecorFrame=[0,0][1080,2253], configFrame=[0,0][1080,2316], overrideConfigFrame=[0,63][1080,2253]}
-      ROTATION_90={nonDecorInsets=[0,0][0,0], overrideNonDecorInsets=[0,0][0,63], configInsets=[0,0][0,0], overrideConfigInsets=[0,63][0,63], nonDecorFrame=[0,0][2316,1080], overrideNonDecorFrame=[0,0][2316,1017], configFrame=[0,0][2316,1080], overrideConfigFrame=[0,63][2316,1017]}
-      ROTATION_180={nonDecorInsets=[0,0][0,0], overrideNonDecorInsets=[0,0][0,63], configInsets=[0,0][0,0], overrideConfigInsets=[0,63][0,63], nonDecorFrame=[0,0][1080,2316], overrideNonDecorFrame=[0,0][1080,2253], configFrame=[0,0][1080,2316], overrideConfigFrame=[0,63][1080,2253]}
-      ROTATION_270={nonDecorInsets=[0,0][0,0], overrideNonDecorInsets=[0,0][0,63], configInsets=[0,0][0,0], overrideConfigInsets=[0,63][0,63], nonDecorFrame=[0,0][2316,1080], overrideNonDecorFrame=[0,0][2316,1017], configFrame=[0,0][2316,1080], overrideConfigFrame=[0,63][2316,1017]}
-    SystemGestures:
-      mDisplayCutoutTouchableRegionSize=0
-      mSwipeStartThreshold=Rect(63, 63 - 63, 63)
-      mSwipeDistanceThreshold=63
-
-  DisplayRotation
-    mCurrentAppOrientation=SCREEN_ORIENTATION_NOSENSOR
-    mLastOrientation=5
-    mRotation=0 mDeferredRotationPauseCount=0
-    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
-    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
-    mSupportAutoRotation=true
-    WindowOrientationListener
-      mEnabled=true
-      mCurrentRotation=ROTATION_0
-      mSensorType=null
-      mSensor={Sensor name="Goldfish 3-axis Accelerometer", vendor="The Android Open Source Project", version=1, type=1, maxRange=39.300102, resolution=2.480159E-4, power=3.0, minDelay=10000}
-      mRate=2
-      AccelSensorJudge
-        mProposedRotation=0
-        mPredictedRotation=0
-        mLastFilteredX=0.0
-        mLastFilteredY=9.776321
-        mLastFilteredZ=0.812345
-        mLastFilteredTimestampNanos=134689572844 (15.17681ms ago)
-        mTiltHistory={last: 5.0}
-        mFlat=false
-        mSwinging=false
-        mAccelerating=false
-        mOverhead=false
-        mTouched=false
-        mTiltToleranceConfig=[[-25, 70], [-25, 65], [-25, 60], [-25, 65]]
-
-    mCarDockRotation=-1 mDeskDockRotation=-1
-    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=unknown
-    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
-    mLidOpenRotation=-1
-    mFixedToUserRotation=false
-  FoldController
-    mPauseAutorotationDuringUnfolding=false
-    mShouldDisableRotationSensor=false
-    mShouldIgnoreSensorRotation=false
-    mLastDisplaySwitchTime=0
-    mLastHingeAngleEventTime=0
-    mDeviceState=FOLDED
-
-    RotationLockHistory
-      12-13 03:30:31.561: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=DeviceStateRotationLockSettingController#readPersistedSetting
-      12-13 03:30:31.572: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=DeviceStateRotationLockSettingController#readPersistedSetting
-
-  InputConsumers:
-    name=recents_animation_input_consumer pid=1164 user=UserHandle{0}
-
-  WindowInsetsStateController
-    InsetsState
-      mDisplayFrame=Rect(0, 0 - 1080, 2316)
-      mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}} sideOverrides=null}
-      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
-      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
-      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
-      mDisplayShape=DisplayShape{ spec=630934313 displayWidth=1080 displayHeight=2316 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
-        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= sideHint=NONE boundingRects=null
-        InsetsSource id=2d30000 type=statusBars frame=[0,0][1080,63] visible=true flags= sideHint=TOP boundingRects=null
-        InsetsSource id=2d30005 type=mandatorySystemGestures frame=[0,0][1080,63] visible=true flags= sideHint=TOP boundingRects=null
-        InsetsSource id=2d30006 type=tappableElement frame=[0,0][1080,63] visible=true flags= sideHint=TOP boundingRects=null
-        InsetsSource id=26810001 type=navigationBars frame=[0,2253][1080,2316] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM boundingRects=null
-        InsetsSource id=26810004 type=systemGestures frame=[0,0][78,2316] visible=true flags= sideHint=LEFT boundingRects=null
-        InsetsSource id=26810005 type=mandatorySystemGestures frame=[0,2232][1080,2316] visible=true flags= sideHint=BOTTOM boundingRects=null
-        InsetsSource id=26810006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE boundingRects=null
-        InsetsSource id=26810024 type=systemGestures frame=[1002,0][1080,2316] visible=true flags= sideHint=RIGHT boundingRects=null
-    Control map:
-      Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
-        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(540, 2316) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0}}
-        InsetsSourceControl: {2d30000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=63, right=0, bottom=0}}
-        InsetsSourceControl: {26810001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2253) mInsetsHint=Insets{left=0, top=0, right=0, bottom=63}}
-    InsetsSourceProviders:
-      InsetsSourceProvider
-        mSource=InsetsSource id=26810024 type=systemGestures frame=[1002,0][1080,2316] visible=true flags= sideHint=RIGHT boundingRects=null
-        mSourceFrame=Rect(1002, 0 - 1080, 2316)
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{637f88f u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=26810006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE boundingRects=null
-        mSourceFrame=Rect(0, 0 - 0, 0)
-        mOverrideFrames={2011=Rect(0, 2253 - 1080, 2316), 2031=Rect(0, 0 - 0, 0)}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{637f88f u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=26810005 type=mandatorySystemGestures frame=[0,2232][1080,2316] visible=true flags= sideHint=BOTTOM boundingRects=null
-        mSourceFrame=Rect(0, 2232 - 1080, 2316)
-        mOverrideFrames={2011=Rect(0, 2253 - 1080, 2316), 2031=Rect(0, 2232 - 1080, 2316)}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{637f88f u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=26810004 type=systemGestures frame=[0,0][78,2316] visible=true flags= sideHint=LEFT boundingRects=null
-        mSourceFrame=Rect(0, 0 - 78, 2316)
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{637f88f u0 Taskbar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=26810001 type=navigationBars frame=[0,2253][1080,2316] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM boundingRects=null
-        mSourceFrame=Rect(0, 2253 - 1080, 2316)
-        mOverrideFrames={2011=Rect(0, 2253 - 1080, 2316), 2031=Rect(0, 2253 - 1080, 2316)}
-        mControl=InsetsSourceControl mId=26810001 mType=navigationBars mLeash=Surface(name=Surface(name=637f88f Taskbar)/@0x638bdc5 - animation-leash of insets_animation)/@0x2ca652 mInitiallyVisible=true mSurfacePosition=Point(0, 2253) mInsetsHint=Insets{left=0, top=0, right=0, bottom=63} mSkipAnimationOnce=false
-        mInsetsHint=Insets{left=0, top=0, right=0, bottom=63}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{637f88f u0 Taskbar}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=637f88f Taskbar)/@0x638bdc5 - animation-leash of insets_animation)/@0x2ca652
-        mControlTarget=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-      InsetsSourceProvider
-        mSource=InsetsSource id=2d30006 type=tappableElement frame=[0,0][1080,63] visible=true flags= sideHint=TOP boundingRects=null
-        mSourceFrame=Rect(0, 0 - 1080, 63)
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{d62e26c u0 StatusBar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=2d30005 type=mandatorySystemGestures frame=[0,0][1080,63] visible=true flags= sideHint=TOP boundingRects=null
-        mSourceFrame=Rect(0, 0 - 1080, 63)
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{d62e26c u0 StatusBar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=2d30000 type=statusBars frame=[0,0][1080,63] visible=true flags= sideHint=TOP boundingRects=null
-        mSourceFrame=Rect(0, 0 - 1080, 63)
-        mControl=InsetsSourceControl mId=2d30000 mType=statusBars mLeash=Surface(name=Surface(name=d62e26c StatusBar)/@0x7d4eab1 - animation-leash of insets_animation)/@0x31bfd23 mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=63, right=0, bottom=0} mSkipAnimationOnce=false
-        mInsetsHint=Insets{left=0, top=63, right=0, bottom=0}
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{d62e26c u0 StatusBar}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=d62e26c StatusBar)/@0x7d4eab1 - animation-leash of insets_animation)/@0x31bfd23
-        mControlTarget=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-      ImeInsetsSourceProvider
-        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= sideHint=NONE boundingRects=null
-        mSourceFrame=Rect(540, 2316 - 540, 2316)
-        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=8126ee8 InputMethod)/@0x8f323a6 - animation-leash of insets_animation)/@0x49dc56 mInitiallyVisible=false mSurfacePosition=Point(540, 2316) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
-        mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} stale
-        mIsLeashReadyForDispatching=true mHasPendingPosition=false
-        mWindowContainer=Window{8126ee8 u0 InputMethod}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=8126ee8 InputMethod)/@0x8f323a6 - animation-leash of insets_animation)/@0x49dc56
-        mControlTarget=Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-        mImeShowing=false        showImePostLayout not scheduled, mImeRequester=null
-
-  InsetsPolicy
-    status: WINDOW_STATE_SHOWING
-    nav: WINDOW_STATE_SHOWING
-
-
-WINDOW MANAGER TOKENS (dumpsys window tokens)
-  All tokens:
-  Display #0
-    mInTouchMode=true
-  WindowToken{2601f1f type=2000 android.os.BinderProxy@6dd0579}
-  WindowToken{90ea16c type=2024 android.os.BinderProxy@c777a1f}
-  WindowToken{4d50f25 type=2019 android.os.BinderProxy@43d1ef6}
-  WindowToken{c99a172 type=2040 android.os.BinderProxy@97accd4}
-  WindowToken{c23f1b5 type=2038 android.os.BinderProxy@71f59eb}
-  ActivityRecord{f9976af u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-  WindowToken{78c91a4 type=2024 android.os.BinderProxy@822a837}
-  WallpaperWindowToken{52f3324 token=android.os.Binder@90cdfb7}
-  WindowToken{8e0fd75 type=2011 android.os.Binder@5730cac}
-
-WINDOW MANAGER WINDOWS (dumpsys window windows)
-  Window #0 Window{5f1d335 u0 ScreenDecorOverlayBottom}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{2e9a79f 911:u0a10180} mClient=android.os.BinderProxy@c777a1f
-    mOwnerUid=10180 showForAllUsers=true package=com.android.systemui appop=NONE
-    mAttrs={(0,0)(fillxwrap) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT
-      fl=NOT_FOCUSABLE NOT_TOUCHABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN SPLIT_TOUCH FLAG_SLIPPERY
-      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
-      vsysui=LAYOUT_STABLE
-      bhv=DEFAULT
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=1080 h=63 mLayoutSeq=12
-    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
-    WindowStateAnimator{5c3181c ScreenDecorOverlayBottom}:
-      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
-    mForceSeamlesslyRotate=true seamlesslyRotate: pending=null
-    isOnScreen=false
-    isVisible=false
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #1 Window{4122b0d u0 ScreenDecorOverlay}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{2e9a79f 911:u0a10180} mClient=android.os.BinderProxy@822a837
-    mOwnerUid=10180 showForAllUsers=true package=com.android.systemui appop=NONE
-    mAttrs={(0,0)(fillxwrap) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT
-      fl=NOT_FOCUSABLE NOT_TOUCHABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN SPLIT_TOUCH FLAG_SLIPPERY
-      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION IS_ROUNDED_CORNERS_OVERLAY COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
-      vsysui=LAYOUT_STABLE
-      bhv=DEFAULT
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=1080 h=63 mLayoutSeq=8
-    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
-    WindowStateAnimator{dcddd8f ScreenDecorOverlay}:
-      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
-    mForceSeamlesslyRotate=true seamlesslyRotate: pending=null
-    isOnScreen=false
-    isVisible=false
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #2 Window{637f88f u0 Taskbar}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{4943df2 1164:u0a10179} mClient=android.os.BinderProxy@30efbee
-    mOwnerUid=10179 showForAllUsers=true package=com.google.android.apps.nexuslauncher appop=NONE
-    mAttrs={(0,0)(fillx63) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT receive insets ignoring z-order
-      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
-      pfl=NO_MOVE_ANIMATION EXCLUDE_FROM_SCREEN_MAGNIFICATION
-      bhv=DEFAULT
-      providedInsets:
-        InsetsFrameProvider: {id=#26810001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=63}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}]}
-        InsetsFrameProvider: {id=#26810006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
-        InsetsFrameProvider: {id=#26810005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=84}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=84}}]}
-        InsetsFrameProvider: {id=#26810004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=78, top=0, right=0, bottom=0}}
-        InsetsFrameProvider: {id=#26810024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=78, bottom=0}}
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true
-      paramsForRotation:
-        ROTATION_0={(0,0)(fillx63) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT receive insets ignoring z-order
-          fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
-          pfl=NO_MOVE_ANIMATION
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#5b3d0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM|ANIMATE_RESIZING], insetsSize=Insets{left=0, top=0, right=0, bottom=63}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}]}
-            InsetsFrameProvider: {id=#5b3d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
-            InsetsFrameProvider: {id=#5b3d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=84}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=84}}]}
-            InsetsFrameProvider: {id=#5b3d0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=78, top=0, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#5b3d0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=78, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}
-        ROTATION_90={(0,0)(fillx63) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT receive insets ignoring z-order
-          fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
-          pfl=NO_MOVE_ANIMATION
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#5b3d0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM|ANIMATE_RESIZING], insetsSize=Insets{left=0, top=0, right=0, bottom=63}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}]}
-            InsetsFrameProvider: {id=#5b3d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
-            InsetsFrameProvider: {id=#5b3d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=84}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=84}}]}
-            InsetsFrameProvider: {id=#5b3d0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=78, top=0, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#5b3d0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=78, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}
-        ROTATION_180={(0,0)(fillx63) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT receive insets ignoring z-order
-          fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
-          pfl=NO_MOVE_ANIMATION
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#5b3d0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM|ANIMATE_RESIZING], insetsSize=Insets{left=0, top=0, right=0, bottom=63}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}]}
-            InsetsFrameProvider: {id=#5b3d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
-            InsetsFrameProvider: {id=#5b3d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=84}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=84}}]}
-            InsetsFrameProvider: {id=#5b3d0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=78, top=0, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#5b3d0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=78, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}
-        ROTATION_270={(0,0)(fillx63) gr=BOTTOM CENTER_VERTICAL sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR fmt=TRANSLUCENT receive insets ignoring z-order
-          fl=NOT_FOCUSABLE NOT_TOUCH_MODAL WATCH_OUTSIDE_TOUCH SPLIT_TOUCH FLAG_SLIPPERY
-          pfl=NO_MOVE_ANIMATION
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#5b3d0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM|ANIMATE_RESIZING], insetsSize=Insets{left=0, top=0, right=0, bottom=63}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}]}
-            InsetsFrameProvider: {id=#5b3d0006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=0}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=0}}]}
-            InsetsFrameProvider: {id=#5b3d0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=84}, insetsSizeOverrides=[TypedInsetsSize: {windowType=INPUT_METHOD, insetsSize=Insets{left=0, top=0, right=0, bottom=63}}, TypedInsetsSize: {windowType=VOICE_INTERACTION, insetsSize=Insets{left=0, top=0, right=0, bottom=84}}]}
-            InsetsFrameProvider: {id=#5b3d0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=78, top=0, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#5b3d0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=78, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}}
-    Requested w=1080 h=63 mLayoutSeq=77
-    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
-    ContainerAnimator:
-      mLeash=Surface(name=Surface(name=637f88f Taskbar)/@0x638bdc5 - animation-leash of insets_animation)/@0x2ca652 mAnimationType=insets_animation
-      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@6a7487f
-        ControlAdapter mCapturedLeash=Surface(name=Surface(name=637f88f Taskbar)/@0x638bdc5 - animation-leash of insets_animation)/@0x2ca652
-    WindowStateAnimator{76954ee Taskbar}:
-      Surface: shown=true    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    isOnScreen=true
-    isVisible=true
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #3 Window{cc6a9c3 u0 NotificationShade}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{2e9a79f 911:u0a10180} mClient=android.os.BinderProxy@3a9fe7d
-    mOwnerUid=10180 showForAllUsers=true package=com.android.systemui appop=NONE
-    mAttrs={(0,0)(fillxfill) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NOTIFICATION_SHADE fmt=TRANSLUCENT
-      fl=NOT_FOCUSABLE TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
-      pfl=OPTIMIZE_MEASURE COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
-      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=1080 h=2316 mLayoutSeq=26
-    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
-    WindowStateAnimator{f511cf0 NotificationShade}:
-      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
-    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    isOnScreen=false
-    isVisible=false
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #4 Window{d62e26c u0 StatusBar}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{2e9a79f 911:u0a10180} mClient=android.os.BinderProxy@85c62be
-    mOwnerUid=10180 showForAllUsers=true package=com.android.systemui appop=NONE
-    mAttrs={(0,0)(fillx63) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
-      fl=NOT_FOCUSABLE SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
-      pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
-      bhv=DEFAULT
-      providedInsets:
-        InsetsFrameProvider: {id=#2d30000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-        InsetsFrameProvider: {id=#2d30006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-        InsetsFrameProvider: {id=#2d30005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=32, right=0, bottom=0}}
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true
-      paramsForRotation:
-        ROTATION_0={(0,0)(fillx63) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
-          fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
-          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#2d30000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=32, right=0, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}
-        ROTATION_90={(0,0)(fillx63) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
-          fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
-          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#2d30000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=32, right=0, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}
-        ROTATION_180={(0,0)(fillx63) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
-          fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
-          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#2d30000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=32, right=0, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}
-        ROTATION_270={(0,0)(fillx63) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
-          fl=NOT_FOCUSABLE SPLIT_TOUCH DRAWS_SYSTEM_BAR_BACKGROUNDS
-          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
-          bhv=DEFAULT
-          providedInsets:
-            InsetsFrameProvider: {id=#2d30000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}}
-            InsetsFrameProvider: {id=#2d30005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=63, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=32, right=0, bottom=0}}
-          frameRateBoostOnTouch=true
-          dvrrWindowFrameRateHint=true}}
-    Requested w=1080 h=63 mLayoutSeq=77
-    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
-    ContainerAnimator:
-      mLeash=Surface(name=Surface(name=d62e26c StatusBar)/@0x7d4eab1 - animation-leash of insets_animation)/@0x31bfd23 mAnimationType=insets_animation
-      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@a8aadaa
-        ControlAdapter mCapturedLeash=Surface(name=Surface(name=d62e26c StatusBar)/@0x7d4eab1 - animation-leash of insets_animation)/@0x31bfd23
-    WindowStateAnimator{6786133 StatusBar}:
-      Surface: shown=true    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    isOnScreen=true
-    isVisible=true
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #5 Window{9020743 u0 ShellDropTarget}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{2e9a79f 911:u0a10180} mClient=android.os.BinderProxy@75429ec
-    mOwnerUid=10180 showForAllUsers=true package=com.android.systemui appop=SYSTEM_ALERT_WINDOW
-    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=APPLICATION_OVERLAY fmt=TRANSLUCENT
-      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED
-      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
-      bhv=DEFAULT
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=1080 h=2316 mLayoutSeq=5
-    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
-    WindowStateAnimator{30ad0a2 ShellDropTarget}:
-      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
-    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    isOnScreen=false
-    isVisible=false
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #6 Window{8126ee8 u0 InputMethod}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{3db4dcd 1338:u0a10150} mClient=android.os.BinderProxy@d34600b
-    mOwnerUid=10150 showForAllUsers=false package=com.google.android.inputmethod.latin appop=NONE
-    mAttrs={(0,0)(wrapxwrap) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan forwardNavigation} ty=INPUT_METHOD fmt=TRANSPARENT wanim=0x1030056 receive insets ignoring z-order
-      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
-      pfl=FIT_INSETS_CONTROLLED
-      bhv=DEFAULT
-      fitTypes=STATUS_BARS NAVIGATION_BARS
-      fitSides=LEFT TOP RIGHT
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=0 h=0 mLayoutSeq=27
-    mIsImWindow=true mIsWallpaper=false mIsFloatingLayer=true
-    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
-    ContainerAnimator:
-      mLeash=Surface(name=Surface(name=8126ee8 InputMethod)/@0x8f323a6 - animation-leash of insets_animation)/@0x49dc56 mAnimationType=insets_animation
-      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@9421151
-        ControlAdapter mCapturedLeash=Surface(name=Surface(name=8126ee8 InputMethod)/@0x8f323a6 - animation-leash of insets_animation)/@0x49dc56
-    WindowStateAnimator{e52ac6d InputMethod}:
-      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
-    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    isOnScreen=false
-    isVisible=false
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #7 Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{4943df2 1164:u0a10179} mClient=android.os.BinderProxy@1cb94f
-    mOwnerUid=10179 showForAllUsers=false package=com.google.android.apps.nexuslauncher appop=NONE
-    mAttrs={(0,0)(fillxfill) sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x10302fd
-      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
-      pfl=NO_MOVE_ANIMATION OPTIMIZE_MEASURE EDGE_TO_EDGE_ENFORCED FORCE_DRAW_STATUS_BAR_BACKGROUND FIT_INSETS_CONTROLLED
-      vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
-      bhv=DEFAULT
-      fitSides=
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=1080 h=2316 mLayoutSeq=77
-    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
-    WindowStateAnimator{822bc84 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
-      Surface: shown=true    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    mWallpaperX=0.0 mWallpaperY=0.5
-    mWallpaperXStep=0.33333334 mWallpaperYStep=1.0
-    mWallpaperZoomOut=0.0
-    isOnScreen=true
-    isVisible=true
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-  Window #8 Window{8b0b1d8 u0 com.android.systemui.wallpapers.ImageWallpaper}:
-    mDisplayId=0 rootTaskId=1 mSession=Session{2e9a79f 911:u0a10180} mClient=android.os.BinderProxy@28718bb
-    mOwnerUid=10180 showForAllUsers=true package=com.android.systemui appop=NONE
-    mAttrs={(0,0)(2085x2316) gr=TOP START CENTER layoutInDisplayCutoutMode=always ty=WALLPAPER fmt=RGBX_8888 wanim=0x1030319
-      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
-      pfl=WANTS_OFFSET_NOTIFICATIONS SHOW_FOR_ALL_USERS
-      bhv=DEFAULT
-      frameRateBoostOnTouch=true
-      dvrrWindowFrameRateHint=true}
-    Requested w=922 h=1024 mLayoutSeq=77
-    mIsImWindow=false mIsWallpaper=true mIsFloatingLayer=true
-    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
-    WindowStateAnimator{10c3916 com.android.systemui.wallpapers.ImageWallpaper}:
-      Surface: shown=true    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null
-    mHScale=2.2613883 mVScale=2.2617188
-    mWallpaperX=0.0 mWallpaperY=0.5
-    mWallpaperXStep=0.33333334 mWallpaperYStep=1.0
-    mWallpaperZoomOut=0.0
-    isOnScreen=true
-    isVisible=true
-    keepClearAreas: restricted=[], unrestricted=[]
-    mPrepareSyncSeqId=0
-
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h882dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2316) mAppBounds=Rect(0, 0 - 1080, 2316) mMaxBounds=Rect(0, 0 - 1080, 2316) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.23 fontWeightAdjustment=0}
-  mHasPermanentDpad=false
-  mTopFocusedDisplayId=0
-  imeLayeringTarget in display# 0 Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-  imeInputTarget in display# 0 Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-  imeControlTarget in display# 0 Window{ecb28dc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-  Minimum task size of display#0 220  mBlurEnabled=true
-  mLastDisplayFreezeDuration=0 due to new-config
-  mDisableSecureWindows=false
- mHighResSnapshotScale=0.8
- mSnapshotEnabled=true
- SnapshotCache Task
- mHighResSnapshotScale=0.6
- mSnapshotEnabled=true
- SnapshotCache Activity
-   UserSavedFile userId=0
-WINDOW MANAGER TRACE (dumpsys window trace)
-Status: Disabled
-Log level: 1
-Buffer size: 10485760 bytes
-Buffer usage: 0 bytes
-Elements in the buffer: 0
-WINDOW MANAGER LOGGING (dumpsys window logging)
-WINDOW MANAGER HIGH REFRESH RATE BLACKLIST (dumpsys window refresh)
-High Refresh Rate Denylist
-  Packages:
-INSTALLED PACKAGES HAVING APP-SPECIFIC CONFIGURATIONS
-Current user ID : 0
-WINDOW MANAGER CONSTANTS (dumpsys window constants):
-  system_gesture_exclusion_log_debounce_millis=1500
-  system_gesture_exclusion_limit_dp=200
-  system_gestures_excluded_by_pre_q_sticky_immersive=false
-
-SystemPerformanceHinter:
-  Active sessions (0):
-TrustedPresentationListenerController:
-  Active unique listeners (0):
-SensitiveContentPackages:
-  Packages that should block screen capture (0):
-ScreenRecordingCallbackController:
-  Registered callbacks:
-  Last invoked states:
-$ adb logcat -d -t 400
---------- beginning of main
-12-13 03:32:08.963  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.963  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.963  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.965  1626  2580 E MDD     : SharedFileManager: getSharedFile called on file that doesn't exist! Key = # com.google.android.libraries.mdi.download.cz@d601db20
-12-13 03:32:08.966  1626  2580 E MDD     : FileGroupManager: Missing file. Logging and deleting file group.
-12-13 03:32:08.967  1626  2589 I A       : Canceling restore - user account is null
-12-13 03:32:08.969  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.969  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.969  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.969  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.969  1626  1626 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
-12-13 03:32:08.971  3886  3892 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
-12-13 03:32:08.971  3886  3892 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
-12-13 03:32:08.975  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.975  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.975  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.975  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.980  1101  1110 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/mobile_data
-12-13 03:32:08.981  1101  1101 D SettingsSliceProvider: Stopping background worker for: content://com.android.settings.slices/action/mobile_data
-12-13 03:32:08.985  1626  1626 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
-12-13 03:32:08.986  1626  1626 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
-12-13 03:32:08.990  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.990  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.990  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.990  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.990  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.991  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.991  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.991  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:08.991  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:09.017  1626  2173 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
-12-13 03:32:09.021  1626  1789 D t       : Starting download: https://dl.google.com/lens-mdd/configs/proactive_config_1.pb
-12-13 03:32:09.021  1626  1789 V t       : Is http uri, downloading (uri: https://dl.google.com/lens-mdd/configs/proactive_config_1.pb)
-12-13 03:32:09.022  1626  2173 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
-12-13 03:32:09.025  1626  2589 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
-12-13 03:32:09.025  1626  2589 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
-12-13 03:32:09.026  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:09.026  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:09.026  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:09.038  1101  4080 D WifiCallingSliceHelper: Wifi calling is either not provisioned or not enabled by Platform
-12-13 03:32:09.038  1626  2589 D PhFileGroupPop: Added file groups fedass_policy_config_group
-12-13 03:32:09.043  1101  4080 D SliceBuilder: Creating slice for: com.android.settings.network.AirplaneModePreferenceController
-12-13 03:32:09.044  1101  1110 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/zen_mode_toggle
-12-13 03:32:09.047  1101  4080 D SliceBuilder: Creating slice for: com.android.settings.fuelgauge.batterysaver.BatterySaverButtonPreferenceController
-12-13 03:32:09.048  1626  2589 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
-12-13 03:32:09.049  1626  4347 D t       : Starting download: https://dl.google.com/lens-mdd/configs/raid_config_1.pb
-12-13 03:32:09.049  1626  4347 V t       : Is http uri, downloading (uri: https://dl.google.com/lens-mdd/configs/raid_config_1.pb)
-12-13 03:32:09.050  1101  1110 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://android.settings.slices/action/bluetooth
-12-13 03:32:09.053  1101  4080 D WifiSlice: calling uid name : com.google.android.settings.intelligence
-12-13 03:32:09.054  1101  4080 W SatelliteRepository: SatelliteManager is null
-12-13 03:32:09.055  1101  4080 W SatelliteRepository: SatelliteManager is null
-12-13 03:32:09.057  1101  1101 D SettingsSliceProvider: Stopping background worker for: content://android.settings.slices/action/wifi
-12-13 03:32:09.058  1626  2589 D PhFileGroupPop: Added file groups tapas_cortex
-12-13 03:32:09.058  1626  2589 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
-12-13 03:32:09.058  1626  2589 D PhFileGroupPop: Added file groups fedass_policy_config_group
-12-13 03:32:09.058  1626  2589 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
-12-13 03:32:09.058  1626  2589 D PhFileGroupPop: Added file groups tapas_cortex
-12-13 03:32:09.059  1101  1101 V WifiPickerTracker: onStop
-12-13 03:32:09.060  1101  3936 I WifiPickerTracker: Scanning stopped
-12-13 03:32:09.062  1626  2589 D PhFileGroupPop: Added file groups fedass_policy_config_group
-12-13 03:32:09.062  1626  2589 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
-12-13 03:32:09.062  1626  2589 D PhFileGroupPop: Added file groups tapas_cortex
-12-13 03:32:09.063  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
-12-13 03:32:09.063  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:09.064  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
-12-13 03:32:09.064  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:09.064  1626  1794 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
-12-13 03:32:09.064  1626  1794 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:09.064  1626  1838 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:09.065  1626  1834 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:09.065  1626  1833 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:09.066  1626  1833 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:09.066  1626  1833 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:09.066  1626  1838 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:09.066  1626  1838 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:09.066  1626  1833 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:09.066  1626  1833 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:09.067  1626  1838 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:09.068  1626  1833 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:09.068  1626  1834 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:09.094  1626  4357 D t       : Starting download: https://dl.google.com/lens-mdd/configs/page_layout_config_1.pb
-12-13 03:32:09.094  1626  4357 V t       : Is http uri, downloading (uri: https://dl.google.com/lens-mdd/configs/page_layout_config_1.pb)
---------- beginning of kernel
-12-13 03:32:09.987     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-13 03:32:09.905  1626  1794 I A       : Running throttled refresh
-12-13 03:32:09.905  1626  2173 I A       : Running throttled refresh
-12-13 03:32:09.906  1626  2173 I A       : Running throttled refresh
-12-13 03:32:09.906  1626  2173 I A       : Running throttled refresh
-12-13 03:32:09.906  1626  1794 I A       : Running throttled refresh
-12-13 03:32:09.907  1626  1794 I SettingsDataLayer.ML: (REDACTED) #shouldMigrate(): allowMobileLocaleSettingsDataMigration = %b,
-12-13 03:32:09.911  1626  1835 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
-12-13 03:32:09.911  1626  1833 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_AIP_TOAST_QUALITY, configuration: GddAipToastQuality
-12-13 03:32:09.913  1626  1833 W A       : (REDACTED) Corpus: %s is disabled
-12-13 03:32:09.914  1626  1794 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:09.917  1626  1838 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
-12-13 03:32:09.917  1626  1794 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:09.920  1626  1833 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
-12-13 03:32:09.920  1626  1833 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
-12-13 03:32:09.920  1626  2173 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:09.923  1626  2173 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:09.925  1626  1834 I AppStateUtil: (REDACTED) getting App Capabilities %s
-12-13 03:32:09.927  1626  1834 I DPContextParams: Building Device Properties.
-12-13 03:32:09.927  1626  4357 I A       : (REDACTED) Setting isLegacySQLite mode to %s.
-12-13 03:32:09.927  1626  1834 I AppStateUtil: (REDACTED) getting App Capabilities %s
-12-13 03:32:09.927  1626  1834 I DPContextParams: Building Device Properties.
-12-13 03:32:09.929  1626  1833 I AppStateUtil: (REDACTED) getting App Capabilities %s
-12-13 03:32:09.929  1626  1835 I DPContextParams: Building Device Properties.
-12-13 03:32:09.930  1626  4357 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:09.930  1626  4357 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:09.931  1626  4347 I A       : (REDACTED) No previous syncToken for corpus %s found.
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: Failed to create JWT helper. This is unexpected
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at java.lang.Class.getMethod(Class.java:2950)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at java.lang.Class.getMethod(Class.java:2450)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at io.grpc.a.b.<init>(PG:15)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at io.grpc.a.d.<clinit>(PG:27)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.android.libraries.geller.h.bk.d(PG:99)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.android.libraries.geller.h.be.a(PG:32)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.apps.tiktok.tracing.ew.a(PG:18)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.common.util.concurrent.ac.apply(PG:14)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.common.util.concurrent.h.e(PG:3)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.common.util.concurrent.j.run(PG:42)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.android.libraries.k.x.run(PG:3)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.common.n.c.c.run(PG:50)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.android.libraries.k.e.run(PG:8)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at java.lang.Thread.run(Thread.java:1012)
-12-13 03:32:09.932  1626  1833 W io.grpc.a.d: 	at com.google.android.libraries.k.d.b.run(PG:74)
-12-13 03:32:09.934   362  4365 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
-12-13 03:32:09.940   362  4366 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
-12-13 03:32:09.940   362  4367 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-13 03:32:09.945   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
-12-13 03:32:09.946   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
-12-13 03:32:09.947   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
-12-13 03:32:09.951   362  4366 I resolv  : res_nsend: used send_dg 266 terrno: 0
-12-13 03:32:09.951   362  4366 I resolv  : doQuery: rcode=0, ancount=8, return value=266
-12-13 03:32:09.956   362  4367 I resolv  : res_nsend: used send_dg 170 terrno: 0
-12-13 03:32:09.957   362  4367 I resolv  : doQuery: rcode=0, ancount=8, return value=170
-12-13 03:32:09.957   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
-12-13 03:32:09.957   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
-12-13 03:32:09.957   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
-12-13 03:32:09.961  1626  4357 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:09.961  1626  4357 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:09.961   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
-12-13 03:32:09.962   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
-12-13 03:32:09.962  1626  1789 D TrafficStats: tagSocket(136) with statsTag=0x0, statsUid=-1
-12-13 03:32:09.962  1626  4347 I A       : (REDACTED) No previous syncToken for corpus %s found.
-12-13 03:32:09.962   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
-12-13 03:32:09.963  1626  4357 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:09.963  1626  4357 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:09.964  1626  4357 I A       : (REDACTED) No previous syncToken for corpus %s found.
-12-13 03:32:09.964  1626  2589 D TrafficStats: tagSocket(139) with statsTag=0x0, statsUid=-1
-12-13 03:32:09.965  1626  4357 D TrafficStats: tagSocket(140) with statsTag=0x0, statsUid=-1
-12-13 03:32:09.965  1626  4347 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:09.965  1626  4347 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:09.965  1626  4347 I A       : (REDACTED) No previous syncToken for corpus %s found.
-12-13 03:32:09.966  1626  4347 D TrafficStats: tagSocket(141) with statsTag=0x0, statsUid=-1
-12-13 03:32:10.045  1626  2587 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.046  1626  2587 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.068  1626  2587 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.068  1626  2587 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.108  1626  2587 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.109  1626  2587 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.117  1626  4347 W MDD     : No download stage experiment ids found even though experiment info is set.
-12-13 03:32:10.117  1626  4347 W MDD     : No download stage experiment ids found even though experiment info is set.
-12-13 03:32:10.124  1626  4347 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.131  1626  4347 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:10.179  1221  1229 W .gms.persistent: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
-12-13 03:32:10.181  1626  2587 W MDD     : No download stage experiment ids found even though experiment info is set.
-12-13 03:32:10.194  1626  1789 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/ed62ea940f5a5958c55577276e8511a01a19ea87
-12-13 03:32:10.194  1626  1789 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/ed62ea940f5a5958c55577276e8511a01a19ea87)
-12-13 03:32:10.195  1626  4348 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/9ddd15509ef1423e75c283efb4659f475c74ee60
-12-13 03:32:10.195  1626  4348 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/9ddd15509ef1423e75c283efb4659f475c74ee60)
-12-13 03:32:10.197  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661918
-12-13 03:32:10.198  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661919
-12-13 03:32:10.198  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661911
-12-13 03:32:10.198  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661921
-12-13 03:32:10.198  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661917
-12-13 03:32:10.203  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661916
-12-13 03:32:10.203  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661920
-12-13 03:32:10.203  1626  2587 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661910
-12-13 03:32:10.203  1626  1794 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
-12-13 03:32:10.204  1626  1794 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
-12-13 03:32:10.204  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:10.204  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:10.216  1626  2587 E MDD     : FileGroupManager downloadFileGroup apa_bisto_hotword_models com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.217  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.217  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.217  1626  2587 E MDD     : FileGroupManager downloadFileGroup smart_dictation_policy_config_group com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.217  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.218  1626  2587 W MDD     : No download stage experiment ids found even though experiment info is set.
-12-13 03:32:10.218  1626  2587 E MDD     : FileGroupManager downloadFileGroup apa_lightweight_tokens com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.218  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.219  1626  4348 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661919
-12-13 03:32:10.220  1626  4347 D t       : Starting download: https://www.gstatic.com/federated_assistant/poliy_config_smart_dictation-v598965937.binarypb
-12-13 03:32:10.220  1626  4347 V t       : Is http uri, downloading (uri: https://www.gstatic.com/federated_assistant/poliy_config_smart_dictation-v598965937.binarypb)
-12-13 03:32:10.223  1626  2587 E MDD     : FileGroupManager downloadFileGroup apa_head_suggest com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.223  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.223  1626  2587 E MDD     : FileGroupManager downloadFileGroup hotword_model_en-US_okhey com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.223  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.227  1626  2587 E MDD     : FileGroupManager downloadFileGroup apa_hotword_model_config com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.227  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.228  1626  2587 E MDD     : FileGroupManager downloadFileGroup fedass_policy_config_group com.google.android.googlequicksearchbox can't finish!
-12-13 03:32:10.228  1626  2587 E MDD     : FileGroupManager: Expecting DownloadException's in AggregateException
-12-13 03:32:10.230  1626  4347 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661911
-12-13 03:32:10.230  1626  1789 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661918
-12-13 03:32:10.232  1626  4348 D t       : Starting download: https://www.gstatic.com/mdi-serving/299/7e594def911311b4a1008abe8453a00c296dab16
-12-13 03:32:10.232  1626  4348 V t       : Is http uri, downloading (uri: https://www.gstatic.com/mdi-serving/299/7e594def911311b4a1008abe8453a00c296dab16)
-12-13 03:32:10.234  1626  4357 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-head-suggest/13542/b24c07024f98d0bc68d73339c03c106ee1d4f6f1
-12-13 03:32:10.234  1626  4357 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-head-suggest/13542/b24c07024f98d0bc68d73339c03c106ee1d4f6f1)
-12-13 03:32:10.245  1626  4348 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661921
-12-13 03:32:10.247  1626  4347 D t       : Starting download: https://www.gstatic.com/android-search/hotword/x_google/2dffe6834b5f79de5f001f1cc71b08ea/hotword.data
-12-13 03:32:10.247  1626  4347 V t       : Is http uri, downloading (uri: https://www.gstatic.com/android-search/hotword/x_google/2dffe6834b5f79de5f001f1cc71b08ea/hotword.data)
-12-13 03:32:10.256  1626  4357 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661917
-12-13 03:32:10.258  1626  2587 W MDD     : No download stage experiment ids found even though experiment info is set.
-12-13 03:32:10.258  1626  4347 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661916
-12-13 03:32:10.380  1626  4348 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-hotword-model/3199/ffb81d3fa060005d3ffe33e46a81b491a7c24f1e
-12-13 03:32:10.381  1626  4348 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-hotword-model/3199/ffb81d3fa060005d3ffe33e46a81b491a7c24f1e)
-12-13 03:32:10.414  1626  4348 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661920
-12-13 03:32:10.415  1626  4347 D t       : Starting download: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb
-12-13 03:32:10.415  1626  4347 V t       : Is http uri, downloading (uri: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb)
-12-13 03:32:10.425  1626  4347 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661910
-12-13 03:32:10.429  1626  4348 D t       : Starting download: https://www.gstatic.com/assistant/appintegration/models/1/662c5aa4617258c027708e2bb9323ead.binarypb
-12-13 03:32:10.430  1626  4348 V t       : Is http uri, downloading (uri: https://www.gstatic.com/assistant/appintegration/models/1/662c5aa4617258c027708e2bb9323ead.binarypb)
-12-13 03:32:10.442  1626  4348 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661908
-12-13 03:32:10.444  1626  4347 D t       : Starting download: https://www.gstatic.com/assistant/appintegration/models/1/05a8f7c516a3ad6c26cc4161a3dd6ac6.binarypb
-12-13 03:32:10.444  1626  4347 V t       : Is http uri, downloading (uri: https://www.gstatic.com/assistant/appintegration/models/1/05a8f7c516a3ad6c26cc4161a3dd6ac6.binarypb)
-12-13 03:32:10.454  1626  4347 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661909
-12-13 03:32:10.457  1626  4348 D t       : Starting download: https://dl.google.com/assistant/nga/1/4bce3720332aff95260f75ee29bbe97bd379e868.mddz
-12-13 03:32:10.457  1626  4348 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/4bce3720332aff95260f75ee29bbe97bd379e868.mddz)
-12-13 03:32:10.489  1626  4348 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661912_1d48ae4b292cd15bc945ae5ddedb9565d268f7e2
-12-13 03:32:10.501  1626  4347 D t       : Starting download: https://dl.google.com/assistant/nga/1/17d453d07f334b7d810f8e6e05dbd6001dc45eea.mddz
-12-13 03:32:10.502  1626  4347 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/17d453d07f334b7d810f8e6e05dbd6001dc45eea.mddz)
-12-13 03:32:10.518  1626  2587 E SingleDataFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.518  1626  2587 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.519  1626  2587 I A       : Scheduling next refresh
-12-13 03:32:10.519  1626  2587 I A       : Scheduling next refresh
-12-13 03:32:10.519  1626  2587 I A       : Scheduling next refresh
-12-13 03:32:10.519  1626  2587 I A       : Scheduling next refresh
-12-13 03:32:10.519  1626  2587 I A       : Scheduling next refresh
-12-13 03:32:10.520  1626  2587 E SingleDataFileGroupPop: Failed to add file group 
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: #scheduleLanguagePackDeletion
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: com.google.common.f.w: MEDIUM
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.android.libraries.speech.b.b.k.aj.b(PG:22)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.y(PG:24)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.dp.apply(PG:5)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.apps.tiktok.tracing.ff.apply(PG:13)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.common.util.concurrent.h.e(PG:3)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.common.util.concurrent.j.run(PG:42)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.common.util.concurrent.dl.run(PG:76)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.android.libraries.k.x.run(PG:3)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.android.libraries.k.b.run(PG:6)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at java.lang.Thread.run(Thread.java:1012)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: 	at com.google.android.libraries.k.d.b.run(PG:74)
-12-13 03:32:10.521  1626  2587 I ZipLPPopulator: #addNewFileGroups
-12-13 03:32:10.521  1626  2587 I A       : #getDownloadableLanguagePacks
-12-13 03:32:10.521  1626  2587 I A       : (REDACTED) Loaded languagepack (LP) flag value from latest config %s: %s
-12-13 03:32:10.524  1626  1794 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:10.524  1626  1794 I A       : #getInstalledPackages
-12-13 03:32:10.525  1626  2587 I A       : (REDACTED) Download file group for language pack: %s
-12-13 03:32:10.525  1626  2587 W A       : (REDACTED) Locale %s is not compatible, please check manifest exists
-12-13 03:32:10.526  1626  2587 I A       : getLocaleToModelSpecsMap
-12-13 03:32:10.526  1626  2587 I A       : Fetching latest config from MDD...
-12-13 03:32:10.526  1626  2587 I A       : (REDACTED) Found map of size: %d
-12-13 03:32:10.527  1626  2587 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
-12-13 03:32:10.530  1626  2587 I A       : getLocaleToModelSpecsMap
-12-13 03:32:10.530  1626  2587 I A       : Fetching latest config from MDD...
-12-13 03:32:10.530  1626  2587 I A       : (REDACTED) Found map of size: %d
-12-13 03:32:10.531  1626  2587 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
-12-13 03:32:10.531  1626  2587 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
-12-13 03:32:10.531  1626  2587 D PhFileGroupPop: Added file groups fedass_policy_config_group
-12-13 03:32:10.531  1626  2587 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
-12-13 03:32:10.532  1626  2587 D PhFileGroupPop: Added file groups tapas_cortex
-12-13 03:32:10.536  1626  4347 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661913_a64a3f98d26fa7e7180cd6d29bf44fced216fc32
-12-13 03:32:10.537  1626  1794 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
-12-13 03:32:10.538  1626  1794 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:10.539  1626  1835 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:10.540  1626  1835 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download already finished. Version: %d
-12-13 03:32:10.540  1626  1835 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:10.540  1626  1835 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:10.542  1626  1835 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download already finished. Version: %d
-12-13 03:32:10.543  1626  4357 D t       : Starting download: https://dl.google.com/assistant/nga/1/c11ffd9ddd4f0c6433a5cb07a437812b735fa547.mddz
-12-13 03:32:10.543  1626  4357 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/c11ffd9ddd4f0c6433a5cb07a437812b735fa547.mddz)
-12-13 03:32:10.544  1626  1835 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:10.583  1626  4357 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661914_5e9da2701f510020f2592c1e5b468922569445d7
-12-13 03:32:10.628  1626  1626 W JobService: onNetworkChanged() not implemented in com.google.android.apps.gsa.tasks.BackgroundTasksJobService. Must override in a subclass.
-12-13 03:32:10.628  1626  4347 D t       : Starting download: https://dl.google.com/assistant/nga/1/1658155c551c182a9c9cbdff0bc6cd4293920bc3.mddz
-12-13 03:32:10.628  1626  4347 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/1658155c551c182a9c9cbdff0bc6cd4293920bc3.mddz)
-12-13 03:32:10.632  1221  2501 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
-12-13 03:32:10.633  1221  2501 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
-12-13 03:32:10.634  3692  3792 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[8b556b30-1b3f]>Handler" thread_id=62 ]
-12-13 03:32:10.634  3692  3762 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=53 ]
-12-13 03:32:10.637  3692  3792 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=62 ]
-12-13 03:32:10.662  1626  4347 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797132661915_b56351a773b9354cf1ebcacf86f309b6489173ac
-12-13 03:32:10.703  1626  4348 E SingleDataFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 E PhFileGroupPop: Failed to add file group 
-12-13 03:32:10.703  1626  4348 I A       : Throttled; returning pending refresh
-12-13 03:32:10.703  1626  4348 I A       : Throttled; returning pending refresh
-12-13 03:32:10.703  1626  4348 I A       : Throttled; returning pending refresh
-12-13 03:32:10.704  1626  4348 I A       : Throttled; returning pending refresh
-12-13 03:32:10.704  1626  4348 I A       : Throttled; returning pending refresh
-12-13 03:32:10.704  1626  4348 E SingleDataFileGroupPop: Failed to add file group 
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: #scheduleLanguagePackDeletion
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: com.google.common.f.w: MEDIUM
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.android.libraries.speech.b.b.k.aj.b(PG:22)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.y(PG:24)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.dp.apply(PG:5)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.apps.tiktok.tracing.ff.apply(PG:13)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.common.util.concurrent.h.e(PG:3)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.common.util.concurrent.j.run(PG:42)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.common.util.concurrent.dl.run(PG:76)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.android.libraries.k.x.run(PG:3)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.android.libraries.k.b.run(PG:6)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at java.lang.Thread.run(Thread.java:1012)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: 	at com.google.android.libraries.k.d.b.run(PG:74)
-12-13 03:32:10.705  1626  4348 I ZipLPPopulator: #addNewFileGroups
-12-13 03:32:10.705  1626  4348 I A       : #getDownloadableLanguagePacks
-12-13 03:32:10.705  1626  4348 I A       : (REDACTED) Loaded languagepack (LP) flag value from latest config %s: %s
-12-13 03:32:10.705  1626  4348 I A       : (REDACTED) Download file group for language pack: %s
-12-13 03:32:10.705  1626  4348 W A       : (REDACTED) Locale %s is not compatible, please check manifest exists
-12-13 03:32:10.705  1626  4348 I A       : getLocaleToModelSpecsMap
-12-13 03:32:10.705  1626  4348 I A       : Fetching latest config from MDD...
-12-13 03:32:10.705  1626  4348 I A       : (REDACTED) Found map of size: %d
-12-13 03:32:10.705  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:10.706  1626  2173 I A       : #getInstalledPackages
-12-13 03:32:10.706  1626  4348 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
-12-13 03:32:10.706  1626  4348 I A       : getLocaleToModelSpecsMap
-12-13 03:32:10.706  1626  4348 I A       : Fetching latest config from MDD...
-12-13 03:32:10.706  1626  4348 I A       : (REDACTED) Found map of size: %d
-12-13 03:32:10.708  1626  4348 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
-12-13 03:32:10.708  1626  4348 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
-12-13 03:32:10.709  1626  4348 D PhFileGroupPop: Added file groups fedass_policy_config_group
-12-13 03:32:10.709  1626  4348 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
-12-13 03:32:10.709  1626  4348 D PhFileGroupPop: Added file groups tapas_cortex
-12-13 03:32:10.710  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
-12-13 03:32:10.710  1626  2173 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
-12-13 03:32:10.711  1626  1835 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:10.711  1626  1833 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
-12-13 03:32:10.712  1626  1835 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download already finished. Version: %d
-12-13 03:32:10.712  1626  1835 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:10.712  1626  1833 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download already finished. Version: %d
-12-13 03:32:10.712  1626  1833 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
-12-13 03:32:11.519  1626  2173 I A       : Running throttled refresh
-12-13 03:32:11.519  1626  1794 I A       : Running throttled refresh
-12-13 03:32:11.519  1626  1794 I A       : Running throttled refresh
-12-13 03:32:11.520  1626  1794 I A       : Running throttled refresh
-12-13 03:32:11.520  1626  2173 I A       : Running throttled refresh
-12-13 03:32:11.521   362   362 I netd    : tetherGetStats() -> {[]} <0.50ms>
-12-13 03:32:11.521  1626  1838 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
-12-13 03:32:11.523  1626  1838 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
-12-13 03:32:11.523  1626  1833 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
-12-13 03:32:11.523  1626  1833 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_AIP_TOAST_QUALITY, configuration: GddAipToastQuality
-12-13 03:32:11.523  1626  1794 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:11.524  1626  1794 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:11.524  1626  1835 W A       : (REDACTED) Corpus: %s is disabled
-12-13 03:32:11.524  1626  1835 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
-12-13 03:32:11.524  1626  2173 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:11.524  1626  1835 I AppStateUtil: (REDACTED) getting App Capabilities %s
-12-13 03:32:11.525  1626  1834 I AppStateUtil: (REDACTED) getting App Capabilities %s
-12-13 03:32:11.525  1626  1834 I DPContextParams: Building Device Properties.
-12-13 03:32:11.525   362   362 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
-12-13 03:32:11.527  1626  2173 I A       : (REDACTED) Starting batch sync for corpora: %s
-12-13 03:32:11.527   362   362 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.37ms>
-12-13 03:32:11.527   362   408 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.67ms>
-12-13 03:32:11.529  1626  1835 I DPContextParams: Building Device Properties.
-12-13 03:32:11.529   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
-12-13 03:32:11.530  1626  4347 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:11.530  1626  4347 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:11.530   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
-12-13 03:32:11.530   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
-12-13 03:32:11.531  1626  1834 I AppStateUtil: (REDACTED) getting App Capabilities %s
-12-13 03:32:11.531  1626  4347 I A       : (REDACTED) The syncToken for corpus %s is %s.
-12-13 03:32:11.531  1626  1833 I DPContextParams: Building Device Properties.
-12-13 03:32:11.533   428  1680 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
-12-13 03:32:11.533   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
-12-13 03:32:11.533   428  1209 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
-12-13 03:32:11.533   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address 
-12-13 03:32:11.533   428   428 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
-12-13 03:32:11.533  1626  4347 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:11.533  1626  4347 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:11.534   428  1613 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
-12-13 03:32:11.534  1626  4347 D TrafficStats: tagSocket(136) with statsTag=0x0, statsUid=-1
-12-13 03:32:11.534  1626  4348 I A       : (REDACTED) The syncToken for corpus %s is %s.
-12-13 03:32:11.535  1626  4348 D TrafficStats: tagSocket(139) with statsTag=0x0, statsUid=-1
-12-13 03:32:11.536  1626  4357 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:11.536  1626  4357 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:11.536  1626  1789 I A       : (REDACTED) The syncToken for corpus %s is %s.
-12-13 03:32:11.537  1626  1789 I A       : The GellerConfig is not present, returning null.
-12-13 03:32:11.537  1626  1789 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
-12-13 03:32:11.537  1626  4357 D TrafficStats: tagSocket(140) with statsTag=0x0, statsUid=-1
-12-13 03:32:11.538  1626  1789 I A       : (REDACTED) The syncToken for corpus %s is %s.
-12-13 03:32:11.538  1626  1789 D TrafficStats: tagSocket(141) with statsTag=0x0, statsUid=-1
-12-13 03:32:11.792  1626  4347 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.792  1626  4347 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.795  1626  4347 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.796  1626  4347 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.798  1626  4348 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.798  1626  4348 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.799  1626  4348 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.799  1626  4348 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
-12-13 03:32:11.801  1626  2173 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
-12-13 03:32:11.802  1626  1794 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
-12-13 03:32:11.803  1626  1794 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
-12-13 03:32:11.803  1626  2173 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
-12-13 03:32:11.804  1626  2294 W SearchServiceCore: Abort, client detached.
-12-13 03:32:11.825   362   408 I netd    : tetherGetStats() -> {[]} <0.28ms>
-12-13 03:32:13.630  3692  3762 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=53 ]
-12-13 03:32:13.630  3692  3792 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[8b556b30-1b3f]>Handler" thread_id=62 ]
-12-13 03:32:13.632  1221  1233 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
-12-13 03:32:13.632  1221  1233 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
-12-13 03:32:13.632  3692  3792 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=62 ]
-12-13 03:32:13.808   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-13 03:32:13.809   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-13 03:32:13.809   559   831 D InetDiagMessage: Destroyed live tcp sockets for uids={10176} in 1ms
-12-13 03:32:13.809   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-13 03:32:13.810   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-13 03:32:13.810   559   831 D InetDiagMessage: Destroyed live tcp sockets for uids={20176} in 1ms
-12-13 03:32:13.944   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-13 03:32:13.944   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-13 03:32:13.944   559   831 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
-12-13 03:32:13.944   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
-12-13 03:32:13.944   559   831 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
-12-13 03:32:13.944   559   831 D InetDiagMessage: Destroyed live tcp sockets for uids={20140} in 1ms
-12-13 03:32:15.053   362   408 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.04ms>
-12-13 03:32:15.054   362   408 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
-12-13 03:32:15.054   362   408 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
-12-13 03:32:15.054   362   408 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
---------- beginning of system
-12-13 03:32:15.058   559   593 D OomAdjuster: Not killing cached processes
+--- the crash buffer ---
+--------- beginning of crash
+12-13 03:40:25.738  2540  2540 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2540 (elofrau.xbvault), pid 2540 (elofrau.xbvault)
+12-13 03:40:26.713  2592  2592 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-13 03:40:26.713  2592  2592 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys'
+12-13 03:40:26.713  2592  2592 F DEBUG   : Revision: '0'
+12-13 03:40:26.713  2592  2592 F DEBUG   : ABI: 'x86_64'
+12-13 03:40:26.713  2592  2592 F DEBUG   : Timestamp: 2026-12-13 03:40:25.853640509+0000
+12-13 03:40:26.713  2592  2592 F DEBUG   : Process uptime: 2s
+12-13 03:40:26.713  2592  2592 F DEBUG   : Cmdline: io.github.marcelofrau.xbvault
+12-13 03:40:26.713  2592  2592 F DEBUG   : pid: 2540, tid: 2540, name: elofrau.xbvault  >>> io.github.marcelofrau.xbvault <<<
+12-13 03:40:26.713  2592  2592 F DEBUG   : uid: 10209
+12-13 03:40:26.713  2592  2592 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-13 03:40:26.713  2592  2592 F DEBUG   : Abort message: 'No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...'
+12-13 03:40:26.713  2592  2592 F DEBUG   :     rax 0000000000000000  rbx 00007ffdb2ef50e8  rcx 00007d55bf124b90  rdx 0000000000000006
+12-13 03:40:26.713  2592  2592 F DEBUG   :     r8  0000000000000000  r9  0000000000000000  r10 00007ffdb2ef50f0  r11 0000000000000203
+12-13 03:40:26.714  2592  2592 F DEBUG   :     r12 00007d53202ab3f3  r13 00007d53cd4bb180  r14 00000000000009ec  r15 00000000000009ec
+12-13 03:40:26.714  2592  2592 F DEBUG   :     rdi 00000000000009ec  rsi 00000000000009ec
+12-13 03:40:26.714  2592  2592 F DEBUG   :     rbp 00007ffdb2ef53d0  rsp 00007ffdb2ef50e0  rip 00007d55bf124b90
+12-13 03:40:26.714  2592  2592 F DEBUG   : 2 total frames
+12-13 03:40:26.714  2592  2592 F DEBUG   : backtrace:
+12-13 03:40:26.714  2592  2592 F DEBUG   :       #00 pc 000000000005cb90  /apex/com.android.runtime/lib64/bionic/libc.so (abort+192) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+12-13 03:40:26.714  2592  2592 F DEBUG   :       #01 pc 00000000000b741f  /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so (xamarin::android::Helpers::abort_application(_LogCategories, char const*, bool, std::__ndk1::source_location)+767) (BuildId: df26cf8108afd174e035ff61030cb930cde02c25)
+--- the exit info ---
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: io.github.marcelofrau.xbvault
+    Historical Process Exit for uid=10209
+        ApplicationExitInfo #0:
+          timestamp=2026-12-13 03:40:26.784 pid=2540 realUid=10209 packageUid=10209 definingUid=10209 user=0
+          process=io.github.marcelofrau.xbvault reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null
+--- the log of the app itself ---
+--- the lines that mention the app ---
+12-13 03:40:24.300   900   958 V WindowManagerShell: Transition requested (#7): android.os.BinderProxy@bb0ac1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} topActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=1 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f309266} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{52d99a7 crc647da56a516f0b6d42.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2316 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 7 }
+12-13 03:40:24.324   555  1806 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-13 03:40:24.332   555  1803 D CoreBackPreview: Window{d983182 u0 Splash Screen io.github.marcelofrau.xbvault}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d5498d0, mPriority=0, mIsAnimationCallback=false}
+12-13 03:40:24.343   555  1807 I AppsFilter: interaction: PackageSetting{44fcd3b com.android.microdroid.empty_payload/10189} -> PackageSetting{9d8085 io.github.marcelofrau.xbvault/10209} BLOCKED
+12-13 03:40:24.361  1168  1168 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity }
+12-13 03:40:24.900   555   575 V WindowManager: Sent Transition (#7) createdAt=12-13 03:40:24.256 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} topActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=1 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a6838b0 crc647da56a516f0b6d42.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2316 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 7 }
+12-13 03:40:24.900   555   575 V WindowManager:         {WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x6f79a87 sb=Rect(0, 0 - 1080, 2316) eb=Rect(0, 0 - 1080, 2316) d=0 taskParent=-1},
+12-13 03:40:24.972   555   587 I ActivityManager: Start proc 2540:io.github.marcelofrau.xbvault/u0a209 for next-top-activity {io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity}
+12-13 03:40:24.998   555   848 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package io.github.marcelofrau.xbvault isStopped false
+12-13 03:40:25.055   555   870 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='io.github.marcelofrau.xbvault, mAppProcessToken='null'}
+12-13 03:40:25.342  2540  2540 I elofrau.xbvault: Late-enabling -Xcheck:jni
+12-13 03:40:25.365  2540  2540 I elofrau.xbvault: Using CollectorTypeCMC GC.
+12-13 03:40:25.365  2540  2540 W elofrau.xbvault: Unexpected CPU variant for x86: x86_64.
+12-13 03:40:25.365  2540  2540 W elofrau.xbvault: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 03:40:25.384   555   555 I AppsFilter: interaction: PackageSetting{4e26aba com.android.microdroid.empty_payload/10189} -> PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} BLOCKED
+12-13 03:40:25.428  2540  2540 W ziparchive: Unable to open '/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.dm': No such file or directory
+12-13 03:40:25.428  2540  2540 W ziparchive: Unable to open '/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.dm': No such file or directory
+12-13 03:40:25.609  2540  2540 D nativeloader: Configuring clns-7 for other apk /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64:/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.marcelofrau.xbvault
+12-13 03:40:25.617   555   860 D ShortcutService: adding package: io.github.marcelofrau.xbvault userId0
+12-13 03:40:25.617   555   860 D ShortcutService: handlePackageAdded: io.github.marcelofrau.xbvault user=0
+12-13 03:40:25.617   555   860 D ShortcutService: rescanPackageIfNeeded 0@io.github.marcelofrau.xbvault, forceRescan=true , isNewApp=true
+12-13 03:40:25.628   555   860 D ShortcutService: Package io.github.marcelofrau.xbvault has 0 manifest shortcut(s), and 0 share target(s)
+12-13 03:40:25.728  2540  2540 D nativeloader: Load /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonosgen-2.0.so using ns clns-7 from class loader (caller=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk): ok
+12-13 03:40:25.729  2540  2540 D nativeloader: Load /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libxamarin-app.so using ns clns-7 from class loader (caller=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk): ok
+12-13 03:40:25.732  2540  2540 D nativeloader: Load /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so using ns clns-7 from class loader (caller=/data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk): ok
+12-13 03:40:25.736  2540  2540 W monodroid: Creating public update directory: `/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64`
+12-13 03:40:25.737  2540  2540 W elofrau.xbvault: Attempt to remove non-JNI local reference
+12-13 03:40:25.737  2540  2540 W monodroid: runtime args empty
+12-13 03:40:25.738  2540  2540 F monodroid: No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...
+12-13 03:40:25.738  2540  2540 F monodroid: ALL entries in APK named `lib/x86_64/` MUST be STORED. Gradle's minification may COMPRESS such entries.
+12-13 03:40:25.738  2540  2540 F monodroid: Abort at monodroid-glue.cc:757:3 ('static MonoDomain *xamarin::android::internal::MonodroidRuntime::create_domain(JNIEnv *, jstring_array_wrapper &, bool, bool)')
+12-13 03:40:25.738  2540  2540 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2540 (elofrau.xbvault), pid 2540 (elofrau.xbvault)
+12-13 03:40:26.082  1168  1218 D SessionCommitReceiver: Removing PromiseIcon for package: io.github.marcelofrau.xbvault, install reason: 0, alreadyAddedPromiseIcon: false
+12-13 03:40:26.713  2592  2592 F DEBUG   : Cmdline: io.github.marcelofrau.xbvault
+12-13 03:40:26.713  2592  2592 F DEBUG   : pid: 2540, tid: 2540, name: elofrau.xbvault  >>> io.github.marcelofrau.xbvault <<<
+12-13 03:40:26.713  2592  2592 F DEBUG   : Abort message: 'No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...'
+12-13 03:40:26.714  2592  2592 F DEBUG   :       #01 pc 00000000000b741f  /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so (xamarin::android::Helpers::abort_application(_LogCategories, char const*, bool, std::__ndk1::source_location)+767) (BuildId: df26cf8108afd174e035ff61030cb930cde02c25)
+12-13 03:40:26.803   555  1803 I ActivityManager: Process io.github.marcelofrau.xbvault (pid 2540) has died: fg  TOP 
+12-13 03:40:26.804   555  1803 W ActivityTaskManager: ProcessRecord{cd16f4c 2540:io.github.marcelofrau.xbvault/u0a209} is removed with pending start ActivityRecord{fc9c10f u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity t8}
+12-13 03:40:26.809   900   958 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@86eb4c3 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=0 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4089140} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-13 03:40:26.821   555   650 W UsageStatsService: Unexpected activity event reported! (io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity event : 23 instanceId : 247704442)
+12-13 03:40:26.969   555   575 V WindowManager: Sent Transition (#11) createdAt=12-13 03:40:26.804 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} numActivities=0 lastActiveTime=43050 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-13 03:40:26.970   555   575 V WindowManager:         {WCT{RemoteToken{acf93f3 Task{53d4ba5 #8 type=standard A=10209:io.github.marcelofrau.xbvault}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x6f79a87 sb=Rect(0, 0 - 1080, 2316) eb=Rect(0, 0 - 1080, 2316) d=0 taskParent=-1},
+12-13 03:40:27.168  1059  1059 D CarrierSvcBindHelper: onPackageAdded: io.github.marcelofrau.xbvault
+12-13 03:40:27.203  1059  1280 D ImsResolver: maybeAddedImsService, packageName: io.github.marcelofrau.xbvault
+12-13 03:40:27.236   555  1797 W InputManager-JNI: Input channel object 'd983182 Splash Screen io.github.marcelofrau.xbvault (client)' was disposed without first being removed with the input manager!
+12-13 03:40:27.670  1059  1059 D CarrierSvcBindHelper: onPackageModified: io.github.marcelofrau.xbvault
+12-13 03:40:27.720   913   913 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.marcelofrau.xbvault, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-13 03:40:27.841   555   860 D ShortcutService: changing package: io.github.marcelofrau.xbvault userId0
+12-13 03:40:27.841   555   860 D ShortcutService: handlePackageChanged: io.github.marcelofrau.xbvault user=0
+12-13 03:40:27.841   555   860 D ShortcutService: rescanPackageIfNeeded 0@io.github.marcelofrau.xbvault, forceRescan=true , isNewApp=true
+12-13 03:40:27.857   555   860 D ShortcutService: Package io.github.marcelofrau.xbvault has 0 manifest shortcut(s), and 0 share target(s)
+12-13 03:40:27.881  1059  1280 D ImsResolver: maybeAddedImsService, packageName: io.github.marcelofrau.xbvault
+12-13 03:40:28.445  1396  1396 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.marcelofrau.xbvault], userId:[0], reason:[package is added.].
+12-13 03:40:28.614  1168  1218 D PackageUpdatedTask: Package updated: mOp=ADD packages=[io.github.marcelofrau.xbvault]
+12-13 03:40:29.723  1168  1181 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
+12-13 03:40:29.986  1396  1396 I AiAiEcho: AppFetcherImpl onPackageChanged io.github.marcelofrau.xbvault.
+12-13 03:40:30.008  1396  2427 I AiAiEcho: AppIndexer Package:[io.github.marcelofrau.xbvault] UserProfile:[0] Enabled:[true].
+12-13 03:40:30.010  1168  1218 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[io.github.marcelofrau.xbvault]
+12-13 03:40:30.013  1396  2427 I AiAiEcho: AppFetcherImplV2 updateApps package:[io.github.marcelofrau.xbvault], userId:[0], reason:[package is updated.].
+12-13 03:40:31.281  1201  2037 I FontLog : Package io.github.marcelofrau.xbvault has no metadata [CONTEXT service_id=132 ]
+12-13 03:40:31.358  1427  2251 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package io.github.marcelofrau.xbvault [CONTEXT service_id=258 ]
+12-13 03:40:31.407   555   572 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{22d83f3 com.google.android.documentsui/10096} BLOCKED
+12-13 03:40:33.359   900   909 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
+12-13 03:40:33.510   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{d85d41b com.google.android.googlequicksearchbox/10143} BLOCKED
+12-13 03:40:33.511   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{7db9b8 com.android.camera2/10156} BLOCKED
+12-13 03:40:33.511   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{6e5391 com.google.android.rkpdapp/10201} BLOCKED
+12-13 03:40:33.511   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{f95f2f6 com.google.android.settings.intelligence/10142} BLOCKED
+12-13 03:40:34.471   555  1804 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{7132c7f com.google.android.settings.intelligence/10142} BLOCKED
+12-13 03:40:34.473   555  1020 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{eb8119b com.google.android.settings.intelligence/10142} BLOCKED
+12-13 03:40:34.699   555   982 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{1c2ccd com.google.android.devicelockcontroller/10204} BLOCKED
+12-13 03:40:35.422  1427  1441 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
+12-13 03:40:35.879   555  2828 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{84147b6 com.google.android.healthconnect.controller/10196} BLOCKED
+12-13 03:40:38.249   555   960 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{4014511 com.google.android.apps.messaging/10131} BLOCKED
+12-13 03:40:38.267   555  3190 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{848c69 com.google.android.apps.safetyhub/10129} BLOCKED
+12-13 03:40:39.736  1427  1441 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
+12-13 03:40:42.608  1168  1181 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
+12-13 03:40:43.210  1427  1441 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/base.apk' with 1 weak references
+12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{f4b3691 com.google.android.youtube/10167} BLOCKED
+12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{2cc99f6 com.google.android.apps.messaging/10131} BLOCKED
+12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{24ab1f7 com.google.android.apps.safetyhub/10129} BLOCKED
+12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{76ad551 com.google.android.apps.maps/10152} BLOCKED
+12-13 03:40:43.833   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{8113864 com.google.android.rkpdapp/10201} BLOCKED
+12-13 03:40:49.960   555  2532 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{86a0987 com.google.android.settings.intelligence/10142} BLOCKED
+12-13 03:40:54.551   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{fa85ee5 com.google.android.googlequicksearchbox/10143} BLOCKED
+12-13 03:40:54.552   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{1b85dba com.google.android.apps.messaging/10131} BLOCKED
+12-13 03:40:54.552   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{feac46b com.google.android.as/10135} BLOCKED
+12-13 03:41:09.220   555   610 I AppsFilter: interaction: PackageSetting{6c84d6b io.github.marcelofrau.xbvault/10209} -> PackageSetting{35cb5c6 com.google.android.as/10135} BLOCKED
