@@ -358,7 +358,7 @@ risk.
 | الملف | التغيير |
 |---|---|
 | `XBVault/Views/MobileTitleBar.axaml` | شريط علوي Xbox أخضر متدرّج بارتفاع 56 DIP، شعار Xbox، والكلمة، مع مرساة الشعار. |
-| `XBVault/Views/MobileMainWindow.axaml` | الشريط العلوي + قائمة overflow (284 DIP، Noto artwork) + شريط التنقل السفلي بأربع وجهات وكبسولة خضراء للوجهة النشطة. |
+| `XBVault/Views/MobileMainWindow.axaml` | الشريط العلوي + قائمة overflow (295 DIP، Noto artwork) + شريط التنقل السفلي بأربع وجهات وكبسولة خضراء للوجهة النشطة. |
 | `XBVault/Views/MobileMainWindow.axaml.cs` | زر الاتصال انتقل إلى القائمة (`Connect to Xbox` / `Disconnect`)، وبقيت أوامر الاتصال كما هي. |
 | `XBVault/Views/MobileBrowseView.axaml` | عنوان الصفحة الكبير + العنوان الفرعي، صف البحث مع `Sideload`، فلتر الفئات ككبسولة خضراء، وبطاقات الكتالوج بأبعاد المرجع. |
 | `XBVault/Views/MobileInstalledView.axaml` | نفس الترويسة، وصف البحث، وحالة «غير متصل» (رأس القابس + زر `Connect` بارز). |
