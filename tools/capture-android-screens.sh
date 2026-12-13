@@ -85,7 +85,7 @@ fi
 # The setup wizard covers the whole window on the very first start.  The
 # reference screenshots show the shell itself, so the wizard is marked as
 # done before the app is started.  The file lives in the private storage of
-# the app, which "run-as" reaches for a debuggable build.
+# the app; the emulator image is a user build, so "adb root" reaches it.
 log "seeding the settings"
 cat > "${SCREEN_DIR}/settings.json" <<'JSON'
 {
@@ -101,8 +101,17 @@ cat > "${SCREEN_DIR}/settings.json" <<'JSON'
 }
 JSON
 b64="$(base64 -w0 "${SCREEN_DIR}/settings.json")"
-run adb shell "run-as ${PKG} sh -c 'mkdir -p files && echo ${b64} | base64 -d > files/settings.json'"
-run adb shell "run-as ${PKG} cat files/settings.json"
+run adb root
+sleep 3
+run adb wait-for-device
+run adb shell "mkdir -p /data/data/${PKG}/files"
+run adb shell "echo ${b64} | base64 -d > /data/data/${PKG}/files/settings.json"
+# The app has to own the file, otherwise it cannot write its settings back.
+uid="$(adb shell "stat -c %u /data/data/${PKG}" 2>/dev/null | tr -d '\r' || true)"
+if [ -n "${uid}" ]; then
+  run adb shell "chown -R ${uid}:${uid} /data/data/${PKG}/files"
+fi
+run adb shell "cat /data/data/${PKG}/files/settings.json"
 
 log "launching the app"
 adb logcat -c 2>/dev/null || true
@@ -156,8 +165,7 @@ if [ -z "${foreground}" ]; then
   echo "--- the exit info ---"
   head -n 60 "${SCREEN_DIR}/exit-info.txt" 2>/dev/null || true
   echo "--- the log of the app itself ---"
-  adb shell "run-as ${PKG} sh -c 'ls files/logs 2>/dev/null'" 2>/dev/null || true
-  adb shell "run-as ${PKG} sh -c 'cat files/logs/* 2>/dev/null'" \
+  adb shell "cat /data/data/${PKG}/files/logs/* 2>/dev/null" \
     > "${SCREEN_DIR}/app-log.txt" 2>/dev/null || true
   tail -n 60 "${SCREEN_DIR}/app-log.txt" 2>/dev/null || true
   echo "--- the lines that mention the app ---"
@@ -202,6 +210,35 @@ tap_text() {
   adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 )) || true
 }
 
+# Checks that a screen really shows what it should.  A tap that misses ends
+# up on the previous screen, and the screenshot would silently document the
+# wrong state.
+expect() {
+  local name="$1"
+  local needle="$2"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  local tree
+  tree="$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr -d '\r' || true)"
+  if echo "${tree}" | grep -qi "${needle}"; then
+    echo "${name}: ok ('${needle}' is on screen)"
+    return 0
+  fi
+  echo "::warning::${name} does not show '${needle}'"
+  echo "${tree}" | tr '>' '\n' | grep -o 'text="[^"]*"' | head -n 40 || true
+  return 1
+}
+
+# The setup wizard is the first thing the app shows.  If the seeded settings
+# did not take effect, the wizard is closed with its own cancel button so
+# the shell underneath becomes visible.
+dismiss_wizard() {
+  if ! tap_text "Cancel"; then
+    echo "no wizard to dismiss"
+    return 0
+  fi
+  sleep 3
+}
+
 # The four bottom-navigation columns sit at a quarter of the width each.
 tap_nav() {
   local column="$1"   # 0..3
@@ -214,13 +251,20 @@ tap_nav() {
 
 log "capturing the screens"
 
+# The wizard covers the shell on the very first start.
+dismiss_wizard
+
+failed=0
+
 # 1. Browse, the landing screen.
 capture 01-browse
+expect 01-browse "BROWSE" || failed=$(( failed + 1 ))
 
 # 2. The overflow menu of the app bar.
 adb shell input tap 1040 175 || true
 sleep 4
 capture 02-overflow-menu
+expect 02-overflow-menu "Settings" || failed=$(( failed + 1 ))
 adb shell input keyevent KEYCODE_BACK || true
 sleep 3
 
@@ -228,21 +272,25 @@ sleep 3
 tap_nav 1 "Installed"
 sleep 5
 capture 03-installed
+expect 03-installed "Not connected" || failed=$(( failed + 1 ))
 
 # 4. The Explorer tab.
 tap_nav 2 "Explorer"
 sleep 5
 capture 04-explorer
+expect 04-explorer "EXPLORER" || failed=$(( failed + 1 ))
 
 # 5. The Tools tab.
 tap_nav 3 "Tools"
 sleep 5
 capture 05-tools
+expect 05-tools "TOOLS" || failed=$(( failed + 1 ))
 
 # 6. Back to Browse.
 tap_nav 0 "Browse"
 sleep 5
 capture 06-browse-again
+expect 06-browse-again "BROWSE" || failed=$(( failed + 1 ))
 
 # Logcat helps to spot rendering problems that the screenshots alone would
 # not explain.
@@ -255,6 +303,10 @@ captured="$(find "${SCREEN_DIR}" -name '*.png' -size +1k | wc -l)"
 log "captured ${captured} screenshots"
 if [ "${captured}" -lt 2 ]; then
   echo "::error::the emulator did not produce the expected screenshots"
+  exit 1
+fi
+if [ "${failed}" -gt 0 ]; then
+  echo "::error::${failed} screens do not show what they should"
   exit 1
 fi
 exit 0
