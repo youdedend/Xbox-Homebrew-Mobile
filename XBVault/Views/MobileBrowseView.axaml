@@ -221,7 +221,7 @@
                 <Border Grid.Row="1" Background="{StaticResource VaultSurfaceBrush}" Padding="16,13.7,16,18.5">
                   <StackPanel Spacing="10">
                     <TextBlock Text="{Binding Name}"
-                               FontFamily="{StaticResource MobileHeadingFont}"
+                               FontFamily="{StaticResource MobileFontSemiBold}"
                                FontSize="16.7"
                                Foreground="#FFFFFF"
                                TextWrapping="Wrap" MaxLines="2"/>
