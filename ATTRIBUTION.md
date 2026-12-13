@@ -49,7 +49,9 @@ This repository satisfies all four:
   [Microsoft FluentUI Emoji](https://github.com/microsoft/fluentui-emoji) set and
   [KyleBing retro console icons](https://github.com/KyleBing/retro-game-console-icons).
 - Navigation and menu pictograms: [Noto Color Emoji](https://github.com/googlefonts/noto-emoji)
-  (SIL OFL 1.1).
+  (SIL OFL 1.1). The glyphs that the mobile shell composes into its own
+  artwork are kept in `tools/noto/` and are refreshed with
+  `python3 tools/fetch-noto-emoji.py`.
 - Splash and About backgrounds: **Johnson Martin** on [Unsplash](https://unsplash.com/@johnsonmartin).
 - The catalog data is provided by the **Emulation Revival** project and its
   contributors — a huge thank you to [MewLew](https://github.com/MewLew) and the

@@ -28,6 +28,12 @@ OUT = os.path.join(
 NAV_INSTALLED_OUT = os.path.join(
     ASSETS, "Views", "MobileMainWindow", "mobilemainwindow-nav-installed-128.png"
 )
+MENU_LOGS_OUT = os.path.join(
+    ASSETS, "Views", "MobileMainWindow", "mobilemainwindow-menu-logs-128.png"
+)
+MENU_SETTINGS_OUT = os.path.join(
+    ASSETS, "Views", "MobileMainWindow", "mobilemainwindow-menu-settings-128.png"
+)
 
 # The canvas keeps the proportions of the mark in the reference screen: the
 # blue panel is roughly four fifths of the width and the controller reaches
@@ -223,6 +229,58 @@ def build_installed_nav(path_out):
     canvas.save(path_out)
 
 
+def build_logs_icon(path_out):
+    """The "Logs" entry of the overflow menu.
+
+    The reference draws a pale blue lined notepad with a yellow warning sign
+    overlapping its top right corner.  The warning sign is the Noto glyph,
+    the notepad is drawn here.
+    """
+    size = 128
+    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+
+    # the notepad
+    pad = (8, 22, 90, 124)
+    w, h = pad[2] - pad[0], pad[3] - pad[1]
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=9, fill=255)
+    body = vertical_gradient((w, h), (129, 214, 243), (86, 186, 226)).convert("RGBA")
+    body.putalpha(mask)
+    canvas.alpha_composite(body, (pad[0], pad[1]))
+
+    draw = ImageDraw.Draw(canvas)
+    # the ruled lines
+    for i in range(6):
+        y = pad[1] + 14 + i * 13
+        draw.rounded_rectangle(
+            (pad[0] + 16, y, pad[2] - 11, y + 6), radius=3, fill=(46, 150, 201, 190)
+        )
+    # the binding on the left edge
+    for i in range(7):
+        y = pad[1] + 8 + i * 14
+        draw.ellipse(
+            (pad[0] - 1, y, pad[0] + 11, y + 11), outline=(40, 146, 198, 230), width=3
+        )
+
+    # the warning sign
+    warn = Image.open(os.path.join(ROOT, "tools", "noto", "emoji_u26a0.png")).convert("RGBA")
+    warn = warn.resize((78, 78), Image.LANCZOS)
+    canvas.alpha_composite(warn, (48, -6))
+
+    os.makedirs(os.path.dirname(path_out), exist_ok=True)
+    canvas.save(path_out)
+
+
+def build_settings_icon(path_out):
+    """The "Settings" entry of the overflow menu: the crossed tools."""
+    src = os.path.join(ROOT, "tools", "noto", "emoji_u1f6e0.png")
+    os.makedirs(os.path.dirname(path_out), exist_ok=True)
+    with open(src, "rb") as fh:
+        data = fh.read()
+    with open(path_out, "wb") as fh:
+        fh.write(data)
+
+
 def main():
     canvas = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
     draw_panel(canvas)
@@ -238,6 +296,12 @@ def main():
 
     build_installed_nav(NAV_INSTALLED_OUT)
     print("wrote", os.path.relpath(NAV_INSTALLED_OUT, ROOT))
+
+    build_logs_icon(MENU_LOGS_OUT)
+    print("wrote", os.path.relpath(MENU_LOGS_OUT, ROOT))
+
+    build_settings_icon(MENU_SETTINGS_OUT)
+    print("wrote", os.path.relpath(MENU_SETTINGS_OUT, ROOT))
 
 
 if __name__ == "__main__":
