@@ -14,6 +14,7 @@ set -uo pipefail
 SCREEN_DIR="screenshots"
 LOG="${SCREEN_DIR}/emulator.log"
 PKG="io.github.marcelofrau.xbvault"
+ACTIVITY="${PKG}/.MainActivity"
 APK="${1:-}"
 
 mkdir -p "${SCREEN_DIR}"
@@ -23,20 +24,25 @@ mkdir -p "${SCREEN_DIR}"
 exec > >(tee -a "${LOG}") 2>&1
 
 log() {
-  echo "--- $* ---"
+  echo "=== $* ==="
+}
+
+run() {
+  echo "\$ $*"
+  "$@" 2>&1 || echo "(exit $?)"
 }
 
 log "script started"
-adb version || true
+run adb version
 echo "ANDROID_SERIAL=${ANDROID_SERIAL:-unset}"
 
 # The device shows up before the boot is finished, so wait for the package
 # manager before touching anything else.
 log "waiting for the device"
-adb wait-for-device || true
+run adb wait-for-device
 
 booted=0
-for _ in $(seq 1 120); do
+for _ in $(seq 1 100); do
   state="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
   if [ "${state}" = "1" ]; then
     booted=1
@@ -45,27 +51,86 @@ for _ in $(seq 1 120); do
   sleep 3
 done
 log "boot_completed=${booted}"
+if [ "${booted}" != "1" ]; then
+  echo "::error::the emulator did not finish booting"
+  run adb shell getprop
+  exit 1
+fi
 
-adb shell input keyevent KEYCODE_WAKEUP || true
-adb shell settings put global window_animation_scale 0 || true
-adb shell settings put global transition_animation_scale 0 || true
-adb shell settings put global animator_duration_scale 0 || true
+log "unlocking the screen"
+run adb shell input keyevent KEYCODE_WAKEUP
+run adb shell input keyevent KEYCODE_MENU
+run adb shell settings put global window_animation_scale 0
+run adb shell settings put global transition_animation_scale 0
+run adb shell settings put global animator_duration_scale 0
 
 log "setting the screen geometry"
-adb shell wm size 1080x2316 || true
-adb shell wm density 420 || true
-adb shell wm size || true
-adb shell wm density || true
+run adb shell wm size 1080x2316
+run adb shell wm density 420
+run adb shell wm size
+run adb shell wm density
 
 if [ -n "${APK}" ]; then
   log "installing ${APK}"
-  adb install -r -t "${APK}" || true
+  run adb install -r -t "${APK}"
 fi
-adb shell pm list packages 2>/dev/null | grep -i xbvault || echo "the package is not installed"
+
+log "checking the installation"
+run adb shell pm list packages
+if ! adb shell pm list packages 2>/dev/null | grep -q "${PKG}"; then
+  echo "::error::${PKG} is not installed"
+  exit 1
+fi
+
+# The setup wizard covers the whole window on the very first start.  The
+# reference screenshots show the shell itself, so the wizard is marked as
+# done before the app is started.  The file lives in the private storage of
+# the app, which "run-as" reaches for a debug build.
+log "seeding the settings"
+cat > "${SCREEN_DIR}/settings.json" <<'JSON'
+{
+  "XboxConnection": {
+    "Address": "",
+    "Username": "",
+    "EncryptedPassword": "",
+    "UseHttps": true,
+    "Port": 11443
+  },
+  "LastSelectedTab": "Browse",
+  "WizardCompleted": true
+}
+JSON
+b64="$(base64 -w0 "${SCREEN_DIR}/settings.json")"
+run adb shell "run-as ${PKG} sh -c 'mkdir -p files && echo ${b64} | base64 -d > files/settings.json'"
+run adb shell "run-as ${PKG} cat files/settings.json"
 
 log "launching the app"
-adb shell monkey -p "${PKG}" -c android.intent.category.LAUNCHER 1 || true
-sleep 25
+adb logcat -c 2>/dev/null || true
+run adb shell am start -W -n "${ACTIVITY}"
+
+# Wait until the app owns the foreground, otherwise the screenshot would
+# show the launcher.
+foreground=""
+for _ in $(seq 1 60); do
+  foreground="$(adb shell dumpsys window 2>/dev/null \
+    | grep -E 'mCurrentFocus|mFocusedApp' \
+    | grep -i 'xbvault' \
+    | head -n 1 || true)"
+  if [ -n "${foreground}" ]; then
+    break
+  fi
+  sleep 2
+done
+log "foreground=${foreground:-none}"
+if [ -z "${foreground}" ]; then
+  echo "::error::the app did not come to the foreground"
+  run adb shell dumpsys window
+  run adb logcat -d -t 400
+  exit 1
+fi
+
+# The splash screen is on screen for a moment before the shell appears.
+sleep 12
 
 capture() {
   local name="$1"
@@ -96,6 +161,7 @@ tap_text() {
   y1="$(echo "${bounds}" | sed -n 2p)"
   x2="$(echo "${bounds}" | sed -n 3p)"
   y2="$(echo "${bounds}" | sed -n 4p)"
+  echo "tapping '${needle}' at $(( (x1 + x2) / 2 ))x$(( (y1 + y2) / 2 ))"
   adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 )) || true
 }
 
@@ -106,7 +172,7 @@ tap_nav() {
   if tap_text "${label}"; then
     return 0
   fi
-  adb shell input tap $(( (column * 2 + 1) * 1080 / 8 )) 2210 || true
+  adb shell input tap $(( (column * 2 + 1) * 1080 / 8 )) 2200 || true
 }
 
 log "capturing the screens"
@@ -143,9 +209,10 @@ capture 06-browse-again
 
 # Logcat helps to spot rendering problems that the screenshots alone would
 # not explain.
-log "collecting the logcat"
-adb logcat -d -t 800 > "${SCREEN_DIR}/logcat.txt" 2>/dev/null || true
+log "collecting the diagnostics"
+adb logcat -d > "${SCREEN_DIR}/logcat.txt" 2>/dev/null || true
 adb shell dumpsys window > "${SCREEN_DIR}/window.txt" 2>/dev/null || true
+adb shell dumpsys package "${PKG}" > "${SCREEN_DIR}/package.txt" 2>/dev/null || true
 
 captured="$(find "${SCREEN_DIR}" -name '*.png' -size +1k | wc -l)"
 log "captured ${captured} screenshots"

@@ -172,17 +172,20 @@ jobs:
       # the design reference.  This only happens for a manual run, so the
       # pull request is not touched by a push from the workflow.
       - name: Publish the screenshots to the branch
-        if: github.event_name == 'workflow_dispatch'
+        if: always() && github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           count="$(find screenshots -name '*.png' -size +1k | wc -l)"
+          echo "captured ${count} screenshots"
           if [ "$count" -lt 1 ]; then
             echo "::error::no screenshot was captured"
-            exit 1
           fi
           mkdir -p docs/android/screenshots
-          cp screenshots/*.png docs/android/screenshots/
+          cp screenshots/*.png docs/android/screenshots/ 2>/dev/null || true
+          # The log of the emulator run is the diagnostic evidence when a
+          # screen does not show what it should.
+          cp screenshots/*.txt screenshots/*.log docs/android/screenshots/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/android/screenshots
