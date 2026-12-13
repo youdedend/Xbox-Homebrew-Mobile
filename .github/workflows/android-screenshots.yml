@@ -77,13 +77,18 @@ jobs:
         run: dotnet restore XBVault.Android/XBVault.Android.csproj -r android-x64
 
       # The emulator runs an x86_64 image, so the APK is built for android-x64.
+      # The assemblies are embedded into the package: a debug build would
+      # otherwise expect them to be pushed separately ("fast deployment") and
+      # the app would abort on the start.
       - name: Build the debug APK
         run: |
           set -euo pipefail
           dotnet build XBVault.Android/XBVault.Android.csproj \
             -c Debug -r android-x64 -f net10.0-android36.0 \
             --no-restore \
-            -p:AndroidPackageFormat=apk
+            -p:AndroidPackageFormat=apk \
+            -p:EmbedAssembliesIntoApk=true \
+            -p:AndroidEnableMultiDex=true
 
       - name: Locate the APK
         id: apk
@@ -127,6 +132,21 @@ jobs:
             mv "$RUNNER_TEMP/aligned.apk" "$apk"
           fi
           "$build_tools/apksigner" verify --print-certs "$apk"
+
+      # A debug build that does not embed its assemblies aborts on the start
+      # with "No assemblies found ... Assuming this is part of Fast
+      # Deployment".  The check catches that before the emulator is booted.
+      - name: Verify that the assemblies are inside the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$RUNNER_TEMP/xbvault.apk"
+          echo "--- the managed assemblies in the package ---"
+          unzip -l "$apk" | grep -E '\.dll$|assemblies\.json|libmonodroid' | head -n 20 || true
+          if ! unzip -l "$apk" | grep -q 'assemblies\.json'; then
+            echo "::error::the APK does not contain the managed assemblies"
+            exit 1
+          fi
 
       - name: Enable KVM
         shell: bash
