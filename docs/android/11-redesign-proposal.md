@@ -5,7 +5,7 @@ title: Redesign Proposal
 
 # مقترح إعادة تصميم الواجهة — «Vault One»
 
-> **الحالة:** مُطبَّق على نسخة الأندرويد — راجع «حالة التنفيذ» في القسم 10.
+> **الحالة:** مُطبَّق في الكود على نسخة الأندرويد، بانتظار التحقّق بصري على جهاز حقيقي — راجع «حالة التنفيذ» في القسم 10.
 > **النطاق:** نسخة الأندرويد (بالأولوية)، مع إمكانية نقل الرموز (tokens) إلى سطح المكتب لاحقاً.
 > **الهدف:** تحويل الواجهة من «لوحة تحكم Xbox 360» إلى تطبيق أندرويد عصري يبقى محتفظاً بهوية Xbox الخضراء.
 
@@ -320,25 +320,53 @@ risk.
 
 ## 10. حالة التنفيذ (Vault One)
 
-طُبِّق التصميم على هيكل الأندرويد الفعلي (PR #7). المعاينة أدناه **مرسومة من قيم الـ XAML المطبَّقة ومن أصول المشروع الفعلية**، أي أنها تمثّل ما سيظهر على الجهاز:
+التصميم مُطبَّق في الكود على هيكل الأندرويد الفعلي. **لم يُتحقَّق بعد من المطابقة بصرياً على نظام تشغيل حقيقي**: الصور أدناه رسوم مُولَّدة من قيم الـ XAML وليست لقطات من التطبيق، ولا تصلح دليلاً على المطابقة. التحقّق يجري عبر محاكي أندرويد حقيقي في `.github/workflows/android-screenshots.yml`، الذي يبني الـ APK ويلتقط لقطات فعلية من التطبيق.
 
-| Browse | قائمة overflow |
+### المرجع المُعتمد
+
+المرجع هو التصميم «Vault One» المُسلَّم (لقطات 1080×2316 بكسل ≈ 411 DIP عرضاً). الهندسة والألوان في هذا المستند مأخوذة من قياس المرجع مباشرة:
+
+| العنصر | القيمة المقيسة |
 |---|---|
-| ![Vault One — Browse](redesign/vault-one-preview-browse.png) | ![Vault One — Overflow menu](redesign/vault-one-preview-flyout.png) |
+| عرض الشاشة | 411 DIP (1080 px @ ≈2.628 px/DIP) |
+| الخلفية | `#0D1017` |
+| سطح البطاقة | `#1A1D24` |
+| زر/قائمة overflow | `#252831` |
+| تعبئة الفلتر | `#7AA82E` |
+| اللون المميّز | `#9AC93B` |
+| شارة NEW | `#2DCC70` |
+| خلفية التبويب النشط | `#2C3425` |
+| نص العناوين | `#F0F0F0` |
+| نص فرعي | `#8190A3` |
+| نص معطّل | `#4F5861` |
+
+### خط الواجهة
+
+الخط **Oxanium** (رخصة SIL OFL 1.1) هو خط التطبيق في المرجع، وقد تم التحقّق منه بقياس عرض الحروف ونسبة سماكة الخطوط من لقطات المرجع:
+
+| الدور | الوزن | الحجم (DIP) |
+|---|---|---|
+| شعار التطبيق | Oxanium 700 | 19.4 |
+| عنوان الصفحة | Oxanium 700 | 19.4 |
+| عنوان البطاقة | Oxanium 600 | 16.8 |
+| نص أساسي | Oxanium 400 | 14–16 |
+| نص ثانوي/فرعي | Oxanium 400 | 13.7 |
+| تسميات التنقل السفلي | Oxanium 500 | 12.6 |
 
 ### ما تم تغييره
 
 | الملف | التغيير |
 |---|---|
-| `XBVault/Views/MobileTitleBar.axaml` | شريط علويXbox أخضر متدرّج (`#45803E → #94C43C`)، شعار Xbox، الكلمة، ومرساة الشعار. |
-| `XBVault/Views/MobileMainWindow.axaml` | الشريط العلوي + قائمة overflow (دائرية، border رفيع) + شريط التنقل السفلي بأربع وجهات وحالة نشطة خضراء. |
+| `XBVault/Views/MobileTitleBar.axaml` | شريط علوي Xbox أخضر متدرّج بارتفاع 56 DIP، شعار Xbox، والكلمة، مع مرساة الشعار. |
+| `XBVault/Views/MobileMainWindow.axaml` | الشريط العلوي + قائمة overflow (284 DIP، Noto artwork) + شريط التنقل السفلي بأربع وجهات وكبسولة خضراء للوجهة النشطة. |
 | `XBVault/Views/MobileMainWindow.axaml.cs` | زر الاتصال انتقل إلى القائمة (`Connect to Xbox` / `Disconnect`)، وبقيت أوامر الاتصال كما هي. |
 | `XBVault/Views/MobileBrowseView.axaml` | عنوان الصفحة الكبير + العنوان الفرعي، صف البحث مع `Sideload`، فلتر الفئات ككبسولة خضراء، وبطاقات الكتالوج بأبعاد المرجع. |
 | `XBVault/Views/MobileInstalledView.axaml` | نفس الترويسة، وصف البحث، وحالة «غير متصل» (رأس القابس + زر `Connect` بارز). |
 | `XBVault/Views/MobileToolsView.axaml` | ترويسة `TOOLS` + حالة عدم الاتصال الجديدة. |
 | `XBVault/Views/MobileFileExplorerView.axaml` | ترويسة `EXPLORER` + حالة عدم الاتصال الجديدة. |
 | `XBVault/Assets/Themes/BladesTheme.axaml` | رموز التصميم الجديدة (`MobileFont`، `TitleGradient`، حدود الكبسولة الخضراء، لون سهم القائمة). |
-| `XBVault.Android/AndroidApp.cs` | تسجيل خط **Inter** المضمَّن على أندرويد عبر `CustomizeAppBuilder`. |
+| `XBVault/Assets/Fonts/Oxanium-*.ttf` | خط Oxanium مضمَّن بكل الأوزان مع نص رخصة OFL في `Assets/Fonts/OFL/`. |
+| `XBVault.Android/AndroidApp.cs` | تسجيل خط Oxanium المضمَّن على أندرويد عبر `CustomizeAppBuilder`. |
 
 ### ما لم يتغيّر
 
@@ -348,10 +376,15 @@ risk.
 
 ### English
 
-The Vault One design is implemented in the real Android shell (PR #7); the
-images above are a faithful render of the committed XAML values using the
-project's own artwork. The connection command moved from the app bar into the
-overflow menu, the mobile shell now uses the embedded Inter face (registered
-on Android through `CustomizeAppBuilder`), and every view model, command and
-navigation path is unchanged. The desktop shell keeps the Oxanium "Blades"
-look.
+The Vault One design is implemented in the mobile shell. The typography was
+derived by measuring the supplied reference screenshots: Oxanium is the
+interface face, the page headings are Oxanium 700 at 19.4 DIP, and the
+muted body copy is Oxanium 400. The colours and the geometry come from the
+same measurements.
+
+Visual parity has **not** been verified on a running device yet. The images
+that were previously shown here were generated from the XAML values and are
+illustrations, not runtime evidence — they have been removed for that
+reason. Runtime verification now runs in
+`.github/workflows/android-screenshots.yml`, which builds the APK, boots an
+Android emulator and captures the real screens as a workflow artifact.

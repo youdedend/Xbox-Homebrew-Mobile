@@ -1,0 +1,208 @@
+name: Android Screenshots
+
+# Boots a real Android emulator, installs the APK that this branch builds
+# and captures the actual runtime screens.  The screenshots are uploaded as a
+# workflow artifact so the mobile shell can be reviewed against the design
+# reference instead of being judged from a hand-made illustration.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Runtime screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+          mkdir -p "$sdk_root"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          export ANDROID_SDK_ROOT="$sdk_root"
+          export ANDROID_HOME="$sdk_root"
+
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(command -v sdkmanager || true)"
+          fi
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager was not found on the runner"
+            exit 1
+          fi
+
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Install the Android workload
+        run: |
+          set -euo pipefail
+          if ! dotnet workload list --include-installed | grep -qE '^android[[:space:]]'; then
+            dotnet workload install android
+          else
+            echo "android workload already installed"
+          fi
+
+      - name: Restore
+        run: dotnet restore XBVault.Android/XBVault.Android.csproj -r android-x64
+
+      # The emulator runs an x86_64 image, so the APK is built for android-x64.
+      - name: Build the debug APK
+        run: |
+          set -euo pipefail
+          dotnet build XBVault.Android/XBVault.Android.csproj \
+            -c Debug -r android-x64 -f net10.0-android36.0 \
+            --no-restore \
+            -p:AndroidPackageFormat=apk
+
+      - name: Locate the APK
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find XBVault.Android/bin/Debug -name '*.apk' -type f \
+            | grep -vE '\-Signed\.apk$' | head -n 1)"
+          if [ -z "$apk" ]; then
+            apk="$(find XBVault.Android/bin/Debug -name '*.apk' -type f | head -n 1)"
+          fi
+          if [ -z "$apk" ]; then
+            echo "::error::No APK was produced"
+            exit 1
+          fi
+          echo "Found $apk"
+          cp "$apk" "$RUNNER_TEMP/xbvault.apk"
+          echo "path=$RUNNER_TEMP/xbvault.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Enable KVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e /dev/kvm ]; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+              | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            ls -l /dev/kvm
+          else
+            echo "::warning::/dev/kvm is not available; the emulator will run without acceleration"
+          fi
+
+      - name: Boot the emulator and capture the screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          # The reference design was captured on a 1080x2316 screen, so the
+          # emulator uses the same geometry.  The density of 420 gives the
+          # same 411 DIP width as the reference.
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -skin 1080x2316
+          disable-animations: true
+          script: |
+            set -euo pipefail
+
+            adb install -r -t "${{ steps.apk.outputs.path }}"
+
+            # The package name of the mobile app.
+            pkg="io.github.marcelofrau.xbvault"
+            adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1 || true
+            sleep 20
+
+            mkdir -p screenshots
+
+            capture() {
+              local name="$1"
+              adb exec-out screencap -p > "screenshots/${name}.png"
+              echo "captured ${name}.png ($(stat -c%s "screenshots/${name}.png") bytes)"
+            }
+
+            # The taps use the accessibility tree, so they keep working when
+            # the layout shifts.
+            tap_text() {
+              local needle="$1"
+              local bounds
+              bounds="$(adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 \
+                && adb shell cat /sdcard/ui.xml \
+                | tr '>' '>\n' \
+                | grep -i "text=\"${needle}\"" \
+                | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
+                | head -n 1 \
+                | grep -o '[0-9]*' || true)"
+              if [ -z "$bounds" ]; then
+                echo "::warning::could not find '$needle' in the UI tree"
+                return 1
+              fi
+              local x1 y1 x2 y2
+              x1="$(echo "$bounds" | sed -n 1p)"
+              y1="$(echo "$bounds" | sed -n 2p)"
+              x2="$(echo "$bounds" | sed -n 3p)"
+              y2="$(echo "$bounds" | sed -n 4p)"
+              adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
+            }
+
+            # 1. The Browse tab, which is the landing screen.
+            capture 01-browse
+
+            # 2. The overflow menu of the app bar.
+            adb shell input tap 1040 175
+            sleep 3
+            capture 02-overflow-menu
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+
+            # 3. The Installed tab, which shows the disconnected state.
+            tap_text "Installed" || adb shell input tap 663 2210
+            sleep 4
+            capture 03-installed
+
+            # 4. The Explorer tab.
+            tap_text "Explorer" || adb shell input tap 388 2210
+            sleep 4
+            capture 04-explorer
+
+            # 5. The Tools tab.
+            tap_text "Tools" || adb shell input tap 935 2210
+            sleep 4
+            capture 05-tools
+
+            # 6. Back to Browse and open the overflow menu once more, so the
+            #    menu is captured over a populated background.
+            tap_text "Browse" || adb shell input tap 135 2210
+            sleep 4
+            capture 06-browse-again
+
+            # Logcat helps to spot rendering problems that the screenshots
+            # alone would not explain.
+            adb logcat -d -t 500 > screenshots/logcat.txt || true
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 14

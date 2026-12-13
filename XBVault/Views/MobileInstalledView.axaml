@@ -81,7 +81,7 @@
                  FontSize="19.4"
                  Foreground="{StaticResource VaultTextBrush}"/>
       <TextBlock Text="Manage apps and emulators on your Xbox"
-                 FontFamily="{StaticResource MobileFontMedium}"
+                 FontFamily="{StaticResource MobileFont}"
                  FontSize="13.7"
                  Foreground="{StaticResource VaultTextMutedBrush}"
                  Margin="0,5.5,0,0"/>

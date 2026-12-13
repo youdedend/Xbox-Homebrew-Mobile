@@ -51,7 +51,6 @@
     </Style>
     <Style Selector="TextBlock">
       <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
-      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
       <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
