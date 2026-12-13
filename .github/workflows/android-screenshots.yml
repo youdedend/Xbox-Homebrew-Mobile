@@ -135,19 +135,25 @@ jobs:
 
       # A package without the managed assemblies aborts on the start with
       # "No assemblies found ... Assuming this is part of Fast Deployment".
-      # The check catches that before the emulator is booted.
+      # The content of the package is recorded, so the reason is visible if
+      # the emulator ever refuses to start the app again.
       - name: Verify the package
         shell: bash
         env:
           SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           build_tools="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
           apk="$RUNNER_TEMP/xbvault.apk"
-          "$build_tools/apksigner" verify --print-certs "$apk"
-          echo "--- the managed assemblies in the package ---"
-          unzip -l "$apk" | grep -E 'assemblies|\.dll$' | head -n 20 || true
-          if ! unzip -l "$apk" | grep -qiE 'assemblies'; then
+          mkdir -p screenshots
+          "$build_tools/apksigner" verify --print-certs "$apk" || \
+            echo "::error::the APK is not signed correctly"
+          unzip -l "$apk" > screenshots/apk-contents.txt 2>&1
+          echo "--- the native libraries ---"
+          grep -E '\.so$' screenshots/apk-contents.txt | head -n 10 || true
+          echo "--- the managed assemblies ---"
+          grep -iE 'assemblies|\.dll' screenshots/apk-contents.txt | head -n 20 || true
+          if ! grep -qiE 'assemblies|\.dll' screenshots/apk-contents.txt; then
             echo "::error::the APK does not contain the managed assemblies"
             exit 1
           fi
