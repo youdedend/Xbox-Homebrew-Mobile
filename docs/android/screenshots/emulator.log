@@ -306,30 +306,30 @@ Starting: Intent { cmp=io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainA
 Status: ok
 LaunchState: COLD
 Activity: io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity
-TotalTime: 8138
-WaitTime: 8173
+TotalTime: 3499
+WaitTime: 3566
 Complete
-=== foreground=  mCurrentFocus=Window{80a6a2 u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} ===
-=== pid=3261 ===
+=== foreground=  mCurrentFocus=Window{6d162f4 u0 io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity} ===
+=== pid=3541 ===
 === capturing the screens ===
 could not find 'Cancel' in the UI tree
 no wizard to dismiss
-captured 01-browse.png (878224 bytes)
+captured 01-browse.png (878405 bytes)
 01-browse: ok ('BROWSE' is on screen)
 the overflow menu opened (tap at y=175)
-captured 02-overflow-menu.png (841606 bytes)
+captured 02-overflow-menu.png (833160 bytes)
 02-overflow-menu: ok ('Settings' is on screen)
 tapping 'Installed' at 404x2206
-captured 03-installed.png (117100 bytes)
+captured 03-installed.png (119132 bytes)
 03-installed: ok ('Not connected' is on screen)
 tapping 'Explorer' at 675x2206
-captured 04-explorer.png (118790 bytes)
+captured 04-explorer.png (120084 bytes)
 04-explorer: ok ('EXPLORER' is on screen)
 tapping 'Tools' at 944x2206
-captured 05-tools.png (118694 bytes)
+captured 05-tools.png (119401 bytes)
 05-tools: ok ('TOOLS' is on screen)
 tapping 'Browse' at 135x2206
-captured 06-browse-again.png (877999 bytes)
+captured 06-browse-again.png (878918 bytes)
 06-browse-again: ok ('BROWSE' is on screen)
 === collecting the diagnostics ===
 === captured 6 screenshots ===
