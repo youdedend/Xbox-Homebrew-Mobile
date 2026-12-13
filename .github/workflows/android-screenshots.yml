@@ -110,6 +110,33 @@ jobs:
             echo "::warning::/dev/kvm is not available; the emulator will run without acceleration"
           fi
 
+      # The emulator step runs in a POSIX shell, so the diagnostics are
+      # written into the artifact directory.  That way a failed boot still
+      # leaves something behind to look at.
+      - name: Collect the emulator diagnostics
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p screenshots
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+          {
+            echo "ANDROID_SDK_ROOT=$sdk_root"
+            echo "--- kvm ---"
+            ls -l /dev/kvm 2>&1 || true
+            echo "--- cpu ---"
+            grep -c -E 'vmx|svm' /proc/cpuinfo 2>&1 || true
+            echo "--- emulator binary ---"
+            ls -l "$sdk_root/emulator/emulator" 2>&1 || true
+            "$sdk_root/emulator/emulator" -version 2>&1 | head -5 || true
+            echo "--- avds ---"
+            "$sdk_root/cmdline-tools/latest/bin/avdmanager" list avd 2>&1 | head -40 || true
+            echo "--- installed system images ---"
+            ls -1 "$sdk_root/system-images" 2>&1 || true
+            echo "--- disk ---"
+            df -h "$RUNNER_TEMP" 2>&1 || true
+          } > screenshots/diagnostics.txt 2>&1
+          cat screenshots/diagnostics.txt
+
       - name: Boot the emulator and capture the screens
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -118,106 +145,11 @@ jobs:
           arch: x86_64
           # Software rendering keeps the emulator working on runners without a
           # usable GPU.
-          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -memory 2048
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect
           disable-animations: true
-          script: |
-            set -u
-            mkdir -p screenshots
-            exec > >(tee screenshots/emulator.log) 2>&1
-            set -x
-
-            adb wait-for-device
-            # The boot is not finished when the device shows up, so wait for
-            # the package manager before touching anything else.
-            timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done' \
-              || echo "::warning::the emulator did not report a completed boot"
-            adb shell input keyevent KEYCODE_WAKEUP || true
-            adb shell settings put global window_animation_scale 0 || true
-            adb shell settings put global transition_animation_scale 0 || true
-            adb shell settings put global animator_duration_scale 0 || true
-
-            # The reference design was captured on a 1080x2316 screen with a
-            # density of 420, which is a 411 DIP wide viewport.  The emulator is
-            # resized to exactly that so the screenshots can be compared with
-            # the reference pixel by pixel.
-            adb shell wm size 1080x2316 || true
-            adb shell wm density 420 || true
-            adb shell wm size
-            adb shell wm density
-
-            adb install -r -t "${{ steps.apk.outputs.path }}" || true
-            adb shell pm list packages | grep -i xbvault || true
-
-            # The package name of the mobile app.
-            pkg="io.github.marcelofrau.xbvault"
-            adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 || true
-            sleep 25
-
-            # The taps use the accessibility tree, so they keep working when
-            # the layout shifts.
-            tap_text() {
-              local needle="$1"
-              local bounds
-              bounds="$(adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 \
-                && adb shell cat /sdcard/ui.xml \
-                | tr '>' '>\n' \
-                | grep -i "text=\"${needle}\"" \
-                | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
-                | head -n 1 \
-                | grep -o '[0-9]*' || true)"
-              if [ -z "$bounds" ]; then
-                echo "::warning::could not find '$needle' in the UI tree"
-                return 1
-              fi
-              local x1 y1 x2 y2
-              x1="$(echo "$bounds" | sed -n 1p)"
-              y1="$(echo "$bounds" | sed -n 2p)"
-              x2="$(echo "$bounds" | sed -n 3p)"
-              y2="$(echo "$bounds" | sed -n 4p)"
-              adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
-            }
-
-            capture() {
-              local name="$1"
-              adb exec-out screencap -p > "screenshots/${name}.png" || true
-              echo "captured ${name}.png ($(stat -c%s "screenshots/${name}.png" 2>/dev/null || echo 0) bytes)"
-            }
-
-            # 1. The Browse tab, which is the landing screen.
-            capture 01-browse
-
-            # 2. The overflow menu of the app bar.
-            adb shell input tap 1040 175 || true
-            sleep 4
-            capture 02-overflow-menu
-            adb shell input keyevent KEYCODE_BACK || true
-            sleep 3
-
-            # 3. The Installed tab, which shows the disconnected state.
-            tap_text "Installed" || adb shell input tap 663 2210 || true
-            sleep 5
-            capture 03-installed
-
-            # 4. The Explorer tab.
-            tap_text "Explorer" || adb shell input tap 388 2210 || true
-            sleep 5
-            capture 04-explorer
-
-            # 5. The Tools tab.
-            tap_text "Tools" || adb shell input tap 935 2210 || true
-            sleep 5
-            capture 05-tools
-
-            # 6. Back to Browse and open the overflow menu once more, so the
-            #    menu is captured over a populated background.
-            tap_text "Browse" || adb shell input tap 135 2210 || true
-            sleep 5
-            capture 06-browse-again
-
-            # Logcat helps to spot rendering problems that the screenshots
-            # alone would not explain.
-            adb logcat -d -t 800 > screenshots/logcat.txt || true
-            adb shell dumpsys window > screenshots/window.txt || true
+          # The action runs each line of this input separately with "sh -c",
+          # so the work lives in a script file that is called with one line.
+          script: bash tools/capture-android-screens.sh "${{ steps.apk.outputs.path }}"
 
       - name: Upload the screenshots
         if: always()
