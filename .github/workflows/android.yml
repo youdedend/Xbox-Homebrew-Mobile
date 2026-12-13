@@ -173,3 +173,9 @@ jobs:
 
       - name: Check every C# file parses
         run: python tools/cs-syntax-check.py .
+
+      # A mismatch between an x:Name in a XAML file and the "x.Name" used in
+      # the code-behind is a compile error that the C# syntax checker cannot
+      # see.  Catch it before the build does.
+      - name: Check the XAML element names
+        run: python tools/check-xaml-names.py

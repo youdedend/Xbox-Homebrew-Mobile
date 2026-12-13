@@ -75,42 +75,56 @@
   <Grid RowDefinitions="Auto,Auto,*">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="18,20,18,14">
+    <StackPanel Grid.Row="0" Margin="17.1,12.1,17.1,0">
       <TextBlock Text="INSTALLED"
                  FontFamily="{StaticResource MobileHeadingFont}"
-                 FontSize="21" FontWeight="Bold"
-                 LetterSpacing="0.5"
-                 Foreground="{StaticResource TextBrush}"/>
+                 FontSize="19.4"
+                 Foreground="{StaticResource VaultTextBrush}"/>
       <TextBlock Text="Manage apps and emulators on your Xbox"
-                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
-                 Margin="0,4,0,0"/>
+                 FontFamily="{StaticResource MobileFont}"
+                 FontSize="13.7"
+                 Foreground="{StaticResource VaultTextMutedBrush}"
+                 Margin="0,2.4,0,0"/>
     </StackPanel>
 
     <!-- Search bar + Custom Install -->
     <Border Grid.Row="1"
-            Background="{StaticResource SurfaceBrush}"
-            Padding="16,12"
-            BorderBrush="{StaticResource BorderBrush}"
-            BorderThickness="0,0,0,1">
-      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            Margin="0,9.0,0,0"
+            Background="{StaticResource VaultSurfaceBrush}"
+            BorderBrush="{StaticResource VaultBorderBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="17.1,8.4,17.1,9.1">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="9.1">
         <TextBox Grid.Column="0"
                  x:Name="SearchBox"
                  PlaceholderText="Search installed..."
+                 PlaceholderForeground="#52555A"
+                 Foreground="{StaticResource VaultTextBrush}"
                  Text="{Binding SearchText}"
-                 FontSize="15" MinHeight="44"
-                 CornerRadius="8" Padding="14,0"/>
+                 FontFamily="{StaticResource MobileFont}"
+                 FontSize="15.8"
+                 Height="44.6"
+                 CornerRadius="8"
+                 Padding="16,0"
+                 Background="{StaticResource VaultSurfaceBrush}"
+                 BorderBrush="{StaticResource VaultBorderBrush}"
+                 BorderThickness="1"/>
         <Button Grid.Column="1"
                 x:Name="SideloadBtn"
                 Click="OnSideloadClick"
-                MinHeight="44" CornerRadius="8" Padding="16,0"
-                Background="{StaticResource SurfaceAltBrush}"
-                BorderThickness="0"
+                Height="44.6" CornerRadius="8" Padding="18,0,16,0"
+                Background="{StaticResource VaultSurfaceAltBrush}"
+                BorderBrush="{StaticResource VaultBorderBrush}"
+                BorderThickness="1"
                 ToolTip.Tip="Install a custom package from file">
-          <StackPanel Orientation="Horizontal" Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="11">
             <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-install-20.png"
-                   Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
-            <TextBlock Text="Sideload" FontSize="15" FontWeight="SemiBold"
-                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                   Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Text="Sideload"
+                       FontFamily="{StaticResource MobileFontSemiBold}"
+                       FontSize="14.9"
+                       Foreground="{StaticResource VaultTextBrush}"
+                       VerticalAlignment="Center"/>
           </StackPanel>
         </Button>
       </Grid>
@@ -134,25 +148,35 @@
 
       <!-- Disconnected state -->
       <Border IsVisible="{Binding ShowDisconnected}"
-              Background="{StaticResource BgBrush}">
+              Background="{StaticResource VaultBgBrush}">
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
-          <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-disconnected-64.png"
-                 Width="76" Height="76" Stretch="Uniform"
+          <Image Source="avares://XBVault/Assets/Views/MobileInstalledView/mobileinstalledview-plug-128.png"
+                 Width="56" Height="56" Stretch="Uniform"
                  RenderOptions.BitmapInterpolationMode="MediumQuality"
-                 HorizontalAlignment="Center" Opacity="0.85"/>
-          <TextBlock Text="Not connected" FontSize="17" FontWeight="SemiBold"
-                     Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
+                 HorizontalAlignment="Center"/>
+          <TextBlock Text="Not connected"
+                     FontFamily="{StaticResource MobileFontSemiBold}"
+                     FontSize="17.2"
+                     Foreground="{StaticResource VaultTextBrush}"
+                     HorizontalAlignment="Center" Margin="0,6,0,0"/>
           <TextBlock Text="Connect to access installed packages"
-                     FontSize="14" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
+                     FontFamily="{StaticResource MobileFont}"
+                     FontSize="14.1"
+                     Foreground="{StaticResource VaultTextMutedBrush}"
+                     HorizontalAlignment="Center"/>
           <Button Command="{Binding ConnectCommand}"
-                  MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
-                  Background="{StaticResource SurfaceAltBrush}"
-                  BorderThickness="0"
-                  HorizontalAlignment="Center">
+                  Height="48.8" CornerRadius="10" Padding="24,0" FontSize="14.5"
+                  Background="{StaticResource VaultSurfaceAltBrush}"
+                  BorderBrush="{StaticResource VaultBorderBrush}"
+                  BorderThickness="1"
+                  HorizontalAlignment="Center" Margin="0,8,0,0">
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
-                     Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
-              <TextBlock Text="Connect" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              <Image Source="avares://XBVault/Assets/Views/MobileInstalledView/mobileinstalledview-globe-128.png"
+                     Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
+              <TextBlock Text="Connect" VerticalAlignment="Center"
+                         FontFamily="{StaticResource MobileFontSemiBold}"
+                         FontSize="14.5"
+                         Foreground="{StaticResource VaultTextBrush}"/>
             </StackPanel>
           </Button>
         </StackPanel>
@@ -188,8 +212,8 @@
           <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-package-32.png"
                  Width="48" Height="48" Stretch="Uniform"
                  HorizontalAlignment="Center" Opacity="0.5"/>
-          <TextBlock Text="No packages loaded"
-                     FontSize="16" FontWeight="SemiBold"
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="No packages loaded"
+                     FontSize="16"
                      Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
           <TextBlock Text="Refresh to fetch installed packages from your Xbox"
                      FontSize="13" Foreground="{StaticResource TextDimBrush}"
@@ -242,7 +266,7 @@
                         CornerRadius="12">
                   <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
                     <ProgressBar IsIndeterminate="True" Width="50" Height="6" IsHitTestVisible="False"/>
-                    <TextBlock Text="Uninstalling..." FontSize="13" FontWeight="SemiBold"
+                    <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Uninstalling..." FontSize="13"
                                Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
                   </StackPanel>
                 </Border>
@@ -256,22 +280,22 @@
                     <Border CornerRadius="5" Padding="6,2"
                             Background="{StaticResource AccentBrush}"
                             IsVisible="{Binding IsAutostart}">
-                      <TextBlock Text="AUTOSTART" FontSize="8" FontWeight="Bold" Foreground="White"/>
+                      <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="AUTOSTART" FontSize="8" Foreground="White"/>
                     </Border>
                     <Border CornerRadius="5" Padding="6,2"
                             Background="#FF6B35"
                             IsVisible="{Binding IsOutdated}">
-                      <TextBlock Text="UPDATE AVAILABLE" FontSize="8" FontWeight="Bold" Foreground="White"/>
+                      <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="UPDATE AVAILABLE" FontSize="8" Foreground="White"/>
                     </Border>
                     <Border CornerRadius="5" Padding="6,2"
                             Background="#229ACA3C"
                             IsVisible="{Binding IsRunning}">
-                      <TextBlock Text="RUNNING" FontSize="8" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                      <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="RUNNING" FontSize="8" Foreground="{StaticResource AccentBrush}"/>
                     </Border>
                   </StackPanel>
                   <!-- Name (Xbox reports a user-friendly name here; matches desktop) -->
-                  <TextBlock Text="{Binding Name}"
-                             FontSize="15" FontWeight="SemiBold"
+                  <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding Name}"
+                             FontSize="15"
                              Foreground="{StaticResource TextBrush}"
                              TextTrimming="CharacterEllipsis"/>
                   <!-- Package display name (identity) shown when it differs from Name -->

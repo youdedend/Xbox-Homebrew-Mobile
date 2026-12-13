@@ -12,7 +12,10 @@
     </Style>
   </UserControl.Styles>
 
-  <!-- Vault One app bar: Xbox-green gradient, Xbox mark, wordmark, actions -->
+  <!-- Vault One app bar: Xbox-green gradient, Xbox mark, wordmark, actions.
+       Geometry measured from the reference: 56 DIP tall, a 37 DIP mark that
+       starts 13.3 DIP from the left edge, the wordmark 16.8 DIP behind it and
+       the menu 16.7 DIP away from the right edge. -->
   <Grid ClipToBounds="True" Height="56">
     <Grid.Background>
       <StaticResource ResourceKey="TitleGradient"/>
@@ -35,20 +38,20 @@
       <!-- Col 1: Xbox mark -->
       <Image Grid.Column="1"
              Source="avares://XBVault/Assets/Views/MobileMainWindow/mobilemainwindow-app-80.png"
-             Width="32" Height="32"
+             Width="37" Height="37"
              Stretch="Uniform"
-             Margin="12,0,0,0"
+             Margin="13.3,0,0,0"
              VerticalAlignment="Center"
              IsVisible="{Binding #Self.ShowAppIcon}"/>
 
       <!-- Col 2: Wordmark -->
       <TextBlock Grid.Column="2"
                  Text="{Binding #Self.Title}"
-                 FontFamily="{StaticResource MobileHeadingFont}"
-                 FontSize="21" FontWeight="Bold"
-                 Foreground="{StaticResource MobileBarFgBrush}"
+                 FontFamily="{StaticResource MobileBrandFont}"
+                 FontSize="19.4"
+                 Foreground="{StaticResource VaultBarFgBrush}"
                  VerticalAlignment="Center"
-                 Margin="14,0,0,0"/>
+                 Margin="16.8,0,0,0"/>
 
       <!-- Col 3: Optional content slot (e.g. brand graphic) -->
       <ContentControl Grid.Column="3"
@@ -59,7 +62,7 @@
       <!-- Col 4: Optional content slot (e.g. hamburger) -->
       <ContentControl Grid.Column="4"
                       Content="{Binding #Self.FarRightContent}"
-                      x:Name="FarRightContentSlot"
+                      x:Name="FarRightSlot"
                       VerticalAlignment="Center"/>
 
     </Grid>

@@ -30,15 +30,16 @@ public class AndroidApp : AvaloniaAndroidApplication<App>
     }
 
     /// <summary>
-    /// Registers the embedded Inter font collection on Android.
+    /// Configures the Avalonia builder for the phone shell.
     /// <para>
-    /// The phone shell (Vault One) renders its chrome with Inter so the app bar,
-    /// page titles and menu match the shipped reference design. Desktop already
-    /// registers the same collection through <c>.WithInterFont()</c>.
+    /// The Vault One design is rendered with Oxanium, the brand face of the
+    /// project. The weights are bundled in <c>XBVault/Assets/Fonts</c> and are
+    /// referenced directly from the theme, so no extra font collection has to
+    /// be registered here.
     /// </para>
     /// </summary>
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
     {
-        return builder.WithInterFont();
+        return builder;
     }
 }

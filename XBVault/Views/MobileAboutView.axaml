@@ -17,7 +17,7 @@
       <Setter Property="CornerRadius" Value="8"/>
       <Setter Property="Padding" Value="16,14"/>
       <Setter Property="FontSize" Value="15"/>
-      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFontBold}"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="HorizontalAlignment" Value="Stretch"/>
       <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
@@ -51,7 +51,7 @@
       <Setter Property="CornerRadius" Value="8"/>
       <Setter Property="Padding" Value="16,14"/>
       <Setter Property="FontSize" Value="15"/>
-      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFontBold}"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="HorizontalAlignment" Value="Stretch"/>
       <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
@@ -109,14 +109,14 @@
 
           <!-- Title -->
           <TextBlock Text="XB HOMEBREW"
-                     FontFamily="{StaticResource TitleFont}"
-                     FontSize="16" FontWeight="Bold"
+                     FontFamily="{StaticResource MobileFontBold}"
+                     FontSize="16"
                      Foreground="{StaticResource AccentBrush}"
                      HorizontalAlignment="Center"
                      LetterSpacing="2"/>
           <TextBlock Text="VAULT"
-                     FontFamily="{StaticResource TitleFont}"
-                     FontSize="32" FontWeight="Bold"
+                     FontFamily="{StaticResource MobileFontBold}"
+                     FontSize="32"
                      Foreground="White"
                      HorizontalAlignment="Center"
                      LetterSpacing="4"
@@ -138,8 +138,8 @@
           <StackPanel Spacing="4" HorizontalAlignment="Center">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
               <TextBlock x:Name="VersionText"
-                         FontFamily="{StaticResource TitleFont}"
-                         FontSize="16" FontWeight="Bold"
+                         FontFamily="{StaticResource MobileFontBold}"
+                         FontSize="16"
                          Foreground="{StaticResource AccentBrush}"
                          VerticalAlignment="Center"/>
               <Button Cursor="Hand"
@@ -156,15 +156,15 @@
             <TextBlock Text="Marcelo Frau" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"
                        FontFamily="{StaticResource BodyFont}"/>
-            <TextBlock Text="GPL-3.0-only" FontSize="13" FontWeight="SemiBold"
+            <TextBlock Text="GPL-3.0-only" FontSize="13"
                        Foreground="{StaticResource YellowBrush}" HorizontalAlignment="Center"
-                       FontFamily="{StaticResource BodyFont}"/>
+                       FontFamily="{StaticResource MobileFontSemiBold}"/>
           </StackPanel>
 
           <Separator Width="120" Height="1"            Background="{StaticResource TextMutedBrush}" Margin="0,16" HorizontalAlignment="Center"/>
 
           <!-- Discord -->
-          <TextBlock Text="Community" FontSize="12" FontWeight="Bold"
+          <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Community" FontSize="12"
                      Foreground="{StaticResource TextMutedBrush}"
                      HorizontalAlignment="Center" Margin="0,0,0,8"/>
           <Button Classes="DiscordBtn" Click="OnDiscordClick">
@@ -202,8 +202,8 @@
             <Grid ColumnDefinitions="20,*" ColumnSpacing="10" HorizontalAlignment="Center">
               <Image Source="avares://XBVault/Assets/Views/DiscordPopup/discordpopup-discord-48.png"
                      Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center"/>
-              <TextBlock Grid.Column="1" Text="JOIN DISCORD" VerticalAlignment="Center"
-                         FontSize="15" FontWeight="Bold"/>
+              <TextBlock FontFamily="{StaticResource MobileFontBold}" Grid.Column="1" Text="JOIN DISCORD" VerticalAlignment="Center"
+                         FontSize="15"/>
             </Grid>
           </Button>
 

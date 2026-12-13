@@ -15,10 +15,9 @@ public partial class MobileMainWindow : UserControl
 {
     private static IBrush? _activeTabBrush;
     private static IBrush? _inactiveTabBrush;
-    private static readonly IBrush ActiveTabBgBrush = new SolidColorBrush(Color.Parse("#229ACA3C"));
 
-    private static IBrush ActiveTabBrush => _activeTabBrush ??= (IBrush)Application.Current!.FindResource("AccentBrush")!;
-    private static IBrush InactiveTabBrush => _inactiveTabBrush ??= (IBrush)Application.Current!.FindResource("TextMutedBrush")!;
+    private static IBrush ActiveTabBrush => _activeTabBrush ??= (IBrush)Application.Current!.FindResource("VaultAccentBrush")!;
+    private static IBrush InactiveTabBrush => _inactiveTabBrush ??= (IBrush)Application.Current!.FindResource("VaultNavLabelBrush")!;
 
     public ViewModels.SettingsViewModel? SettingsViewModel { get; set; }
     public NotificationCenterService? NotificationCenter { get; set; }
@@ -246,10 +245,12 @@ public partial class MobileMainWindow : UserControl
         TabFilesLabel.Foreground = selected == 2 ? ActiveTabBrush : InactiveTabBrush;
         TabToolsLabel.Foreground = selected == 3 ? ActiveTabBrush : InactiveTabBrush;
 
-        TabBrowseBtn.Background = selected == 0 ? ActiveTabBgBrush : Avalonia.Media.Brushes.Transparent;
-        TabInstalledBtn.Background = selected == 1 ? ActiveTabBgBrush : Avalonia.Media.Brushes.Transparent;
-        TabFilesBtn.Background = selected == 2 ? ActiveTabBgBrush : Avalonia.Media.Brushes.Transparent;
-        TabToolsBtn.Background = selected == 3 ? ActiveTabBgBrush : Avalonia.Media.Brushes.Transparent;
+        // The reference design highlights the active tab with an olive pill
+        // that fills its column and is rounded at the top.
+        TabBrowsePill.IsVisible = selected == 0;
+        TabInstalledPill.IsVisible = selected == 1;
+        TabFilesPill.IsVisible = selected == 2;
+        TabToolsPill.IsVisible = selected == 3;
     }
 
     private void OnMenuConnect(object? sender, RoutedEventArgs e)

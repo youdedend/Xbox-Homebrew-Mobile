@@ -17,15 +17,16 @@
   <Grid RowDefinitions="Auto,*">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="18,20,18,14">
+    <StackPanel Grid.Row="0" Margin="17.1,12.1,17.1,0">
       <TextBlock Text="TOOLS"
                  FontFamily="{StaticResource MobileHeadingFont}"
-                 FontSize="21" FontWeight="Bold"
-                 LetterSpacing="0.5"
-                 Foreground="{StaticResource TextBrush}"/>
+                 FontSize="19.4"
+                 Foreground="{StaticResource VaultTextBrush}"/>
       <TextBlock Text="Utilities and diagnostics for your Xbox"
-                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
-                 Margin="0,4,0,0"/>
+                 FontFamily="{StaticResource MobileFontMedium}"
+                 FontSize="13.7"
+                 Foreground="{StaticResource VaultTextMutedBrush}"
+                 Margin="0,2.4,0,0"/>
     </StackPanel>
 
     <!-- Disconnected state -->
@@ -34,22 +35,23 @@
             Background="{StaticResource BgBrush}">
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
         <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-disconnected-64.png"
-               Width="76" Height="76" Stretch="Uniform"
+               Width="64" Height="64" Stretch="Uniform"
                RenderOptions.BitmapInterpolationMode="MediumQuality"
-               HorizontalAlignment="Center" Opacity="0.85"/>
-        <TextBlock Text="Not connected" FontSize="17" FontWeight="SemiBold"
+               HorizontalAlignment="Center"/>
+        <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Not connected" FontSize="16"
                    Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
-        <TextBlock Text="Connect to access Xbox tools"
-                   FontSize="14" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
+        <TextBlock FontFamily="{StaticResource MobileFont}" Text="Connect to access Xbox tools"
+                   FontSize="14"
+                   Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
         <Button Command="{Binding ConnectCommand}"
-                MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+                MinHeight="46" CornerRadius="8" Padding="20,0" FontSize="14.5"
                 Background="{StaticResource SurfaceAltBrush}"
                 BorderThickness="0"
                 HorizontalAlignment="Center">
           <StackPanel Orientation="Horizontal" Spacing="10">
             <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
                    Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
-            <TextBlock Text="Connect" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Connect" VerticalAlignment="Center"/>
           </StackPanel>
         </Button>
       </StackPanel>
@@ -63,15 +65,15 @@
         <Border IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}"
                 Background="#1AE74C3C" BorderBrush="{StaticResource DangerBrush}"
                 BorderThickness="1" CornerRadius="8" Padding="16,12">
-          <TextBlock Text="{Binding StatusMessage}"
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding StatusMessage}"
                      Foreground="{StaticResource DangerBrush}"
-                     FontSize="14" FontWeight="SemiBold"/>
+                     FontSize="14"/>
         </Border>
 
         <!-- Quick Actions -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="QUICK ACTIONS" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="QUICK ACTIONS" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
             <Button Command="{Binding OpenScreenshotCommand}" Padding="16,14" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
               <Grid ColumnDefinitions="28,*,Auto" ColumnSpacing="12">
@@ -100,7 +102,7 @@
         <!-- Xbox Actions -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="XBOX ACTIONS" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="XBOX ACTIONS" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
             <Button Command="{Binding RestartXboxCommand}" Padding="16,14" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
               <Grid ColumnDefinitions="28,*,Auto" ColumnSpacing="12">
@@ -122,7 +124,7 @@
         <!-- Information -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="INFORMATION" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="INFORMATION" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
             <Button Command="{Binding OpenSystemInfoCommand}" Padding="16,14" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
               <Grid ColumnDefinitions="28,*,Auto" ColumnSpacing="12">
@@ -137,7 +139,7 @@
         <!-- Coming Soon -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14" Opacity="0.5">
           <StackPanel Spacing="10">
-            <TextBlock Text="COMING SOON" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="COMING SOON" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
             <Grid ColumnDefinitions="28,*" ColumnSpacing="12" Margin="0,2">
               <Image Source="avares://XBVault/Assets/Views/ConfirmWindow/fluentui-collision-20.png"

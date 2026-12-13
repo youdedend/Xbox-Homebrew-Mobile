@@ -1,0 +1,322 @@
+Activity Resolver Table:
+  Full MIME Types:
+      application/vnd.ms-appx:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter cf2974a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/vnd.ms-appx"
+      application/zip:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter a9f26bb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/zip"
+      application/ms-package:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+      application/vnd.ms-appxbundle:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+      application/octet-stream:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+
+  Base MIME Types:
+      application:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter cf2974a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/vnd.ms-appx"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter a9f26bb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/zip"
+
+  Schemes:
+      content:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter cf2974a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/vnd.ms-appx"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter a9f26bb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/zip"
+      xbvault:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 319e8ec
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "xbvault"
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 90d2f9f
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+  MIME Typed Actions:
+      android.intent.action.SEND:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter 98844b5
+          Action: "android.intent.action.SEND"
+          Category: "android.intent.category.DEFAULT"
+          StaticType: "application/vnd.ms-appx"
+          StaticType: "application/vnd.ms-appxbundle"
+          StaticType: "application/ms-package"
+          StaticType: "application/zip"
+          StaticType: "application/octet-stream"
+      android.intent.action.VIEW:
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter cf2974a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/vnd.ms-appx"
+        549653e io.github.marcelofrau.xbvault/crc647da56a516f0b6d42.MainActivity filter a9f26bb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "content"
+          StaticType: "application/zip"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        332a7d8 io.github.marcelofrau.xbvault/androidx.profileinstaller.ProfileInstallReceiver filter 18f7397
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        332a7d8 io.github.marcelofrau.xbvault/androidx.profileinstaller.ProfileInstallReceiver filter 4c57731
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        332a7d8 io.github.marcelofrau.xbvault/androidx.profileinstaller.ProfileInstallReceiver filter 34ade16
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        332a7d8 io.github.marcelofrau.xbvault/androidx.profileinstaller.ProfileInstallReceiver filter d166984
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [io.github.marcelofrau.xbvault.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (793214e):
+    sourcePackage=io.github.marcelofrau.xbvault
+    uid=10209 gids=[] type=0 prot=signature
+    perm=PermissionInfo{e1f226f io.github.marcelofrau.xbvault.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  io.github.marcelofrau.xbvault/androidx.startup.InitializationProvider:
+    Provider{99ab7c io.github.marcelofrau.xbvault/androidx.startup.InitializationProvider}
+  io.github.marcelofrau.xbvault/mono.MonoRuntimeProvider:
+    Provider{195fc05 io.github.marcelofrau.xbvault/mono.MonoRuntimeProvider}
+
+ContentProvider Authorities:
+  [io.github.marcelofrau.xbvault.androidx-startup]:
+    Provider{99ab7c io.github.marcelofrau.xbvault/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{925768b io.github.marcelofrau.xbvault}
+  [io.github.marcelofrau.xbvault.mono.MonoRuntimeProvider.__mono_init__]:
+    Provider{195fc05 io.github.marcelofrau.xbvault/mono.MonoRuntimeProvider}
+      applicationInfo=ApplicationInfo{9940368 io.github.marcelofrau.xbvault}
+
+Key Set Manager:
+  [io.github.marcelofrau.xbvault]
+      Signing KeySets: 59
+
+Packages:
+  Package [io.github.marcelofrau.xbvault] (d66f3b0):
+    appId=10209
+    pkg=Package{59ec4b2 io.github.marcelofrau.xbvault}
+    codePath=/data/app/~~dVDpejc8DnqYiYpZ4smF5w==/io.github.marcelofrau.xbvault-BPR87G4X4vanUt_Wk9Ck8A==
+    resourcePath=/data/app/~~dVDpejc8DnqYiYpZ4smF5w==/io.github.marcelofrau.xbvault-BPR87G4X4vanUt_Wk9Ck8A==
+    legacyNativeLibraryDir=/data/app/~~dVDpejc8DnqYiYpZ4smF5w==/io.github.marcelofrau.xbvault-BPR87G4X4vanUt_Wk9Ck8A==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=x86_64
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=23 targetSdk=36
+    minExtensionVersions=[]
+    versionName=2.2.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-12-13 05:17:30
+    lastUpdateTime=2026-12-13 05:17:35
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{8342c03 version:3, signatures:[5b48f87a], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      io.github.marcelofrau.xbvault.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+      android.permission.FOREGROUND_SERVICE
+      io.github.marcelofrau.xbvault.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.INTERNET
+      android.permission.FOREGROUND_SERVICE_DATA_SYNC
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.WAKE_LOCK
+    install permissions:
+      android.permission.FOREGROUND_SERVICE: granted=true
+      io.github.marcelofrau.xbvault.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.FOREGROUND_SERVICE_DATA_SYNC: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=352766 deDataInode=57907 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/io.github.marcelofrau.xbvault
+      firstInstallTime=2026-12-13 05:17:35
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-MFV2.frro
+        /data/resource-cache/com.android.systemui-accent-CuCJ.frro
+        /data/resource-cache/com.android.systemui-dynamic-P6Hu.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.apps.messaging:
+      io.github.marcelofrau.xbvault
+    com.google.android.as:
+      io.github.marcelofrau.xbvault
+    com.google.android.settings.intelligence:
+      io.github.marcelofrau.xbvault
+    com.google.android.apps.maps:
+      io.github.marcelofrau.xbvault
+    com.google.android.apps.docs:
+      io.github.marcelofrau.xbvault
+    com.google.android.gm:
+      io.github.marcelofrau.xbvault
+  queryable via interaction:
+    User 0:
+      [com.android.settings,com.android.DeviceAsWebcam,android,com.android.emulator.multidisplay,com.android.location.fused,com.android.localtransport,com.android.dynsystem,com.android.server.telecom,com.android.keychain,com.android.providers.settings,com.android.inputdevices]:
+        io.github.marcelofrau.xbvault
+      [com.google.android.gsf,com.google.android.gms]:
+        io.github.marcelofrau.xbvault
+      com.google.android.inputmethod.latin:
+        io.github.marcelofrau.xbvault
+  queryable via uses-library:
+
+Dexopt state:
+  [io.github.marcelofrau.xbvault]
+    path: /data/app/~~dVDpejc8DnqYiYpZ4smF5w==/io.github.marcelofrau.xbvault-BPR87G4X4vanUt_Wk9Ck8A==/base.apk
+      x86_64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~dVDpejc8DnqYiYpZ4smF5w==/io.github.marcelofrau.xbvault-BPR87G4X4vanUt_Wk9Ck8A==/oat/x86_64/base.odex]
+
+Compiler stats:
+  [io.github.marcelofrau.xbvault]
+     base.apk - 1225

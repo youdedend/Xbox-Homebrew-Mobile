@@ -1,0 +1,22 @@
+--------- beginning of crash
+12-13 03:40:25.738  2540  2540 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2540 (elofrau.xbvault), pid 2540 (elofrau.xbvault)
+12-13 03:40:26.713  2592  2592 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-13 03:40:26.713  2592  2592 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys'
+12-13 03:40:26.713  2592  2592 F DEBUG   : Revision: '0'
+12-13 03:40:26.713  2592  2592 F DEBUG   : ABI: 'x86_64'
+12-13 03:40:26.713  2592  2592 F DEBUG   : Timestamp: 2026-12-13 03:40:25.853640509+0000
+12-13 03:40:26.713  2592  2592 F DEBUG   : Process uptime: 2s
+12-13 03:40:26.713  2592  2592 F DEBUG   : Cmdline: io.github.marcelofrau.xbvault
+12-13 03:40:26.713  2592  2592 F DEBUG   : pid: 2540, tid: 2540, name: elofrau.xbvault  >>> io.github.marcelofrau.xbvault <<<
+12-13 03:40:26.713  2592  2592 F DEBUG   : uid: 10209
+12-13 03:40:26.713  2592  2592 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-13 03:40:26.713  2592  2592 F DEBUG   : Abort message: 'No assemblies found in '/data/user/0/io.github.marcelofrau.xbvault/files/.__override__/x86_64' or '<unavailable>'. Assuming this is part of Fast Deployment. Exiting...'
+12-13 03:40:26.713  2592  2592 F DEBUG   :     rax 0000000000000000  rbx 00007ffdb2ef50e8  rcx 00007d55bf124b90  rdx 0000000000000006
+12-13 03:40:26.713  2592  2592 F DEBUG   :     r8  0000000000000000  r9  0000000000000000  r10 00007ffdb2ef50f0  r11 0000000000000203
+12-13 03:40:26.714  2592  2592 F DEBUG   :     r12 00007d53202ab3f3  r13 00007d53cd4bb180  r14 00000000000009ec  r15 00000000000009ec
+12-13 03:40:26.714  2592  2592 F DEBUG   :     rdi 00000000000009ec  rsi 00000000000009ec
+12-13 03:40:26.714  2592  2592 F DEBUG   :     rbp 00007ffdb2ef53d0  rsp 00007ffdb2ef50e0  rip 00007d55bf124b90
+12-13 03:40:26.714  2592  2592 F DEBUG   : 2 total frames
+12-13 03:40:26.714  2592  2592 F DEBUG   : backtrace:
+12-13 03:40:26.714  2592  2592 F DEBUG   :       #00 pc 000000000005cb90  /apex/com.android.runtime/lib64/bionic/libc.so (abort+192) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+12-13 03:40:26.714  2592  2592 F DEBUG   :       #01 pc 00000000000b741f  /data/app/~~QOC46miab1eIg1SySEEnrQ==/io.github.marcelofrau.xbvault-_npu3H5IQ7XX_Awibz3HXQ==/lib/x86_64/libmonodroid.so (xamarin::android::Helpers::abort_application(_LogCategories, char const*, bool, std::__ndk1::source_location)+767) (BuildId: df26cf8108afd174e035ff61030cb930cde02c25)

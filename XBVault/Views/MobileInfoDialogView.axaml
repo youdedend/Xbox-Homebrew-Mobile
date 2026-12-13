@@ -18,15 +18,15 @@
     <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12"
             Padding="24,20" MaxWidth="380" HorizontalAlignment="Stretch">
       <StackPanel Spacing="16">
-        <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold"
+        <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="{Binding Title}" FontSize="18"
                    Foreground="White" TextWrapping="Wrap"/>
         <TextBlock Text="{Binding Description}" FontSize="14"
                    Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
         <TextBlock Text="{Binding Details}" FontSize="12"
                    Foreground="{StaticResource TextDimBrush}" TextWrapping="Wrap"
                    IsVisible="{Binding HasDetails}"/>
-        <Button Command="{Binding OkCommand}"
-                Padding="20,12" FontSize="14" FontWeight="Bold"
+        <Button FontFamily="{StaticResource MobileFontBold}" Command="{Binding OkCommand}"
+                Padding="20,12" FontSize="14"
                 Background="{StaticResource AccentBrush}" Foreground="White"
                 HorizontalAlignment="Center" MinWidth="120">
           <TextBlock Text="OK"/>

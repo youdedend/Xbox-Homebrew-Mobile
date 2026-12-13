@@ -1,0 +1,257 @@
+name: Android Screenshots
+
+# Boots a real Android emulator, installs the APK that this branch builds
+# and captures the actual runtime screens.  The screenshots are uploaded as a
+# workflow artifact so the mobile shell can be reviewed against the design
+# reference instead of being judged from a hand-made illustration.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch to build and to publish the screenshots to'
+        required: false
+        default: 'arena/6f04a604-xbox-homebrew-mobile'
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    name: Runtime screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.head_ref || github.ref_name }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+          mkdir -p "$sdk_root"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          export ANDROID_SDK_ROOT="$sdk_root"
+          export ANDROID_HOME="$sdk_root"
+
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(command -v sdkmanager || true)"
+          fi
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager was not found on the runner"
+            exit 1
+          fi
+
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Install the Android workload
+        run: |
+          set -euo pipefail
+          if ! dotnet workload list --include-installed | grep -qE '^android[[:space:]]'; then
+            dotnet workload install android
+          else
+            echo "android workload already installed"
+          fi
+
+      - name: Restore
+        run: dotnet restore XBVault.Android/XBVault.Android.csproj -r android-x64
+
+      # The build uses the fixed key of the repository, exactly like the
+      # release workflow, so the screenshots show the same app that is
+      # published.  A published package carries its assemblies inside; a
+      # plain "dotnet build" would produce a fast-deployment package that
+      # aborts on the start.
+      - name: Prepare the signing key
+        id: signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          properties="signing/keystore.properties"
+          prop() {
+            grep -E "^$1=" "$properties" | head -n 1 | cut -d= -f2- | tr -d '\r'
+          }
+          keystore="$(prop AndroidSigningKeyStore)"
+          keytool -list -keystore "$keystore" -alias "$(prop AndroidSigningKeyAlias)" \
+            -storepass "$(prop AndroidSigningStorePass)" > /dev/null
+          echo "store_password=$(prop AndroidSigningStorePass)" >> "$GITHUB_OUTPUT"
+          echo "key_alias=$(prop AndroidSigningKeyAlias)" >> "$GITHUB_OUTPUT"
+          echo "key_password=$(prop AndroidSigningKeyPass)" >> "$GITHUB_OUTPUT"
+
+      # The emulator runs an x86_64 image, so the APK is built for android-x64.
+      - name: Build the APK
+        env:
+          KEYSTORE: ${{ github.workspace }}/signing/xbvault-release.p12
+          STORE_PASSWORD: ${{ steps.signing.outputs.store_password }}
+          KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          KEY_PASSWORD: ${{ steps.signing.outputs.key_password }}
+        run: |
+          set -euo pipefail
+          dotnet publish XBVault.Android/XBVault.Android.csproj \
+            -c Release -r android-x64 -f net10.0-android36.0 \
+            --no-restore -p:AndroidPackageFormat=apk \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$KEYSTORE" \
+            -p:AndroidSigningStorePass="$STORE_PASSWORD" \
+            -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
+            -p:AndroidSigningKeyPass="$KEY_PASSWORD" \
+            -p:AndroidApkSignerAdditionalArguments="--ks-type PKCS12"
+
+      - name: Locate the APK
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find XBVault.Android/bin/Release -name '*-Signed.apk' -type f | head -n 1)"
+          if [ -z "$apk" ]; then
+            apk="$(find XBVault.Android/bin/Release -name '*.apk' -type f | head -n 1)"
+          fi
+          if [ -z "$apk" ]; then
+            echo "::error::No APK was produced"
+            exit 1
+          fi
+          echo "Found $apk"
+          cp "$apk" "$RUNNER_TEMP/xbvault.apk"
+          echo "path=$RUNNER_TEMP/xbvault.apk" >> "$GITHUB_OUTPUT"
+
+      # A package without the managed assemblies aborts on the start with
+      # "No assemblies found ... Assuming this is part of Fast Deployment".
+      # The content of the package is recorded, so the reason is visible if
+      # the emulator ever refuses to start the app again.
+      - name: Verify the package
+        shell: bash
+        env:
+          SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+        run: |
+          set -uo pipefail
+          build_tools="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          apk="$RUNNER_TEMP/xbvault.apk"
+          mkdir -p screenshots
+          "$build_tools/apksigner" verify --print-certs "$apk" || \
+            echo "::error::the APK is not signed correctly"
+          unzip -l "$apk" > screenshots/apk-contents.txt 2>&1
+          echo "--- the native libraries ---"
+          grep -E '\.so$' screenshots/apk-contents.txt | head -n 10 || true
+          echo "--- the managed assemblies ---"
+          grep -iE 'assemblies|\.dll' screenshots/apk-contents.txt | head -n 20 || true
+          if ! grep -qiE 'assemblies|\.dll' screenshots/apk-contents.txt; then
+            echo "::error::the APK does not contain the managed assemblies"
+            exit 1
+          fi
+
+      - name: Enable KVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e /dev/kvm ]; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+              | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            ls -l /dev/kvm
+          else
+            echo "::warning::/dev/kvm is not available; the emulator will run without acceleration"
+          fi
+
+      # The emulator step runs in a POSIX shell, so the diagnostics are
+      # written into the artifact directory.  That way a failed boot still
+      # leaves something behind to look at.
+      - name: Collect the emulator diagnostics
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p screenshots
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+          {
+            echo "ANDROID_SDK_ROOT=$sdk_root"
+            echo "--- kvm ---"
+            ls -l /dev/kvm 2>&1 || true
+            echo "--- cpu ---"
+            grep -c -E 'vmx|svm' /proc/cpuinfo 2>&1 || true
+            echo "--- emulator binary ---"
+            ls -l "$sdk_root/emulator/emulator" 2>&1 || true
+            "$sdk_root/emulator/emulator" -version 2>&1 | head -5 || true
+            echo "--- avds ---"
+            "$sdk_root/cmdline-tools/latest/bin/avdmanager" list avd 2>&1 | head -40 || true
+            echo "--- installed system images ---"
+            ls -1 "$sdk_root/system-images" 2>&1 || true
+            echo "--- disk ---"
+            df -h "$RUNNER_TEMP" 2>&1 || true
+          } > screenshots/diagnostics.txt 2>&1
+          cat screenshots/diagnostics.txt
+
+      - name: Boot the emulator and capture the screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          # Software rendering keeps the emulator working on runners without a
+          # usable GPU.
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect
+          disable-animations: true
+          # The AVD is created with the default skin, so the geometry of the
+          # reference design is written into its configuration before the
+          # emulator starts.
+          pre-emulator-launch-script: bash tools/configure-emulator-avd.sh test
+          # The action runs each line of this input separately with "sh -c",
+          # so the work lives in a script file that is called with one line.
+          script: bash tools/capture-android-screens.sh "${{ steps.apk.outputs.path }}"
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 14
+
+      # The runtime screenshots are the evidence for the redesign, so they are
+      # committed to the branch where they can be reviewed and compared with
+      # the design reference.  This only happens for a manual run, so the
+      # pull request is not touched by a push from the workflow.
+      - name: Publish the screenshots to the branch
+        if: always() && github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -uo pipefail
+          count="$(find screenshots -name '*.png' -size +1k | wc -l)"
+          echo "captured ${count} screenshots"
+          if [ "$count" -lt 1 ]; then
+            echo "::error::no screenshot was captured"
+          fi
+          mkdir -p docs/android/screenshots
+          cp screenshots/*.png docs/android/screenshots/ 2>/dev/null || true
+          # The log of the emulator run is the diagnostic evidence when a
+          # screen does not show what it should.
+          cp screenshots/*.txt screenshots/*.log docs/android/screenshots/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/android/screenshots
+          if git diff --cached --quiet; then
+            echo "the screenshots are unchanged"
+            exit 0
+          fi
+          git commit -m "docs(android): add the runtime screenshots of the mobile shell"
+          branch="${{ github.event.inputs.ref }}"
+          git push origin "HEAD:refs/heads/${branch}"
