@@ -6,13 +6,18 @@ name: Android Screenshots
 # reference instead of being judged from a hand-made illustration.
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch to build and to publish the screenshots to'
+        required: false
+        default: 'arena/6f04a604-xbox-homebrew-mobile'
   pull_request:
     branches: [main]
   push:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   screenshots:
@@ -22,6 +27,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.head_ref || github.ref_name }}
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -159,3 +166,30 @@ jobs:
           path: screenshots/
           if-no-files-found: warn
           retention-days: 14
+
+      # The runtime screenshots are the evidence for the redesign, so they are
+      # committed to the branch where they can be reviewed and compared with
+      # the design reference.  This only happens for a manual run, so the
+      # pull request is not touched by a push from the workflow.
+      - name: Publish the screenshots to the branch
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          count="$(find screenshots -name '*.png' -size +1k | wc -l)"
+          if [ "$count" -lt 1 ]; then
+            echo "::error::no screenshot was captured"
+            exit 1
+          fi
+          mkdir -p docs/android/screenshots
+          cp screenshots/*.png docs/android/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/android/screenshots
+          if git diff --cached --quiet; then
+            echo "the screenshots are unchanged"
+            exit 0
+          fi
+          git commit -m "docs(android): add the runtime screenshots of the mobile shell"
+          branch="${{ github.event.inputs.ref }}"
+          git push origin "HEAD:refs/heads/${branch}"
