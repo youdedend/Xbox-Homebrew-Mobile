@@ -85,7 +85,7 @@
   <Grid RowDefinitions="Auto,Auto,Auto,*">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="17.1,15.2,17.1,0">
+    <StackPanel Grid.Row="0" Margin="17.1,12.1,17.1,0">
       <TextBlock Text="BROWSE"
                  FontFamily="{StaticResource MobileHeadingFont}"
                  FontSize="19.4"
@@ -94,12 +94,12 @@
                  FontFamily="{StaticResource MobileFont}"
                  FontSize="13.7"
                  Foreground="{StaticResource VaultTextMutedBrush}"
-                 Margin="0,5.5,0,0"/>
+                 Margin="0,2.4,0,0"/>
     </StackPanel>
 
     <!-- Search bar + Sideload -->
     <Border Grid.Row="1"
-            Margin="0,11.7,0,0"
+            Margin="0,9.0,0,0"
             Background="{StaticResource VaultSurfaceBrush}"
             BorderBrush="{StaticResource VaultBorderBrush}"
             BorderThickness="0,0,0,1"
@@ -145,7 +145,7 @@
     <ComboBox Grid.Row="2"
               ItemsSource="{Binding Categories}"
               SelectedItem="{Binding SelectedCategory}"
-              Margin="17.1,9.6,17.1,0"
+              Margin="17.1,8.1,17.1,0"
               HorizontalAlignment="Stretch"/>
 
     <!-- Loading overlay -->

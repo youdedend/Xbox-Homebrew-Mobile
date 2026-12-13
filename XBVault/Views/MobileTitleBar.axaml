@@ -49,7 +49,7 @@
                  Text="{Binding #Self.Title}"
                  FontFamily="{StaticResource MobileBrandFont}"
                  FontSize="19.4"
-                 Foreground="{StaticResource MobileBarFgBrush}"
+                 Foreground="{StaticResource VaultBarFgBrush}"
                  VerticalAlignment="Center"
                  Margin="16.8,0,0,0"/>
 

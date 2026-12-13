@@ -64,6 +64,20 @@ run adb shell settings put global window_animation_scale 0
 run adb shell settings put global transition_animation_scale 0
 run adb shell settings put global animator_duration_scale 0
 
+# The emulator image ships with a messaging app that regularly throws an
+# "isn't responding" dialog while the machine boots.  That dialog is a system
+# window: it takes the focus, steals the accessibility tree and swallows
+# every tap, so the run would document the launcher instead of the app.
+# The package is disabled before anything else happens.
+log "disabling the bundled messaging app"
+for spam in com.google.android.apps.messaging com.android.mms com.android.mms.service; do
+  if adb shell pm list packages 2>/dev/null | grep -q "^package:${spam}$"; then
+    echo "disabling ${spam}"
+    run adb shell pm disable-user --user 0 "${spam}"
+  fi
+done
+run adb shell pm list packages -d
+
 log "setting the screen geometry"
 run adb shell wm size 1080x2316
 run adb shell wm density 420
@@ -177,8 +191,82 @@ fi
 # The splash screen is on screen for a moment before the shell appears.
 sleep 12
 
+# The package that currently owns the focus.  A system dialog reports its own
+# package here, which is how an "isn't responding" window is detected.
+cur_pkg() {
+  adb shell dumpsys window 2>/dev/null \
+    | grep -E 'mCurrentFocus|mFocusedApp' \
+    | head -n 1 \
+    | grep -o '[a-zA-Z0-9._]\+/[a-zA-Z0-9._$]\+' \
+    | head -n 1 \
+    | cut -d/ -f1 \
+    | tr -d '\r' || true
+}
+
+relaunch_app() {
+  echo "bringing ${PKG} back to the front"
+  if [ -n "${component:-}" ]; then
+    adb shell am start -W -n "${component}" >/dev/null 2>&1 || true
+  else
+    adb shell monkey -p "${PKG}" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+  fi
+  sleep 4
+}
+
+# Makes sure the app is the window in front.  Anything else - a system error
+# dialog, the launcher, the recents switcher - is dismissed and the app is
+# brought back to the front.
+ensure_foreground() {
+  local attempts="${1:-8}"
+  local pkg=""
+  local i
+  for i in $(seq 1 "${attempts}"); do
+    pkg="$(cur_pkg)"
+    if [ "${pkg}" = "${PKG}" ]; then
+      return 0
+    fi
+    echo "the focus belongs to '${pkg:-nothing}', not to ${PKG}"
+    case "${pkg}" in
+      ""|com.android.launcher*|com.android.systemui*|com.android.shell*|android*)
+        # the launcher or the system shell is in front: the app is simply
+        # started again
+        ;;
+      *)
+        # closing the app that owns the dialog removes the dialog with it
+        adb shell am force-stop "${pkg}" >/dev/null 2>&1 || true
+        ;;
+    esac
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 2
+    relaunch_app
+  done
+  return 1
+}
+
+# The text of the accessibility tree of the focused window.
+dump_tree() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb shell cat /sdcard/ui.xml 2>/dev/null | tr -d '\r' || true
+}
+
+# A tree that belongs to a system dialog is worthless for the checks below.
+tree_is_ours() {
+  local tree="$1"
+  echo "${tree}" | grep -q "package=\"${PKG}\""
+}
+
+# An "isn't responding" dialog is a system window that steals the tree.
+tree_has_anr() {
+  local tree="$1"
+  echo "${tree}" \
+    | grep -qiE "isn't responding|is not responding|Application Not Responding|Clear data|Wait"
+}
+
 capture() {
   local name="$1"
+  ensure_foreground || {
+    echo "::error::${name} was captured while a foreign window owned the focus"
+  }
   adb exec-out screencap -p > "${SCREEN_DIR}/${name}.png" || true
   local bytes
   bytes="$(wc -c < "${SCREEN_DIR}/${name}.png" 2>/dev/null || echo 0)"
@@ -189,9 +277,18 @@ capture() {
 # shifts.  The physical coordinates are the fallback.
 tap_text() {
   local needle="$1"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  # A dialog that owns the focus would hide the text that is searched for,
+  # so the app is brought back to the front before the tree is read.
+  ensure_foreground || true
+  local tree
+  tree="$(dump_tree)"
+  if tree_has_anr "${tree}"; then
+    echo "a system dialog owns the focus, the app is restored"
+    ensure_foreground || true
+    tree="$(dump_tree)"
+  fi
   local bounds
-  bounds="$(adb shell cat /sdcard/ui.xml 2>/dev/null \
+  bounds="$(echo "${tree}" \
     | tr '>' '\n' \
     | grep -i "text=\"${needle}\"" \
     | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' \
@@ -216,9 +313,24 @@ tap_text() {
 expect() {
   local name="$1"
   local needle="$2"
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  ensure_foreground || true
   local tree
-  tree="$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr -d '\r' || true)"
+  tree="$(dump_tree)"
+
+  # A system dialog is never a valid answer: it has to be dismissed and
+  # the check is repeated, otherwise the run would document the dialog.
+  if tree_has_anr "${tree}" || ! tree_is_ours "${tree}"; then
+    echo "${name}: a foreign window owns the focus, the app is restored"
+    ensure_foreground || true
+    tree="$(dump_tree)"
+  fi
+
+  if ! tree_is_ours "${tree}"; then
+    echo "::error::${name} was not captured from the app window"
+    echo "${tree}" | tr '>' '\n' | grep -o 'package="[^"]*"' | sort -u | head -n 10 || true
+    return 1
+  fi
+
   if echo "${tree}" | grep -qi "${needle}"; then
     echo "${name}: ok ('${needle}' is on screen)"
     return 0
@@ -260,13 +372,38 @@ failed=0
 capture 01-browse
 expect 01-browse "BROWSE" || failed=$(( failed + 1 ))
 
-# 2. The overflow menu of the app bar.
-adb shell input tap 1040 175 || true
-sleep 4
+# 2. The overflow menu of the app bar.  The hamburger carries no text, so it
+# is addressed by its position in the app bar.  A few heights are tried
+# because the bar sits below the system status bar, whose height depends on
+# the system image.
+open_overflow() {
+  local y
+  for y in 175 136 200 110 160; do
+    adb shell input tap 1040 "${y}" || true
+    sleep 3
+    if dump_tree | grep -qi "Connect to Xbox"; then
+      echo "the overflow menu opened (tap at y=${y})"
+      return 0
+    fi
+  done
+  echo "::error::the overflow menu did not open"
+  return 1
+}
+
+close_overflow() {
+  adb shell input keyevent KEYCODE_BACK || true
+  sleep 3
+  if dump_tree | grep -qi "Connect to Xbox"; then
+    echo "::warning::the overflow menu is still open"
+    return 1
+  fi
+  return 0
+}
+
+open_overflow || failed=$(( failed + 1 ))
 capture 02-overflow-menu
 expect 02-overflow-menu "Settings" || failed=$(( failed + 1 ))
-adb shell input keyevent KEYCODE_BACK || true
-sleep 3
+close_overflow || failed=$(( failed + 1 ))
 
 # 3. The Installed tab, which shows the disconnected state.
 tap_nav 1 "Installed"
