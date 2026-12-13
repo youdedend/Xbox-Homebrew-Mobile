@@ -36,8 +36,8 @@
       <StackPanel Orientation="Horizontal" Spacing="6">
         <Image Source="avares://XBVault/Assets/Views/SettingsView/settings-save-20.png"
                Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
-        <TextBlock Text="SAVE" FontSize="13" FontWeight="Bold"
-                   FontFamily="{StaticResource TitleFont}"
+        <TextBlock Text="SAVE" FontSize="13"
+                   FontFamily="{StaticResource MobileFontBold}"
                    Foreground="#1A1A1A" VerticalAlignment="Center"/>
       </StackPanel>
     </Button>
@@ -56,9 +56,9 @@
               Stroke="{StaticResource AccentBrush}"
               StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round"
               Width="20" Height="20" Stretch="Uniform"/>
-        <TextBlock Text="{Binding SavedNotificationText}"
+        <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding SavedNotificationText}"
                    Foreground="{StaticResource AccentGlowBrush}"
-                   FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                   FontSize="14" VerticalAlignment="Center"/>
       </StackPanel>
     </Border>
 
@@ -69,7 +69,7 @@
         <!-- Xbox Connection -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="XBOX CONNECTION" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="XBOX CONNECTION" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
 
             <StackPanel Spacing="4">
@@ -141,7 +141,7 @@
         <!-- Maintenance -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="MAINTENANCE" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="MAINTENANCE" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
 
             <Grid ColumnDefinitions="*,Auto">
@@ -185,7 +185,7 @@
         <!-- Application -->
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="APPLICATION" FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="APPLICATION" FontSize="12"
                        Foreground="{StaticResource TextMutedBrush}" LetterSpacing="1"/>
 
             <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">

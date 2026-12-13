@@ -30,9 +30,9 @@
             Background="#1AE74C3C" BorderBrush="{StaticResource DangerBrush}"
             BorderThickness="1" CornerRadius="8" Padding="16,12"
             HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
-      <TextBlock Text="{Binding StatusMessage}"
+      <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding StatusMessage}"
                  Foreground="{StaticResource DangerBrush}"
-                 FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                 FontSize="14" TextWrapping="Wrap"/>
     </Border>
 
     <!-- Content -->

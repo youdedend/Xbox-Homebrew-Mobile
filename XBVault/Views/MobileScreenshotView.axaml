@@ -32,9 +32,9 @@
             BorderBrush="{StaticResource CardBorderBrush}"
             BorderThickness="1" CornerRadius="8" Padding="16,12"
             HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
-      <TextBlock Text="{Binding StatusMessage}"
+      <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding StatusMessage}"
                  Foreground="{StaticResource TextMutedBrush}"
-                 FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                 FontSize="14" TextWrapping="Wrap"/>
     </Border>
 
     <!-- Screenshot result: image + buttons -->

@@ -28,7 +28,7 @@
                    Width="48" Height="48" Stretch="Uniform"
                    VerticalAlignment="Top"/>
             <StackPanel Grid.Column="1" Spacing="4">
-              <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold"
+              <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="{Binding Title}" FontSize="18"
                          Foreground="{StaticResource TextBrush}" TextWrapping="Wrap"/>
               <TextBlock Text="{Binding Description}" FontSize="13"
                          Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
@@ -42,8 +42,8 @@
                 CornerRadius="8" Padding="12,8"
                 IsVisible="{Binding HasDetails}">
           <Grid RowDefinitions="Auto,*">
-            <TextBlock Text="DETAILS"
-                       FontSize="10" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="DETAILS"
+                       FontSize="10"
                        Foreground="{StaticResource TextDimBrush}"
                        Opacity="0.6" LetterSpacing="1.2"
                        Margin="0,0,0,6"/>
@@ -77,8 +77,8 @@
             <Grid ColumnDefinitions="Auto,8,Auto" VerticalAlignment="Center">
               <Image Source="avares://XBVault/Assets/Views/ErrorDialog/errordialog-copy-20.png"
                      Width="18" Height="18" Stretch="Uniform"/>
-              <TextBlock Grid.Column="2" Text="Copy Error"
-                         FontSize="13" FontWeight="SemiBold"
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="2" Text="Copy Error"
+                         FontSize="13"
                          Foreground="{StaticResource TextMutedBrush}"
                          VerticalAlignment="Center"/>
             </Grid>
@@ -95,8 +95,8 @@
             <Grid ColumnDefinitions="Auto,8,Auto" VerticalAlignment="Center">
               <Image Source="avares://XBVault/Assets/Views/ErrorDialog/errordialog-download-20.png"
                      Width="18" Height="18" Stretch="Uniform"/>
-              <TextBlock Grid.Column="2" Text="Download"
-                         FontSize="13" FontWeight="SemiBold"
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="2" Text="Download"
+                         FontSize="13"
                          Foreground="{StaticResource TextMutedBrush}"
                          VerticalAlignment="Center"/>
             </Grid>
@@ -108,7 +108,7 @@
                   Click="OnOkClick"
                   Background="{StaticResource AccentBrush}"
                   MinWidth="100">
-            <TextBlock Text="OK" FontSize="14" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="OK" FontSize="14"
                        Foreground="#1A1A1A" VerticalAlignment="Center"/>
           </Button>
         </Grid>

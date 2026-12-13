@@ -79,15 +79,16 @@
   <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="18,20,18,14">
+    <StackPanel Grid.Row="0" Margin="17.1,15.2,17.1,0">
       <TextBlock Text="EXPLORER"
                  FontFamily="{StaticResource MobileHeadingFont}"
-                 FontSize="21" FontWeight="Bold"
-                 LetterSpacing="0.5"
-                 Foreground="{StaticResource TextBrush}"/>
+                 FontSize="19.4"
+                 Foreground="{StaticResource VaultTextBrush}"/>
       <TextBlock Text="Browse your Xbox file system"
-                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
-                 Margin="0,4,0,0"/>
+                 FontFamily="{StaticResource MobileFontMedium}"
+                 FontSize="13.7"
+                 Foreground="{StaticResource VaultTextMutedBrush}"
+                 Margin="0,5.5,0,0"/>
     </StackPanel>
 
     <!-- Disconnected state -->
@@ -96,22 +97,22 @@
             Background="{StaticResource BgBrush}">
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
         <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-disconnected-64.png"
-               Width="76" Height="76" Stretch="Uniform"
+               Width="64" Height="64" Stretch="Uniform"
                RenderOptions.BitmapInterpolationMode="MediumQuality"
-               HorizontalAlignment="Center" Opacity="0.85"/>
-        <TextBlock Text="Not connected" FontSize="17" FontWeight="SemiBold"
+               HorizontalAlignment="Center"/>
+        <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Not connected" FontSize="16"
                    Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
         <TextBlock Text="Connect to browse Xbox files" FontSize="14"
                    Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
         <Button Command="{Binding ConnectCommand}"
-                MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+                MinHeight="46" CornerRadius="8" Padding="20,0" FontSize="14.5"
                 Background="{StaticResource SurfaceAltBrush}"
                 BorderThickness="0"
                 HorizontalAlignment="Center">
           <StackPanel Orientation="Horizontal" Spacing="10">
             <Image Source="avares://XBVault/Assets/Views/ConnectionWindow/connection-connect-20.png"
                    Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
-            <TextBlock Text="Connect" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Connect" VerticalAlignment="Center"/>
           </StackPanel>
         </Button>
       </StackPanel>
@@ -123,19 +124,19 @@
                 HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
       <Image Source="avares://XBVault/Assets/Views/MobileFileExplorer/mobilefileexplorer-empty-64.png"
              Width="76" Height="76" Stretch="Uniform" Opacity="0.85" HorizontalAlignment="Center"/>
-      <TextBlock Text="Ready to browse" FontSize="17" FontWeight="SemiBold"
+      <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Ready to browse" FontSize="17"
                  Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center"/>
       <TextBlock Text="Tap below to explore Xbox file system" FontSize="14"
                  Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>
       <Button Command="{Binding InitializeCommand}"
-              MinHeight="48" CornerRadius="8" Padding="22,0" FontSize="15"
+              MinHeight="46" CornerRadius="8" Padding="20,0" FontSize="14.5"
               Background="{StaticResource SurfaceAltBrush}"
               BorderThickness="0"
               HorizontalAlignment="Center">
         <StackPanel Orientation="Horizontal" Spacing="10">
           <Image Source="avares://XBVault/Assets/Views/MobileFileExplorer/mobilefileexplorer-folder-20.png"
                  Width="24" Height="24" Stretch="Uniform" VerticalAlignment="Center"/>
-          <TextBlock Text="Browse Files" VerticalAlignment="Center" FontWeight="SemiBold"/>
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Browse Files" VerticalAlignment="Center"/>
         </StackPanel>
       </Button>
     </StackPanel>
@@ -377,7 +378,7 @@
                          VerticalAlignment="Center" HorizontalAlignment="Center"/>
                   <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center"
                               Spacing="1">
-                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"
+                    <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding Name}" FontSize="14"
                                TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextBrush}"/>
                     <TextBlock Text="{Binding FormattedSize}" FontSize="11"
                                Foreground="{StaticResource TextDimBrush}"
@@ -403,7 +404,7 @@
               BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
         <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
           <controls:CdSpinner Width="44" Height="44" ShowText="False" VerticalAlignment="Center"/>
-          <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding ActivityText}" FontSize="15" FontWeight="SemiBold"
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Grid.Row="0" Text="{Binding ActivityText}" FontSize="15"
                      Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="12,0,0,6"/>
           <ProgressBar Grid.Column="1" Grid.Row="1" Value="{Binding ActivityProgress}" Minimum="0" Maximum="1"
                        Height="8" CornerRadius="4" Foreground="{StaticResource AccentBrush}" Margin="12,0,0,0"/>
@@ -424,7 +425,7 @@
           <Image Source="avares://XBVault/Assets/Views/MobileFileExplorer/mobilefileexplorer-warning-20.png"
                  Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,0,0"/>
           <StackPanel Grid.Column="1" Spacing="2">
-            <TextBlock Text="Web Portal mode" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}"/>
+            <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Web Portal mode" FontSize="12" Foreground="{StaticResource WarningBrush}"/>
             <TextBlock Text="Navigation uses Xbox Web Portal (REST)." FontSize="11"
                        Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
           </StackPanel>

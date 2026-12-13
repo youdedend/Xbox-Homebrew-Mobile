@@ -27,21 +27,21 @@
           <StackPanel Spacing="10">
             <Grid ColumnDefinitions="70,*">
               <TextBlock Text="Host:" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
-              <TextBlock Grid.Column="1" Text="{Binding Host}" FontSize="13" FontWeight="SemiBold"
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Text="{Binding Host}" FontSize="13"
                          TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
             </Grid>
             <Grid ColumnDefinitions="70,*">
               <TextBlock Text="Port:" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
-              <TextBlock Grid.Column="1" Text="{Binding PortDisplay}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Text="{Binding PortDisplay}" FontSize="13" VerticalAlignment="Center"/>
             </Grid>
             <Grid ColumnDefinitions="70,*">
               <TextBlock Text="User:" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
-              <TextBlock Grid.Column="1" Text="{Binding User}" FontSize="13" FontWeight="SemiBold"
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Text="{Binding User}" FontSize="13"
                          TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
             </Grid>
             <Grid ColumnDefinitions="70,*">
               <TextBlock Text="Password:" FontSize="13" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
-              <TextBlock Grid.Column="1" Text="{Binding Password}" FontSize="13" FontWeight="SemiBold"
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Text="{Binding Password}" FontSize="13"
                          TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
             </Grid>
           </StackPanel>

@@ -36,9 +36,9 @@
                  Stretch="Uniform"
                  MaxWidth="280"
                  HorizontalAlignment="Center"/>
-          <TextBlock Text="Establish Xbox Connection"
+          <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Establish Xbox Connection"
                      FontSize="16"
-                     FontWeight="Bold"
+                    
                      Foreground="{StaticResource AccentBrush}"
                      HorizontalAlignment="Center"
                      Margin="0,4,0,0"/>
@@ -56,9 +56,9 @@
                 Margin="16,12,16,12">
           <Grid RowDefinitions="Auto,*">
             <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
-              <TextBlock Text="OUTPUT"
+              <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="OUTPUT"
                          FontSize="10"
-                         FontWeight="Bold"
+                        
                          Foreground="{StaticResource TextDimBrush}"
                          Opacity="0.6"
                          LetterSpacing="1.2"/>
@@ -124,8 +124,8 @@
                      IsVisible="{Binding #CancelBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
                      Width="18" Height="18" Stretch="Uniform"/>
             </Grid>
-            <TextBlock Grid.Column="2" Text="Cancel"
-                       FontSize="14" FontWeight="SemiBold"
+            <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="2" Text="Cancel"
+                       FontSize="14"
                        VerticalAlignment="Center"/>
           </Grid>
         </Button>
@@ -146,8 +146,8 @@
                      IsVisible="{Binding #ConnectBtn.IsEnabled, Converter={StaticResource BoolInverse}}"
                      Width="18" Height="18" Stretch="Uniform"/>
             </Grid>
-            <TextBlock Grid.Column="2" Text="Connect"
-                       FontSize="14" FontWeight="SemiBold"
+            <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="2" Text="Connect"
+                       FontSize="14"
                        VerticalAlignment="Center"/>
           </Grid>
         </Button>

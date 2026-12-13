@@ -56,8 +56,8 @@
 
     <!-- Title gradient -->
     <LinearGradientBrush x:Key="TitleGradient" StartPoint="0%,0%" EndPoint="100%,0%">
-      <GradientStop Color="#45803E" Offset="0"/>
-      <GradientStop Color="#94C43C" Offset="1"/>
+      <GradientStop Color="#447F3D" Offset="0"/>
+      <GradientStop Color="#9AC93B" Offset="1"/>
     </LinearGradientBrush>
 
     <!-- Fonts -->
@@ -65,11 +65,24 @@
     <FontFamily x:Key="BodyFont">avares://XBVault/Assets/Fonts/Oxanium-400.ttf#Oxanium</FontFamily>
     <FontFamily x:Key="MonoFont">avares://XBVault/Assets/Fonts/ProFontWindowsNerdFont-Regular.ttf#ProFontWindows Nerd Font, Consolas, Courier New, Courier, monospace</FontFamily>
 
-    <!-- Mobile (Vault One) typography: the Android shell uses a neutral grotesque
-         instead of the desktop "Blades" face so the phone UI matches the shipped
-         reference design. Inter is embedded through Avalonia.Fonts.Inter. -->
-    <FontFamily x:Key="MobileFont">Inter</FontFamily>
-    <FontFamily x:Key="MobileHeadingFont">Inter</FontFamily>
+    <!-- Mobile (Vault One) typography: the phone shell renders with Oxanium, the
+         brand face of the project. Its squared bowls, single-storey "a" and
+         pointed "w" reproduce the shipped reference design.
+
+         The Oxanium release ships one file per weight and every file carries
+         its own family name ("Oxanium", "Oxanium Light", "Oxanium Medium",
+         "Oxanium SemiBold", "Oxanium ExtraBold"). A font family therefore
+         points at the file that carries the wanted weight, which keeps the
+         rendering deterministic instead of relying on a family lookup. -->
+    <FontFamily x:Key="MobileFont">avares://XBVault/Assets/Fonts/Oxanium-400.ttf#Oxanium</FontFamily>
+    <FontFamily x:Key="MobileFontExtraLight">avares://XBVault/Assets/Fonts/Oxanium-200.ttf#Oxanium ExtraLight</FontFamily>
+    <FontFamily x:Key="MobileFontLight">avares://XBVault/Assets/Fonts/Oxanium-300.ttf#Oxanium Light</FontFamily>
+    <FontFamily x:Key="MobileFontMedium">avares://XBVault/Assets/Fonts/Oxanium-500.ttf#Oxanium Medium</FontFamily>
+    <FontFamily x:Key="MobileFontSemiBold">avares://XBVault/Assets/Fonts/Oxanium-600.ttf#Oxanium SemiBold</FontFamily>
+    <FontFamily x:Key="MobileFontBold">avares://XBVault/Assets/Fonts/Oxanium-700.ttf#Oxanium</FontFamily>
+    <FontFamily x:Key="MobileFontExtraBold">avares://XBVault/Assets/Fonts/Oxanium-800.ttf#Oxanium ExtraBold</FontFamily>
+    <FontFamily x:Key="MobileHeadingFont">avares://XBVault/Assets/Fonts/Oxanium-700.ttf#Oxanium</FontFamily>
+    <FontFamily x:Key="MobileBrandFont">avares://XBVault/Assets/Fonts/Oxanium-700.ttf#Oxanium</FontFamily>
 
     <!-- Fluent theme overrides -->
     <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="{StaticResource BladesComboBoxBg}"/>
@@ -77,13 +90,37 @@
     <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#3A6B2E"/>
     <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#F0F0F0"/>
 
-    <!-- Vault One mobile palette -->
-    <Color x:Key="VaultBarFg">#10160B</Color>
-    <Color x:Key="VaultComboBorder">#EAF6E4</Color>
-    <Color x:Key="VaultDivider">#1E2128</Color>
-    <SolidColorBrush x:Key="MobileBarFgBrush" Color="{StaticResource VaultBarFg}"/>
-    <SolidColorBrush x:Key="MobileComboBorderBrush" Color="{StaticResource VaultComboBorder}"/>
-    <SolidColorBrush x:Key="MobileDividerBrush" Color="{StaticResource VaultDivider}"/>
+    <!-- Vault One mobile palette: sampled from the shipped reference design -->
+    <Color x:Key="VaultBg">#0D1017</Color>
+    <Color x:Key="VaultSurface">#1A1D24</Color>
+    <Color x:Key="VaultSurfaceAlt">#252831</Color>
+    <Color x:Key="VaultBorder">#2A2D34</Color>
+    <Color x:Key="VaultAccent">#9AC93B</Color>
+    <Color x:Key="VaultComboFill">#7AA82E</Color>
+    <Color x:Key="VaultComboBorder">#C9DEA5</Color>
+    <Color x:Key="VaultBarFg">#1A1A1A</Color>
+    <Color x:Key="VaultText">#F0F0F0</Color>
+    <Color x:Key="VaultTextMuted">#8C8D91</Color>
+    <Color x:Key="VaultTextDim">#5A626D</Color>
+    <Color x:Key="VaultNavActive">#2C3425</Color>
+    <Color x:Key="VaultNavLabel">#878E96</Color>
+    <Color x:Key="VaultCardDesc">#939CA5</Color>
+    <Color x:Key="VaultCardVersion">#8A939D</Color>
+    <SolidColorBrush x:Key="VaultBgBrush" Color="{StaticResource VaultBg}"/>
+    <SolidColorBrush x:Key="VaultSurfaceBrush" Color="{StaticResource VaultSurface}"/>
+    <SolidColorBrush x:Key="VaultSurfaceAltBrush" Color="{StaticResource VaultSurfaceAlt}"/>
+    <SolidColorBrush x:Key="VaultBorderBrush" Color="{StaticResource VaultBorder}"/>
+    <SolidColorBrush x:Key="VaultAccentBrush" Color="{StaticResource VaultAccent}"/>
+    <SolidColorBrush x:Key="VaultComboFillBrush" Color="{StaticResource VaultComboFill}"/>
+    <SolidColorBrush x:Key="VaultComboBorderBrush" Color="{StaticResource VaultComboBorder}"/>
+    <SolidColorBrush x:Key="VaultBarFgBrush" Color="{StaticResource VaultBarFg}"/>
+    <SolidColorBrush x:Key="VaultTextBrush" Color="{StaticResource VaultText}"/>
+    <SolidColorBrush x:Key="VaultTextMutedBrush" Color="{StaticResource VaultTextMuted}"/>
+    <SolidColorBrush x:Key="VaultTextDimBrush" Color="{StaticResource VaultTextDim}"/>
+    <SolidColorBrush x:Key="VaultNavActiveBrush" Color="{StaticResource VaultNavActive}"/>
+    <SolidColorBrush x:Key="VaultNavLabelBrush" Color="{StaticResource VaultNavLabel}"/>
+    <SolidColorBrush x:Key="VaultCardDescBrush" Color="{StaticResource VaultCardDesc}"/>
+    <SolidColorBrush x:Key="VaultCardVersionBrush" Color="{StaticResource VaultCardVersion}"/>
 
     <!-- TreeView -->
     <SolidColorBrush x:Key="TreeViewItemForeground" Color="{StaticResource BladesText}"/>

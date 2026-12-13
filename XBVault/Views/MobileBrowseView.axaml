@@ -5,23 +5,34 @@
              xmlns:controls="using:XBVault.Controls"
              x:Class="XBVault.Views.MobileBrowseView"
              x:DataType="vm:BrowseViewModel"
-             Background="{StaticResource BgBrush}">
+             Background="{StaticResource VaultBgBrush}">
 
+  <!--
+    Vault One "Browse" page.
+
+    Every metric below was measured from the shipped reference screen
+    (1080 x 2316 px, 2.625 px per DIP) and converted to device independent
+    pixels: the app bar is 56 DIP tall, the page gutter is 17.1 DIP, the
+    search strip is a 62.1 DIP surface with a 44.6 DIP field, the category
+    selector is a 35.4 DIP green pill and the cards keep a 16:9 banner.
+  -->
   <UserControl.Styles>
     <Style Selector="Border.CatalogCard">
-      <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+      <Setter Property="Background" Value="{StaticResource VaultSurfaceBrush}"/>
       <Setter Property="CornerRadius" Value="12"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="ClipToBounds" Value="True"/>
-      <Setter Property="Margin" Value="16,0,16,0"/>
+      <Setter Property="Margin" Value="17.1,0,17.1,20"/>
     </Style>
+
     <Style Selector="ListBox">
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Padding" Value="0,15.6,0,0"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="ListBoxItem">
-      <Setter Property="Margin" Value="0,8,0,8"/>
+      <Setter Property="Margin" Value="0"/>
       <Setter Property="Padding" Value="0"/>
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
@@ -40,13 +51,32 @@
     </Style>
     <Style Selector="TextBlock">
       <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="Button">
       <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
+
     <!-- The category filter is a green pill: light text on the accent fill -->
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="{StaticResource VaultComboFillBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource VaultComboBorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Foreground" Value="#F7FAF0"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Height" Value="35.4"/>
+      <Setter Property="Padding" Value="16,0,36,0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#HighlightBackground">
+      <Setter Property="Background" Value="#8AB536"/>
+    </Style>
     <Style Selector="ComboBoxItem">
       <Setter Property="Foreground" Value="#F0F0F0"/>
+      <Setter Property="FontFamily" Value="{StaticResource MobileFont}"/>
     </Style>
     <Style Selector="ComboBoxItem:selected">
       <Setter Property="Foreground" Value="#0D1117"/>
@@ -56,41 +86,57 @@
   <Grid RowDefinitions="Auto,Auto,Auto,*">
 
     <!-- Header -->
-    <StackPanel Grid.Row="0" Margin="18,20,18,14">
+    <StackPanel Grid.Row="0" Margin="17.1,15.2,17.1,0">
       <TextBlock Text="BROWSE"
                  FontFamily="{StaticResource MobileHeadingFont}"
-                 FontSize="21" FontWeight="Bold"
-                 LetterSpacing="0.5"
-                 Foreground="{StaticResource TextBrush}"/>
+                 FontSize="19.4"
+                 Foreground="{StaticResource VaultTextBrush}"/>
       <TextBlock Text="Discover homebrew apps and emulators"
-                 FontSize="14.5" Foreground="{StaticResource TextMutedBrush}"
-                 Margin="0,4,0,0"/>
+                 FontFamily="{StaticResource MobileFontMedium}"
+                 FontSize="13.7"
+                 Foreground="{StaticResource VaultTextMutedBrush}"
+                 Margin="0,5.5,0,0"/>
     </StackPanel>
 
     <!-- Search bar + Sideload -->
     <Border Grid.Row="1"
-            Background="{StaticResource SurfaceBrush}"
-            Padding="16,12"
-            BorderBrush="{StaticResource BorderBrush}"
-            BorderThickness="0,0,0,1">
-      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            Margin="0,11.7,0,0"
+            Background="{StaticResource VaultSurfaceBrush}"
+            BorderBrush="{StaticResource VaultBorderBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="17.1,8.4,17.1,9.1">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="9.1">
         <TextBox Grid.Column="0"
                  x:Name="SearchBox"
                  PlaceholderText="Search catalog..."
+                 PlaceholderForeground="#52555A"
+                 Foreground="{StaticResource VaultTextBrush}"
                  Text="{Binding SearchText}"
-                 FontSize="15" MinHeight="44"
-                 CornerRadius="8" Padding="14,0"/>
+                 FontFamily="{StaticResource MobileFont}"
+                 FontSize="15.8"
+                 Height="44.6"
+                 CornerRadius="8"
+                 Padding="16,0"
+                 Background="{StaticResource VaultSurfaceBrush}"
+                 BorderBrush="{StaticResource VaultBorderBrush}"
+                 BorderThickness="1"/>
         <Button Grid.Column="1"
                 Command="{Binding OpenCustomInstallCommand}"
-                MinHeight="44" CornerRadius="8" Padding="16,0"
-                Background="{StaticResource SurfaceAltBrush}"
-                BorderThickness="0"
+                Height="44.6"
+                CornerRadius="8"
+                Padding="18,0,16,0"
+                Background="{StaticResource VaultSurfaceAltBrush}"
+                BorderBrush="{StaticResource VaultBorderBrush}"
+                BorderThickness="1"
                 ToolTip.Tip="Install a custom package from file">
-          <StackPanel Orientation="Horizontal" Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="11">
             <Image Source="avares://XBVault/Assets/Views/ToolsView/tools-install-20.png"
-                   Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"/>
-            <TextBlock Text="Sideload" FontSize="15" FontWeight="SemiBold"
-                       Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                   Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Text="Sideload"
+                       FontFamily="{StaticResource MobileFontSemiBold}"
+                       FontSize="14.9"
+                       Foreground="{StaticResource VaultTextBrush}"
+                       VerticalAlignment="Center"/>
           </StackPanel>
         </Button>
       </Grid>
@@ -100,24 +146,18 @@
     <ComboBox Grid.Row="2"
               ItemsSource="{Binding Categories}"
               SelectedItem="{Binding SelectedCategory}"
-              Margin="16,14,16,6"
-              HorizontalAlignment="Stretch"
-              FontSize="15" MinHeight="38"
-              CornerRadius="8" Padding="14,0,0,0"
-              Background="{StaticResource ComboBoxBgBrush}"
-              Foreground="#F0F0F0"
-              BorderBrush="{StaticResource MobileComboBorderBrush}"
-              BorderThickness="1"/>
+              Margin="17.1,9.6,17.1,0"
+              HorizontalAlignment="Stretch"/>
 
     <!-- Loading overlay -->
     <Border Grid.Row="3" IsVisible="{Binding IsLoading}"
-            Background="{StaticResource BgBrush}">
+            Background="{StaticResource VaultBgBrush}">
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
         <controls:CdSpinner/>
         <ProgressBar IsIndeterminate="True" Width="200"
-                     Foreground="{StaticResource AccentBrush}"/>
+                     Foreground="{StaticResource VaultAccentBrush}"/>
         <TextBlock Text="Loading catalog..."
-                   Foreground="{StaticResource TextMutedBrush}"
+                   Foreground="{StaticResource VaultTextMutedBrush}"
                    FontSize="13" HorizontalAlignment="Center"/>
       </StackPanel>
     </Border>
@@ -125,13 +165,13 @@
     <!-- Empty state -->
     <Border Grid.Row="3" IsVisible="{Binding ShowNoItems}"
             IsHitTestVisible="False"
-            Background="{StaticResource BgBrush}">
+            Background="{StaticResource VaultBgBrush}">
       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
         <TextBlock Text="No items found"
-                   FontSize="16" Foreground="{StaticResource TextMutedBrush}"
+                   FontSize="16" Foreground="{StaticResource VaultTextMutedBrush}"
                    HorizontalAlignment="Center"/>
         <TextBlock Text="Adjust your search or filters"
-                   FontSize="13" Foreground="{StaticResource TextDimBrush}"
+                   FontSize="13" Foreground="{StaticResource VaultTextDimBrush}"
                    HorizontalAlignment="Center"/>
       </StackPanel>
     </Border>
@@ -143,7 +183,6 @@
              IsVisible="{Binding HasItems}"
              Background="Transparent"
              BorderThickness="0"
-             Padding="0"
              Margin="0"
              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
              SelectionMode="Single"
@@ -152,53 +191,60 @@
         <DataTemplate x:DataType="models:CatalogItem">
           <Border Classes="CatalogCard">
               <Grid RowDefinitions="Auto,Auto">
-                <!-- Row 0: Image with badge overlay -->
-                <Grid Grid.Row="0" ClipToBounds="True">
-                  <Border Background="{StaticResource SurfaceAltBrush}">
+                <!-- Row 0: 16:9 banner with the badge overlay -->
+                <Grid Grid.Row="0" ClipToBounds="True" Height="212.5">
+                  <Border Background="{StaticResource VaultSurfaceAltBrush}">
                     <Panel>
                       <Image Source="{Binding Thumbnail}"
-                             Stretch="Uniform"
-                             HorizontalAlignment="Center"
+                             Stretch="UniformToFill"
+                             HorizontalAlignment="Center" VerticalAlignment="Center"
                              RenderOptions.BitmapInterpolationMode="MediumQuality"
                              IsVisible="{Binding IsThumbnailLoading, Converter={StaticResource BoolInverse}}"/>
-                      <Border Background="{StaticResource SurfaceAltBrush}"
+                      <Border Background="{StaticResource VaultSurfaceAltBrush}"
                               IsVisible="{Binding IsThumbnailLoading}">
                         <controls:CdSpinner/>
                       </Border>
                     </Panel>
                   </Border>
-                  <!-- Badge overlay: top-right of image -->
-                  <Border CornerRadius="8" Padding="12,5"
+                  <!-- Badge overlay: top-right of the banner -->
+                  <Border CornerRadius="11" Padding="10,3"
                           HorizontalAlignment="Right" VerticalAlignment="Top"
-                          Margin="0,10,12,0"
+                          Margin="0,11.6,12.8,0"
                           Background="{Binding BadgeBrush}"
                           IsVisible="{Binding ShowBadge}">
                     <TextBlock Text="{Binding BadgeText}"
-                               FontSize="11" FontWeight="Bold" Foreground="White"/>
+                               FontFamily="{StaticResource MobileFontSemiBold}"
+                               FontSize="11.5" Foreground="White"/>
                   </Border>
                 </Grid>
 
                 <!-- Row 1: Text content -->
-                <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" Padding="16,13,16,15">
-                  <StackPanel Spacing="6">
+                <Border Grid.Row="1" Background="{StaticResource VaultSurfaceBrush}" Padding="16,13.7,16,18.5">
+                  <StackPanel Spacing="10">
                     <TextBlock Text="{Binding Name}"
-                               FontSize="17" FontWeight="SemiBold"
-                               Foreground="{StaticResource TextBrush}"
+                               FontFamily="{StaticResource MobileHeadingFont}"
+                               FontSize="16.7"
+                               Foreground="#FFFFFF"
                                TextWrapping="Wrap" MaxLines="2"/>
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                       <TextBlock Grid.Column="0" Text="{Binding Category}"
-                                 FontSize="13" FontWeight="SemiBold"
-                                 Foreground="{StaticResource AccentBrush}"
+                                 FontFamily="{StaticResource MobileHeadingFont}"
+                                 FontSize="12.6"
+                                 Foreground="{StaticResource VaultAccentBrush}"
                                  VerticalAlignment="Center"/>
                       <TextBlock Grid.Column="2"
                                  Text="{Binding Version}"
-                                 FontSize="13" Foreground="{StaticResource TextMutedBrush}"
+                                 FontFamily="{StaticResource MobileFont}"
+                                 FontSize="12.2"
+                                 Foreground="{StaticResource VaultCardVersionBrush}"
                                  VerticalAlignment="Center"/>
                     </Grid>
                     <TextBlock Text="{Binding Description}"
-                               FontSize="13.5" Foreground="{StaticResource TextMutedBrush}"
+                               FontFamily="{StaticResource MobileFont}"
+                               FontSize="13.7"
+                               Foreground="{StaticResource VaultCardDescBrush}"
                                TextWrapping="Wrap" MaxLines="2"
-                               Margin="0,1,0,0"/>
+                               Margin="0,1.3,0,0"/>
                   </StackPanel>
                 </Border>
               </Grid>
@@ -206,8 +252,6 @@
         </DataTemplate>
       </ListBox.ItemTemplate>
     </ListBox>
-
-
 
   </Grid>
 

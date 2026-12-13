@@ -41,12 +41,15 @@ This repository satisfies all four:
 | [SSH.NET](https://github.com/sshnet/SSH.NET) 2026.0.0 | MIT | SSH/SFTP access to the console |
 | [ZXing.Net](https://github.com/microhacker/ZXing.Net) 0.16.9 | Apache-2.0 | QR codes |
 | [Emulation Revival](https://emulationrevival.github.io) catalog | — | Homebrew catalog API |
+| [Oxanium](https://github.com/googlefonts/oxanium) | SIL OFL 1.1 | App and brand typeface — see [`XBVault/Assets/Fonts/OFL/Oxanium-OFL.txt`](XBVault/Assets/Fonts/OFL/Oxanium-OFL.txt) |
 
 ## Artwork and content
 
 - Icons: [Icons8](https://icons8.com) (3d-fluency & fluency), the
   [Microsoft FluentUI Emoji](https://github.com/microsoft/fluentui-emoji) set and
   [KyleBing retro console icons](https://github.com/KyleBing/retro-game-console-icons).
+- Navigation and menu pictograms: [Noto Color Emoji](https://github.com/googlefonts/noto-emoji)
+  (SIL OFL 1.1).
 - Splash and About backgrounds: **Johnson Martin** on [Unsplash](https://unsplash.com/@johnsonmartin).
 - The catalog data is provided by the **Emulation Revival** project and its
   contributors — a huge thank you to [MewLew](https://github.com/MewLew) and the

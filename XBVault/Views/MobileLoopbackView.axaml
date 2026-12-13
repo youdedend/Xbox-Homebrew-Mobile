@@ -31,9 +31,9 @@
             BorderBrush="{Binding StatusBorderBrush}"
             BorderThickness="1" CornerRadius="8" Padding="16,12"
             HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
-      <TextBlock Text="{Binding StatusMessage}"
+      <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding StatusMessage}"
                  Foreground="{Binding StatusForeground}"
-                 FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                 FontSize="14" TextWrapping="Wrap"/>
     </Border>
 
     <!-- Quick mode content -->
@@ -42,7 +42,7 @@
       <StackPanel Spacing="12" Margin="16,12" MaxWidth="600" HorizontalAlignment="Center">
         <Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="16,14">
           <StackPanel Spacing="10">
-            <TextBlock Text="X-Files Detected" FontSize="16" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="X-Files Detected" FontSize="16"
                        Foreground="{StaticResource AccentBrush}"/>
             <TextBlock Text="{Binding XFilesDisplayName}" FontSize="14"
                        Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
@@ -54,7 +54,7 @@
         <Button Command="{Binding RunCommand}"
                 Padding="20,14" HorizontalAlignment="Stretch"
                 IsVisible="{Binding ShowRun}">
-          <TextBlock Text="{Binding RunLabel}" FontSize="15" FontWeight="Bold"
+          <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="{Binding RunLabel}" FontSize="15"
                      HorizontalAlignment="Center"/>
         </Button>
         <Border IsVisible="{Binding RunComplete}" CornerRadius="10" Padding="16,14"
@@ -74,7 +74,7 @@
     <StackPanel Grid.Row="0"
                 IsVisible="{Binding ShowXFilesMissing}"
                 HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Margin="24">
-      <TextBlock Text="X-Files Not Found" FontSize="16" FontWeight="Bold"
+      <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="X-Files Not Found" FontSize="16"
                  Foreground="{StaticResource DangerBrush}" HorizontalAlignment="Center"/>
       <TextBlock Text="Install X-Files from the Store first" FontSize="14"
                  Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"

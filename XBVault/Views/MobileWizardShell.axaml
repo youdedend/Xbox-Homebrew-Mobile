@@ -38,8 +38,8 @@
                      Width="64" Height="64"
                      Stretch="Uniform"
                      HorizontalAlignment="Center"/>
-              <TextBlock x:Name="WizardStepTitle"
-                         FontSize="18" FontWeight="Bold"
+              <TextBlock FontFamily="{StaticResource MobileFontBold}" x:Name="WizardStepTitle"
+                         FontSize="18"
                          Foreground="{StaticResource TextBrush}"
                          HorizontalAlignment="Center"/>
               <TextBlock x:Name="WizardStepSubtitle"
@@ -60,8 +60,8 @@
                         Orientation="Horizontal"
                         Spacing="0"
                         HorizontalAlignment="Center"/>
-            <TextBlock x:Name="StepCompactText"
-                       FontSize="12" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" x:Name="StepCompactText"
+                       FontSize="12"
                        Foreground="{StaticResource AccentBrush}"
                        HorizontalAlignment="Center"
                        IsVisible="False"/>
@@ -110,7 +110,7 @@
                 Click="OnPrevClick"
                 Padding="14,10"
                 CornerRadius="8">
-          <TextBlock x:Name="PrevBtnLabel" Text="Cancel" FontSize="13" FontWeight="SemiBold"
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" x:Name="PrevBtnLabel" Text="Cancel" FontSize="13"
                      VerticalAlignment="Center"/>
         </Button>
 
@@ -124,9 +124,9 @@
                 Click="OnNavNextClick"
                 Padding="20,10"
                 CornerRadius="8">
-          <TextBlock x:Name="NextBtnLabel"
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" x:Name="NextBtnLabel"
                      Text="Next"
-                     FontSize="13" FontWeight="SemiBold"
+                     FontSize="13"
                      VerticalAlignment="Center"/>
         </Button>
 

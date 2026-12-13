@@ -76,8 +76,8 @@
 
         <!-- Name + badge -->
         <TextBlock Text="{Binding SelectedItem.Name}"
-                   FontFamily="{StaticResource TitleFont}"
-                   FontSize="20" FontWeight="Bold"
+                   FontFamily="{StaticResource MobileFontBold}"
+                   FontSize="20"
                    Foreground="White"
                    TextWrapping="Wrap"/>
 
@@ -85,8 +85,8 @@
         <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,6,0,0">
           <Border Background="{StaticResource AccentBrush}"
                   CornerRadius="6" Padding="10,4">
-            <TextBlock Text="{Binding SelectedItem.Category}"
-                       FontSize="12" FontWeight="SemiBold"
+            <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="{Binding SelectedItem.Category}"
+                       FontSize="12"
                        Foreground="White"/>
           </Border>
           <TextBlock Grid.Column="2"
@@ -108,8 +108,8 @@
                    Width="26" Height="26" Stretch="Uniform"
                    VerticalAlignment="Center"/>
             <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-              <TextBlock Text="Not connected to Xbox"
-                         FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+              <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Not connected to Xbox"
+                         FontSize="14" Foreground="White"/>
               <TextBlock Text="Install status appears after you connect."
                          FontSize="12" Foreground="{StaticResource TextMutedBrush}"
                          TextWrapping="Wrap"/>
@@ -128,8 +128,8 @@
           <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
             <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-connected-16.png"
                    Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="{Binding DetailStatusText}"
-                       FontSize="13" FontWeight="SemiBold"
+            <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Text="{Binding DetailStatusText}"
+                       FontSize="13"
                        Foreground="#2ECC71" VerticalAlignment="Center" TextWrapping="Wrap"/>
           </Grid>
         </Border>
@@ -144,8 +144,8 @@
           <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
             <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-status-connected-16.png"
                    Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="{Binding DetailStatusText}"
-                       FontSize="13" FontWeight="SemiBold"
+            <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Grid.Column="1" Text="{Binding DetailStatusText}"
+                       FontSize="13"
                        Foreground="#2ECC71" VerticalAlignment="Center" TextWrapping="Wrap"/>
           </Grid>
         </Border>
@@ -233,7 +233,7 @@
         <!-- Requirements -->
         <StackPanel Spacing="4" Margin="0,14,0,0"
                     IsVisible="{Binding SelectedItem.Requirements.Count, Converter={StaticResource IntToBool}}">
-          <TextBlock Text="Requirements" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Requirements" FontSize="13"/>
           <ItemsControl ItemsSource="{Binding SelectedItem.Requirements}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="sys:String">
@@ -248,7 +248,7 @@
         <!-- Features -->
         <StackPanel Spacing="4" Margin="0,14,0,0"
                     IsVisible="{Binding SelectedItem.Features.Count, Converter={StaticResource IntToBool}}">
-          <TextBlock Text="Features" FontSize="13" FontWeight="SemiBold"/>
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Features" FontSize="13"/>
           <ItemsControl ItemsSource="{Binding SelectedItem.Features}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="sys:String">
@@ -262,7 +262,7 @@
 
         <!-- Links -->
         <StackPanel Spacing="4" Margin="0,14,0,0">
-          <TextBlock Text="Links" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+          <TextBlock FontFamily="{StaticResource MobileFontSemiBold}" Text="Links" FontSize="13" Margin="0,0,0,6"/>
           <WrapPanel Orientation="Horizontal">
             <Button Padding="10,8" Margin="0,0,8,8"
                     Command="{Binding OpenLinkCommand}"
@@ -338,8 +338,8 @@
             <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-success-100.png"
                    Width="80" Height="80" Stretch="Uniform"
                    HorizontalAlignment="Center"/>
-            <TextBlock Text="Install complete!"
-                       FontSize="18" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Install complete!"
+                       FontSize="18"
                        Foreground="{StaticResource SuccessBrush}"
                        TextAlignment="Center"/>
           </StackPanel>
@@ -351,8 +351,8 @@
             <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-failure-100.png"
                    Width="80" Height="80" Stretch="Uniform"
                    HorizontalAlignment="Center"/>
-            <TextBlock Text="Install failed"
-                       FontSize="18" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Install failed"
+                       FontSize="18"
                        Foreground="{StaticResource DangerBrush}"
                        TextAlignment="Center"/>
             <TextBlock Text="{Binding InstallResultMessage}"
@@ -395,8 +395,8 @@
             <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-failure-100.png"
                    Width="80" Height="80" Stretch="Uniform"
                    HorizontalAlignment="Center"/>
-            <TextBlock Text="Uninstall failed"
-                       FontSize="18" FontWeight="Bold"
+            <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Uninstall failed"
+                       FontSize="18"
                        Foreground="{StaticResource DangerBrush}"
                        TextAlignment="Center"/>
             <TextBlock Text="{Binding UninstallResultMessage}"
@@ -407,8 +407,8 @@
                        MaxWidth="320"
                        TextAlignment="Center"/>
           </StackPanel>
-          <TextBlock Text="Uninstalling..."
-                     FontSize="18" FontWeight="Bold"
+          <TextBlock FontFamily="{StaticResource MobileFontBold}" Text="Uninstalling..."
+                     FontSize="18"
                      Foreground="{StaticResource SuccessBrush}"
                      TextAlignment="Center"
                      IsVisible="{Binding UninstallDetailFailed, Converter={StaticResource BoolInverse}}"/>
@@ -426,8 +426,8 @@
                   IsVisible="{Binding IsInstalling, Converter={StaticResource BoolInverse}}"
                   IsEnabled="{Binding IsBusy, Converter={StaticResource BoolInverse}}">
             <TextBlock Text="Close"
-                       FontFamily="{StaticResource TitleFont}"
-                       FontSize="14" FontWeight="SemiBold"
+                       FontFamily="{StaticResource MobileFontSemiBold}"
+                       FontSize="14"
                        VerticalAlignment="Center"/>
           </Button>
           <Button x:Name="AbortBtn"
@@ -439,8 +439,8 @@
                   Command="{Binding AbortInstallCommand}"
                   IsVisible="{Binding IsInstalling}">
             <TextBlock Text="Abort"
-                       FontFamily="{StaticResource TitleFont}"
-                       FontSize="14" FontWeight="SemiBold"
+                       FontFamily="{StaticResource MobileFontSemiBold}"
+                       FontSize="14"
                        VerticalAlignment="Center"/>
           </Button>
           <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
@@ -456,8 +456,8 @@
                 <Image Source="avares://XBVault/Assets/Views/MainWindow/mainwindow-connect-32.png"
                        Width="20" Height="20" Stretch="Uniform"/>
                 <TextBlock Grid.Column="1" Text="Connect"
-                           FontFamily="{StaticResource TitleFont}"
-                           FontSize="14" FontWeight="SemiBold"
+                           FontFamily="{StaticResource MobileFontSemiBold}"
+                           FontSize="14"
                            VerticalAlignment="Center"/>
               </Grid>
             </Button>
@@ -480,8 +480,8 @@
                          Width="20" Height="20" Stretch="Uniform"/>
                 </Grid>
                 <TextBlock Grid.Column="1" Text="Install"
-                           FontFamily="{StaticResource TitleFont}"
-                           FontSize="14" FontWeight="SemiBold"
+                           FontFamily="{StaticResource MobileFontSemiBold}"
+                           FontSize="14"
                            VerticalAlignment="Center"/>
               </Grid>
             </Button>
@@ -497,8 +497,8 @@
                 <Image Source="avares://XBVault/Assets/Views/ItemDetailWindow/itemdetail-success-16.png"
                        Width="20" Height="20" Stretch="Uniform"/>
                 <TextBlock Grid.Column="1" Text="Finish"
-                           FontFamily="{StaticResource TitleFont}"
-                           FontSize="14" FontWeight="SemiBold"
+                           FontFamily="{StaticResource MobileFontSemiBold}"
+                           FontSize="14"
                            VerticalAlignment="Center"/>
               </Grid>
             </Button>
@@ -515,8 +515,8 @@
                 <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-update-20.png"
                        Width="20" Height="20" Stretch="Uniform"/>
                 <TextBlock Grid.Column="1" Text="Update"
-                           FontFamily="{StaticResource TitleFont}"
-                           FontSize="14" FontWeight="SemiBold"
+                           FontFamily="{StaticResource MobileFontSemiBold}"
+                           FontSize="14"
                            VerticalAlignment="Center"/>
               </Grid>
             </Button>
@@ -532,8 +532,8 @@
                 <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-update-20.png"
                        Width="20" Height="20" Stretch="Uniform"/>
                 <TextBlock Grid.Column="1" Text="Reinstall"
-                           FontFamily="{StaticResource TitleFont}"
-                           FontSize="14" FontWeight="SemiBold"
+                           FontFamily="{StaticResource MobileFontSemiBold}"
+                           FontSize="14"
                            VerticalAlignment="Center"/>
               </Grid>
             </Button>
@@ -549,8 +549,8 @@
                 <Image Source="avares://XBVault/Assets/Views/InstalledView/installed-uninstall-20.png"
                        Width="20" Height="20" Stretch="Uniform"/>
                 <TextBlock Grid.Column="1" Text="Uninstall"
-                           FontFamily="{StaticResource TitleFont}"
-                           FontSize="14" FontWeight="SemiBold"
+                           FontFamily="{StaticResource MobileFontSemiBold}"
+                           FontSize="14"
                            VerticalAlignment="Center"/>
               </Grid>
             </Button>

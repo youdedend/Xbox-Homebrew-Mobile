@@ -139,7 +139,6 @@ class Program
 
         return AppBuilder.Configure<App>()
             .UsePlatformDetect()
-            .WithInterFont()
             .LogToTrace()
             .With(new SkiaOptions { MaxGpuResourceSizeBytes = 512 * 1024 * 1024 })
             .With(new CompositionOptions { UseRegionDirtyRectClipping = true });
