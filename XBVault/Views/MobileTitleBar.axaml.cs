@@ -61,7 +61,7 @@ public partial class MobileTitleBar : UserControl
         RightContentProperty.Changed.AddClassHandler<MobileTitleBar>((x, _) =>
             x.RightContentSlot.IsVisible = x.RightContent is not null);
         FarRightContentProperty.Changed.AddClassHandler<MobileTitleBar>((x, _) =>
-            x.FarRightContentSlot.IsVisible = x.FarRightContent is not null);
+            x.FarRightSlot.IsVisible = x.FarRightContent is not null);
     }
 
     private void OnBackClick(object? sender, RoutedEventArgs e)
