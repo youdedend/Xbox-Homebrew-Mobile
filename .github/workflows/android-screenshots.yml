@@ -154,6 +154,10 @@ jobs:
           # usable GPU.
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect
           disable-animations: true
+          # The AVD is created with the default skin, so the geometry of the
+          # reference design is written into its configuration before the
+          # emulator starts.
+          pre-emulator-launch-script: bash tools/configure-emulator-avd.sh test
           # The action runs each line of this input separately with "sh -c",
           # so the work lives in a script file that is called with one line.
           script: bash tools/capture-android-screens.sh "${{ steps.apk.outputs.path }}"

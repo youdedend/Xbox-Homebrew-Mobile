@@ -106,12 +106,31 @@ run adb shell "run-as ${PKG} cat files/settings.json"
 
 log "launching the app"
 adb logcat -c 2>/dev/null || true
-run adb shell am start -W -n "${ACTIVITY}"
+
+# The activity is resolved through the package manager, because the name
+# that .NET for Android generates is not obvious.
+component="$(adb shell cmd package resolve-activity --brief \
+  -a android.intent.action.MAIN \
+  -c android.intent.category.LAUNCHER \
+  "${PKG}" 2>/dev/null | tr -d '\r' | grep -i "${PKG}" | tail -n 1 || true)"
+if [ -z "${component}" ]; then
+  component="$(adb shell pm dump "${PKG}" 2>/dev/null \
+    | grep -A3 'android.intent.action.MAIN' \
+    | grep -o "${PKG}/[A-Za-z0-9._$]*" \
+    | head -n 1 || true)"
+fi
+log "component=${component:-none}"
+
+if [ -n "${component}" ]; then
+  run adb shell am start -W -n "${component}"
+else
+  run adb shell monkey -p "${PKG}" -c android.intent.category.LAUNCHER 1
+fi
 
 # Wait until the app owns the foreground, otherwise the screenshot would
 # show the launcher.
 foreground=""
-for _ in $(seq 1 60); do
+for _ in $(seq 1 45); do
   foreground="$(adb shell dumpsys window 2>/dev/null \
     | grep -E 'mCurrentFocus|mFocusedApp' \
     | grep -i 'xbvault' \
